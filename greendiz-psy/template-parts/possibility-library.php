@@ -39,17 +39,17 @@ $gdpsy_toc = array(
 				<p><?php echo esc_html( $gdpsy_tools['features'][0]['text'] ); ?></p>
 				<?php $gdpsy_price = gdpsy_price_label( 'toolkit' ); if ( $gdpsy_price !== '' ) : ?><p class="gz-possibility-price"><?php echo esc_html( $gdpsy_price ); ?>&nbsp;/ дополнительный интерактив</p><?php else : ?><p>Стоимость уточняется при подборе.</p><?php endif; ?>
 				<p><?php echo esc_html( $gdpsy_tools['note'] ); ?></p>
-				<p>Один интерактив предусмотрен в составе лендинга. Количество дополнительных инструментов и организацию отдельного каталога согласуем до начала работ.</p>
+				<p>Один интерактив предусмотрен в составе главной страницы. Количество дополнительных инструментов и организацию отдельного каталога согласуем до начала работ.</p>
 			</section>
 			<section class="gz-possibility-section">
 				<h2 id="gz-library-app" tabindex="-1">Приложение на телефоне</h2>
 				<p><?php echo esc_html( $gdpsy_tools['features'][2]['text'] ); ?></p>
 				<p>Примеры практик можно попробовать в приложении «Вдох». Это демонстрация возможных сценариев; состав вашего сайта определим отдельно.</p>
-				<p><a class="gz-text-action" href="https://vdoh.greendiz.ru/" target="_blank" rel="noopener noreferrer">Посмотреть «Вдох» <span aria-hidden="true">↗</span></a></p>
+				<p><a class="gz-text-action" href="https://vdoh-s-kotom.ru/" target="_blank" rel="noopener noreferrer">Посмотреть «Вдох» <span aria-hidden="true">↗</span></a></p>
 			</section>
 		</div>
 		<section class="gz-article-cta gz-possibility-cta" aria-labelledby="gz-possibility-cta-title">
-			<div><h2 id="gz-possibility-cta-title">Подберём инструменты <em>для вашей практики</em></h2><p>Расскажите, что клиенту важно попробовать на сайте и к каким материалам он будет возвращаться.</p></div>
+			<div><h2 id="gz-possibility-cta-title">Подберу инструменты <em>для вашей практики</em></h2><p>Расскажите, что клиенту важно попробовать на сайте и к каким материалам он будет возвращаться.</p></div>
 			<a class="gz-button gz-button--navy" href="<?php echo esc_url( home_url( '/#gz-contact' ) ); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу подобрать интерактивы для моего сайта." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>
 		</section></div>
 	</div>

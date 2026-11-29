@@ -1,321 +1,2995 @@
 <!doctype html>
+<!-- Built from src/needs-checkup.html; content-sha256: ba764f59017abd7ab3177dcb6d43630c44f06a3137599eca8bf3f81b7e3ec8b8 -->
 <html lang="ru">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description"
-        content="Чекап потребностей: 12 вопросов, шесть направлений и небольшой шаг для себя. Авторский интерактив для самонаблюдения.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+        content="Чекап потребностей: 12 вопросов о последних двух неделях, шесть направлений и небольшой шаг для себя. Авторский интерактив для самонаблюдения.">
+    <meta name="referrer" content="no-referrer">
     <title>Чекап потребностей — Greendiz</title>
-<style>
-
-:root{--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'Lora',serif;--sans:'Onest',sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{font:inherit;cursor:pointer}button:disabled{cursor:default}
-button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
-[tabindex='-1']:focus{outline:none}
-a{color:var(--blue);text-underline-offset:4px}
-::selection{background:#dbe0ff;color:var(--ink)}
-.quiz{max-width:1240px;margin:auto;padding:48px 48px 40px;min-height:100svh}
-.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}
-[hidden]{display:none!important}
-h1,h2,h3,p{margin-top:0}h1,h2,h3{font-weight:400}
-h1,h2{font-family:var(--serif);letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
-h1{font-size:clamp(64px,7.2vw,92px);margin-bottom:28px}
-h2{font-size:54px;margin-bottom:24px}
-h3{font:400 29px/1.25 var(--serif);letter-spacing:-.025em;text-wrap:balance}
-em{font-weight:400;color:var(--blue)}.title-dot{color:var(--blue)}
-.eyebrow{font-size:14px;letter-spacing:.07em;line-height:1.5;font-weight:500;text-transform:uppercase}
-.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;min-height:calc(100svh - 88px)}
-.lead{font-size:19px;line-height:1.6;max-width:390px;margin-bottom:0}
-.intro-aside{background:var(--white);padding:28px 30px 24px;border-radius:6px}
-.art{width:100%;margin:0 auto 20px;max-width:360px}
-.art svg{display:block;width:100%;height:auto}
-.art-orb{animation:orbFloat 6s ease-in-out infinite}
-.art-caption{font:italic 22px/1.4 var(--serif);color:var(--blue);text-align:center;margin:0 0 22px}
-.intro-meta{font-size:16px;text-align:center;margin:0 0 18px}
-.primary,.secondary{min-height:54px;padding:14px 20px;border:1px solid var(--blue);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:16px;line-height:1.4;text-decoration:none;transition:background .2s,transform .2s,color .2s}
-.primary{background:var(--blue);color:#fff}.primary:hover{background:#253ca9}.primary:active,.secondary:active{transform:translateY(1px)}
-.primary svg,.secondary svg{width:20px;height:20px;flex:none}
-.secondary{background:transparent;border-color:var(--line);color:var(--ink)}.secondary:hover{background:#e8e5dd}
-.intro-aside>.primary{width:100%;justify-content:space-between}
-.text-button{background:none;border:0;border-bottom:1px solid #a6afd9;padding:8px 0 3px;min-height:40px;font-size:15px;color:var(--blue);text-align:left;line-height:1.45;transition:color .2s,border-color .2s}
-.text-button:hover{color:#24389d;border-bottom-color:currentColor}
-.privacy{font-size:14px;line-height:1.6;color:var(--muted);margin:16px 0 0;text-align:center}
-.intro-links{text-align:center;margin-top:8px}
-.small{font-size:14px;color:var(--muted);line-height:1.6}
-.conversation{display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px;height:calc(100svh - 88px);min-height:620px;max-height:1000px}
-.side-copy{display:flex;flex-direction:column;padding-top:30px}
-.side-copy h2{font-size:43px;line-height:1.13}.side-copy>p{font-size:16px;color:var(--muted)}
-.side-bottom{margin-top:auto;padding-bottom:12px}
-.chat-panel{min-width:0;min-height:0;display:flex;flex-direction:column;background:#faf8f3;border-radius:6px;overflow:hidden}
-.chat-top{display:flex;align-items:center;padding:18px 24px;gap:10px;font-size:14px}
-.chat-top .eyebrow{margin:0;text-transform:none;letter-spacing:0;font-size:15px}
-.progress-track{height:4px;background:#fff;flex-shrink:0}.progress-track span{display:block;height:100%;background:var(--blue);width:0;transition:width .4s ease}
-.messages{overflow-y:auto;padding:24px 24px 16px;flex:1;min-height:160px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c6c8d3 transparent}
-.chat-line{display:flex;margin-bottom:18px;align-items:flex-end}.chat-line:last-child{animation:reveal .3s ease both}
-.bubble{max-width:94%;background:#fff;border-radius:14px 14px 14px 3px;padding:16px 18px;font-size:17px;line-height:1.55}
-.bubble p:last-child{margin-bottom:0}
-.chat-line.user{justify-content:flex-end}.user .bubble{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px 14px 3px 14px;text-align:left;max-width:90%;padding:12px 17px;font-size:16px;transition:background .2s}
-.user .bubble:hover{background:var(--paper)}.user .bubble:focus-visible{outline-offset:3px}
-.answer-panel{border-top:1px solid var(--line);padding:18px 24px 16px;background:#faf8f3}
-.answer-prompt{font-size:16px;margin-bottom:14px}
-.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
-.choices::before{content:'';position:absolute;left:12.5%;right:12.5%;height:1px;top:13px;background:#afb7d5;pointer-events:none}
-.choice{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;border:0;background:transparent;border-radius:4px;padding:4px 4px 10px;min-height:100px;font-size:15px;color:var(--ink);line-height:1.4;transition:background .2s,color .2s}
-.choice::before{content:'';display:block;width:20px;height:20px;flex:none;border:1.5px solid #8b95b8;background:#faf8f3;border-radius:50%;transition:background .2s,border-color .2s,box-shadow .2s}
-.choice:hover{color:var(--blue)}.choice:hover::before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 4px #fff}
-.choice[aria-pressed=true]{color:var(--blue)}.choice[aria-pressed=true]::before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 4px #fff}
-.answer-help{font-size:14px;color:var(--muted);margin:12px 0 0}.choices>.primary{grid-column:1/-1;width:100%}.choices.is-complete::before{display:none}
-.result-heading{margin-bottom:28px}.result-heading h2{font-size:58px;margin-bottom:0}
-.result-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:stretch}
-.score-card{background:var(--blue);color:#fff;padding:28px 30px;border-radius:4px}.score-card .eyebrow{color:#e0e5ff;margin-bottom:8px}
-.score-number{display:flex;align-items:baseline;gap:16px;line-height:1.2;margin-bottom:26px}.score-number strong{font:400 100px/1.2 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}.score-number>span{color:#e0e5ff;font-size:18px}
-.score-track{height:3px;background:#8494ef;position:relative;margin:12px 7px}.score-track>span{position:absolute;top:50%;width:14px;height:14px;background:var(--paper);border-radius:50%;transform:translate(-50%,-50%);left:0;transition:left 1s cubic-bezier(.2,.8,.2,1)}
-.scale-labels{display:flex;justify-content:space-between;font-size:14px;color:#e0e5ff;margin-bottom:22px;font-variant-numeric:tabular-nums}
-.score-card>p:not(.eyebrow){font-size:16px;line-height:1.6}.score-card .score-note{border-top:1px solid #7180d7;padding-top:18px;margin:20px 0 0;color:#e0e5ff;font-size:14px}
-.insight-card{display:flex;flex-direction:column;padding:28px 30px;background:var(--white);border-radius:4px;min-width:0}
-.section-number{font-size:14px;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:18px}
-.insight-card h3{font-size:32px;margin-bottom:18px}.insight-card #observations p{font-size:17px;line-height:1.65;margin-bottom:16px}
-.result-actions{display:flex;flex-direction:column;gap:10px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
-.result-actions>.primary,.result-actions>.secondary{width:100%}
-.result-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:2px}
-.reflection{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px;border-top:1px solid var(--line);padding:26px 0 8px;margin-top:30px}
-.reflection .section-number{padding-top:5px}.reflection h3{font-size:27px;max-width:710px;margin-bottom:10px}
-.result-method{margin-top:10px}
-.review-view{max-width:800px;margin:auto}.review-view h2{font-size:54px}.review-view>p{color:var(--muted)}
-.review-row{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:35px minmax(0,1fr);gap:12px}.review-row>.small{padding-top:3px}.review-row p{margin-bottom:8px;font-size:17px}.review-row button{font-size:16px}.review-view>.primary{margin-top:25px}
-dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;max-width:680px;width:calc(100% - 32px);padding:42px;max-height:85svh;overflow-y:auto;font:16px/1.65 var(--sans)}
-dialog::backdrop{background:#15191680;backdrop-filter:blur(3px)}dialog h2{font-size:42px}dialog ul{padding-left:20px}dialog h3{font-size:25px;margin:25px 0 15px}
-.dialog-close{position:absolute;right:12px;top:10px;width:44px;height:44px;background:none;border:0;font-size:29px;color:var(--muted)}.dialog-actions{display:flex;gap:12px;flex-wrap:wrap}
-.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:#fff;padding:12px 20px;border-radius:4px;font-size:15px;box-shadow:0 5px 20px #0002;max-width:calc(100% - 32px);width:max-content;pointer-events:none}.notice:empty{display:none}
-@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@media(min-width:1450px){.quiz{padding-top:64px}.intro{min-height:calc(100svh - 112px)}}
-@media(max-width:1050px){.quiz{padding:32px 28px}.intro{gap:36px}.intro-aside{padding:24px}.conversation{grid-template-columns:210px minmax(0,1fr);gap:26px;height:calc(100svh - 64px)}.side-copy h2{font-size:37px}.result-grid{grid-template-columns:.8fr 1.2fr;gap:18px}.score-card,.insight-card{padding:25px}.choice{font-size:14px}}
-@media(max-width:800px){.conversation{display:block;height:calc(100svh - 32px);min-height:560px;max-height:none}.quiz:has(.conversation:not([hidden])){padding:16px}.side-copy{display:none}.chat-panel{height:100%}.bubble{max-width:94%}.result-grid{grid-template-columns:1fr 1.25fr}.score-number strong{font-size:80px}.score-number{gap:10px}.result-heading h2{font-size:50px}}
-@media(max-width:700px){.quiz{padding:30px 20px}.intro{display:block;min-height:0}.intro-copy{margin-bottom:28px}h1{font-size:clamp(52px,11vw,72px);margin-bottom:20px}.lead{font-size:18px;max-width:440px}.intro-aside{padding:20px 24px}.art{max-width:260px;margin-bottom:10px}.art-caption{font-size:21px;margin-bottom:18px}.intro-meta{margin-bottom:16px}.privacy{font-size:14px}.result-heading h2{font-size:clamp(38px,8vw,49px)}.result-grid{grid-template-columns:1fr;gap:16px}.score-card,.insight-card{padding:24px}.score-number strong{font-size:86px}.score-number{margin-bottom:20px}.score-card>p:not(.eyebrow){max-width:470px}.insight-card h3{font-size:29px}.reflection{grid-template-columns:1fr;gap:0;margin-top:24px;padding-top:24px}.reflection .section-number{margin-bottom:14px}.reflection h3{font-size:25px}.review-view h2{font-size:42px}.review-row{grid-template-columns:26px minmax(0,1fr)}dialog{padding:36px 24px}dialog h2{font-size:34px}.dialog-actions>*{width:100%}}
-@media(max-width:540px){.chat-top{padding:15px 18px}.messages{padding:18px 16px 12px}.bubble{padding:14px 16px;font-size:17px}.answer-panel{padding:16px}.answer-prompt{margin-bottom:12px}.choices{grid-template-columns:1fr;gap:7px}.choices::before{display:none}.choice{flex-direction:row;text-align:left;justify-content:flex-start;gap:14px;font-size:16px;min-height:52px;padding:12px 14px;border:1px solid #d6d9e5;background:#fff}.choice::before{width:18px;height:18px;background:#fff}.answer-help{font-size:14px;margin-top:10px}.conversation{min-height:650px}.result-links{gap:5px 20px}.intro-aside{padding:20px}.primary,.secondary{padding:14px 16px;font-size:16px}}
-
-
-html:has(dialog[open]){overflow:hidden}
-#about-dialog{padding:0;overflow:hidden}
-#about-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.dialog-header{position:relative;padding:36px 70px 20px 38px}
-.dialog-header h2{margin:0}
-#about-dialog .dialog-close{top:16px;right:16px;border-radius:50%;transition:background .2s,color .2s}
-#about-dialog .dialog-close:hover{background:#e4e5ef;color:var(--blue)}
-.dialog-body{padding:0 30px 30px 38px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#8996d9 #e9e7df}
-.dialog-body>:last-child{margin-bottom:0}
-.dialog-body::-webkit-scrollbar{width:9px}
-.dialog-body::-webkit-scrollbar-track{background:#e9e7df;border-radius:10px;margin-block:4px 12px}
-.dialog-body::-webkit-scrollbar-thumb{background:#8996d9;border:2px solid #e9e7df;border-radius:10px}
-.dialog-body::-webkit-scrollbar-thumb:hover{background:var(--blue)}
-@media(max-width:700px){
-#about-dialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100svh;height:100dvh;max-height:100svh;max-height:100dvh;border:0;border-radius:0}
-.dialog-header{padding:calc(30px + env(safe-area-inset-top)) calc(64px + env(safe-area-inset-right)) 22px calc(24px + env(safe-area-inset-left))}
-#about-dialog .dialog-close{top:calc(14px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
-.dialog-body{padding:0 calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+    <style>
+:root {
+    --paper: #f3efea;
+    --white: #fcfaf7;
+    --ink: #090d0b;
+    --muted: #605f5b;
+    --blue: #2e50c8;
+    --blue-past: #b8c6e8;
+    --navy: #17297a;
+    --sand: #e7e1da;
+    --sand-hover: #ddd5c9;
+    --sand-off: #d9d1c6;
+    --sand-text: #7f786d;
+    --sand-deep: #e1dcd6;
+    --line: rgba(9, 13, 11, .12);
+    --line-strong: #090d0b;
+    --serif: 'GDPSY Lora', Georgia, serif;
+    --sans: 'GDPSY Onest', Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(60, 50, 40, .06), 0 14px 28px -14px rgba(60, 50, 40, .22);
+    --shadow-blue: 0 22px 36px -18px rgba(46, 80, 200, .65), 0 4px 12px rgba(46, 80, 200, .2);
+    --radius: 4px;
+    --radius-panel: 6px;
+    --text-base: 17px;
+    --text-small: 15px;
+    --text-caption: 13px;
+    --text-label: 12px;
+    --control-height: 52px;
+    --nav-height: 56px;
+    --gap: 24px;
+    --page-width: 1320px;
+    --page-padding: 60px;
+    --pad: max(var(--page-padding), calc((100% - var(--page-width)) / 2));
 }
 
+* {
+    box-sizing: border-box;
+}
 
-.choices{grid-template-columns:repeat(5,minmax(0,1fr))}.choices::before{left:10%;right:10%}
-.choice{min-height:90px}.skip-answer{display:block;margin:5px auto 0;min-height:44px}
-.chat-top{justify-content:space-between}.chat-back{min-height:44px;padding:8px 0;font-size:14px}
-.chat-top .eyebrow{font-size:14px}.period{color:var(--muted);font-size:14px;margin:0 0 12px}
-.conversation{height:calc(100dvh - 88px)}
-.result-heading{max-width:780px}.result-heading>p{max-width:670px;color:var(--muted);margin:20px 0 0;font-size:17px}
-.result-grid{grid-template-columns:1fr 1.15fr;gap:24px}
-.needs-card{background:var(--blue);color:#fff;padding:30px;border-radius:4px;min-width:0}
-.needs-card h3{font-size:30px;margin:0 0 12px}.needs-card>.small{color:#e0e5ff;margin:0 0 24px}
-.need-row{margin:0 0 23px}.need-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:10px}
-.need-top h4{font-size:16px;font-weight:500;margin:0;line-height:1.4}.need-top>span{font-size:13px;color:#e0e5ff;text-align:right;line-height:1.4}
-.need-track{height:5px;background:#7180d7;border-radius:5px;position:relative;margin:0 7px}
-.need-dot{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--white);transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.2,.8,.2,1)}
-.need-row.no-data .need-track{background:repeating-linear-gradient(90deg,#8492db 0 10px,transparent 10px 17px)}
-.need-caption{display:flex;justify-content:space-between;font-size:12px;color:#e0e5ff;margin-top:7px;gap:8px}
-.need-note{font-size:13px;color:#e0e5ff;margin:6px 0 0}.needs-foot{border-top:1px solid #7180d7;padding-top:18px;margin:24px 0 0;font-size:14px;color:#e0e5ff}
-.insight-card{padding:30px}.insight-card h3{font-size:30px}.priority-copy{color:var(--muted);font-size:15px}
-.priorities{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
-.priority{border:1px solid var(--line);background:transparent;border-radius:3px;padding:12px;text-align:left;line-height:1.4;min-height:52px;font-size:14px;color:var(--ink);transition:background .2s,border-color .2s}
-.priority:hover{border-color:var(--blue)}.priority[aria-pressed=true]{border-color:var(--blue);background:#edf0ff;color:#253ca9}
-.detail{border-top:1px solid var(--line);padding-top:22px;margin-top:22px;animation:reveal .4s ease both}.detail h4{font:400 26px/1.3 var(--serif);margin:0 0 16px;letter-spacing:-.02em}
-.detail>p{font-size:16px}.detail .small{font-size:14px}.steps{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.step{border:1px solid var(--line);background:transparent;border-radius:3px;display:flex;gap:12px;align-items:flex-start;padding:12px;text-align:left;color:var(--ink);font-size:15px;line-height:1.5;transition:border-color .2s,background .2s}
-.step::before{content:'';width:18px;height:18px;margin-top:2px;flex:none;border:1px solid #8b95b8;border-radius:50%}.step:hover{border-color:var(--blue)}
-.step[aria-pressed=true]{border-color:var(--blue);background:#edf0ff}.step[aria-pressed=true]::before{background:var(--blue);box-shadow:inset 0 0 0 4px #fff;border-color:var(--blue)}
-.my-step{background:#e8ebf8;border-left:3px solid var(--blue);padding:18px;margin:18px 0 0;animation:reveal .4s ease both}.my-step h4{font:400 23px/1.3 var(--serif);margin:0 0 8px}.my-step p{margin:0;font-size:15px}
-.result-actions{margin-top:auto}.result-actions-wrap{margin-top:auto;padding-top:24px}.result-actions .primary{cursor:default}
-.reflection h3{font-size:25px}.review-row{grid-template-columns:1fr}.review-row .small{padding:0}.review-row p{margin-top:6px}
-.copy-fallback{display:block;width:100%;min-height:180px;margin-top:16px;padding:12px;border:1px solid var(--line);background:#fff;font:14px/1.5 var(--sans);color:var(--ink)}
-.text-button{min-height:44px}.intro-copy .small{margin:24px 0 0;max-width:390px}
-@media(max-width:1050px){.needs-card,.insight-card{padding:24px}.result-grid{grid-template-columns:1fr 1.1fr}.conversation{height:calc(100dvh - 64px)}.need-top{flex-direction:column;gap:3px}.choice{font-size:13px}}
-@media(max-width:800px){.conversation{height:calc(100dvh - 32px);min-height:600px}.result-grid{grid-template-columns:1fr 1.1fr}.chat-panel{height:100%}}
-@media(max-width:700px){.result-grid{grid-template-columns:1fr}.need-top{flex-direction:row}.result-heading>p{font-size:16px}.needs-card,.insight-card{padding:24px}.result-actions{margin-top:0}.intro-copy .small{margin-top:16px}.priorities{gap:8px}}
-@media(max-width:540px){.conversation{min-height:650px}.choices{grid-template-columns:1fr 1fr;gap:7px}.choices::before{display:none}.choice{min-height:44px;padding:9px 10px;gap:9px;font-size:14px;align-items:center}.choice:last-child{grid-column:1/-1}.choice::before{width:16px;height:16px}.skip-answer{margin:4px auto 0;font-size:14px}.answer-panel{padding:12px 16px}.answer-prompt{margin-bottom:8px;font-size:15px}.answer-help{margin-top:6px;font-size:12px}.period{font-size:13px;margin-bottom:8px}.chat-top{padding:6px 16px;gap:10px}.chat-back{font-size:13px}.chat-top .eyebrow{font-size:13px}.bubble{font-size:16px}.need-top>span{font-size:12px}.need-top h4{font-size:15px}.need-top{gap:8px}.priorities{grid-template-columns:1fr 1fr}.priority{font-size:13px;padding:10px}.result-heading h2{font-size:42px}}
-@media(max-height:700px) and (max-width:800px){.conversation{min-height:560px}.messages{min-height:100px}}
-</style></head>
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.55 var(--sans);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+input,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    max-width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+[tabindex='-1']:focus {
+    outline: none;
+}
+
+::selection {
+    background: rgba(46, 80, 200, .2);
+    color: var(--ink);
+}
+
+.step-card ::selection {
+    background: rgba(255, 255, 255, .35);
+    color: #fff;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(40px, 4.4vw, 64px);
+}
+
+h2 {
+    font-size: clamp(30px, 3vw, 44px);
+}
+
+h3 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0;
+}
+
+.eyebrow {
+    font-size: var(--text-label);
+    letter-spacing: .18em;
+    word-spacing: 3px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lead {
+    font-size: 20px;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+.hint {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.small {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.quiz {
+    min-height: 100svh;
+}
+
+.view {
+    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    margin: 32px var(--pad) 0;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 10px;
+    padding: 0 20px;
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    background: none;
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 500;
+    transition: background .2s;
+}
+
+.back:hover {
+    background: var(--sand-hover);
+}
+
+.back svg {
+    width: 14px;
+    height: 14px;
+}
+
+.caption {
+    min-width: 0;
+    padding-left: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.caption b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    font-size: var(--text-small);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.progress-track {
+    width: 136px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--blue);
+    transition: width .4s ease;
+}
+
+.screen {
+    padding: 48px var(--pad) 56px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+}
+
+.grid-equal {
+    align-items: stretch;
+}
+
+.col-text {
+    grid-column: span 5;
+    min-width: 0;
+}
+
+.col-main {
+    grid-column: span 7;
+    min-width: 0;
+}
+
+.col-half {
+    grid-column: span 6;
+    min-width: 0;
+}
+
+.col-3 {
+    grid-column: span 3;
+    min-width: 0;
+}
+
+.col-4 {
+    grid-column: span 4;
+    min-width: 0;
+}
+
+.col-8 {
+    grid-column: span 8;
+    min-width: 0;
+}
+
+.stack {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.primary,
+.secondary {
+    min-height: var(--control-height);
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background .2s, transform .2s, color .2s;
+}
+
+.primary svg,
+.secondary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.secondary {
+    background: var(--sand);
+    color: var(--ink);
+}
+
+.primary:hover,
+.primary:focus-visible {
+    background: var(--navy);
+}
+
+.secondary:hover {
+    background: var(--sand-hover);
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(1px);
+}
+
+.primary:disabled,
+.secondary:disabled {
+    background: var(--sand-off);
+    color: var(--sand-text);
+    transform: none;
+}
+
+.text-button {
+    width: fit-content;
+    min-height: 36px;
+    padding: 8px 0 2px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--blue);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    transition: color .2s;
+}
+
+.text-button:hover {
+    color: var(--navy);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.actions>.primary {
+    min-width: 180px;
+}
+
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.answers {
+    display: grid;
+    gap: 8px;
+}
+
+.groups {
+    display: grid;
+    gap: 28px;
+}
+
+.group-title {
+    font-weight: 500;
+}
+
+.answer-item {
+    display: grid;
+    gap: 8px;
+}
+
+.answer {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 16px;
+    align-items: center;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.answer:hover,
+.answer:has(input:checked) {
+    background: var(--white);
+}
+
+.answer:focus-visible,
+.answer:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.answer small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.answer input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1.5px solid rgba(9, 13, 11, .3);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.answer input[type='checkbox'] {
+    border-radius: var(--radius);
+}
+
+.answer input:checked {
+    border-color: var(--blue);
+    background: var(--blue);
+}
+
+.answer input[type='radio']:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.answer input[type='checkbox']:checked::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.answer-add::after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+    color: var(--muted);
+}
+
+[aria-busy=true] .answer {
+    cursor: default;
+}
+
+.limit-hint {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--sand-hover);
+    font-size: var(--text-small);
+    line-height: 1.45;
+}
+
+.custom-editor {
+    display: grid;
+    gap: 8px;
+}
+
+.custom-label {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.custom-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-row button {
+    min-height: 46px;
+    padding: 8px 18px;
+}
+
+.field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--sand);
+    transition: background .2s;
+}
+
+.field::placeholder {
+    color: var(--muted);
+}
+
+.custom-step {
+    min-height: 88px;
+    max-height: 180px;
+    resize: vertical;
+}
+
+.chosen {
+    display: grid;
+    gap: 8px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    background: var(--white);
+    line-height: 1.3;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 8px;
+}
+
+.choice {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.choice small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.35;
+    color: var(--muted);
+    transition: color .2s;
+}
+
+.choice:hover {
+    background: var(--white);
+}
+
+.choice:has(input:checked) {
+    background: var(--blue);
+    color: #fff;
+}
+
+.choice:has(input:checked) small {
+    color: rgba(255, 255, 255, .86);
+}
+
+.choice:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.meters {
+    display: flex;
+    gap: 12px;
+}
+
+.meter {
+    --on: var(--muted);
+    --off: rgba(9, 13, 11, .16);
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+}
+
+.meter i {
+    width: 4px;
+    border-radius: 1px;
+    background: var(--off);
+}
+
+.meter i:nth-child(1) {
+    height: 4px;
+}
+
+.meter i:nth-child(2) {
+    height: 7px;
+}
+
+.meter i:nth-child(3) {
+    height: 10px;
+}
+
+.meter i:nth-child(4) {
+    height: 13px;
+}
+
+.meter i:nth-child(5) {
+    height: 16px;
+}
+
+.meter i.on {
+    background: var(--on);
+}
+
+.meter-blue {
+    --on: var(--blue);
+}
+
+.choice:has(input:checked) .meter {
+    --on: #fff;
+    --off: rgba(255, 255, 255, .35);
+}
+
+.chat {
+    display: flex;
+    height: clamp(320px, 50svh, 460px);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.chat-log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.chat-log>:first-child {
+    margin-top: auto;
+}
+
+.chat-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity .3s;
+    animation: reveal .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.chat-line.user {
+    justify-content: flex-end;
+}
+
+.chat-line.user::before {
+    content: 'изменить';
+    font-size: var(--text-caption);
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.chat-line.user:hover::before,
+.chat-line.user:focus-within::before {
+    opacity: 1;
+}
+
+.bubble {
+    max-width: min(560px, 88%);
+    padding: 12px 18px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.bubble-bot {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.bubble-now {
+    padding: 14px 20px;
+    background: var(--sand-deep);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.bubble-edit {
+    background: var(--blue-past);
+    color: var(--ink);
+    font-weight: 500;
+    transition: background .2s, color .2s;
+}
+
+.chat-line.is-new .bubble-edit {
+    background: var(--blue);
+    color: #fff;
+}
+
+.chat-line .bubble-edit:hover,
+.chat-line .bubble-edit:focus-visible {
+    background: var(--navy);
+    color: #fff;
+}
+
+.chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.chat-note {
+    max-width: 360px;
+    margin: 0;
+}
+
+.path {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.path li {
+    position: relative;
+}
+
+.path li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: -8px;
+    left: 9px;
+    width: 1px;
+    background: var(--line);
+}
+
+.path-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: var(--text-small);
+    line-height: 1.35;
+    text-align: left;
+}
+
+button.path-item:hover .path-name {
+    color: var(--ink);
+}
+
+.path-name {
+    display: block;
+    padding-top: 1px;
+    transition: color .2s;
+}
+
+.path-name small {
+    display: block;
+    font-size: var(--text-caption);
+    font-weight: 400;
+}
+
+.is-current .path-item,
+.is-current .path-name {
+    color: var(--ink);
+}
+
+.is-current .path-name {
+    font-weight: 500;
+}
+
+.path-dot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--sand-off);
+    border-radius: 50%;
+}
+
+.is-done .path-dot {
+    background: var(--sand-off);
+}
+
+.is-done .path-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--ink);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.is-current .path-dot {
+    border-color: var(--ink);
+}
+
+.is-current .path-dot::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.range-card {
+    padding: 24px 32px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.range-heading {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+    padding-top: 64px;
+}
+
+.range-value {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 6px 16px rgba(40, 50, 90, .2);
+    color: var(--ink);
+    font: 500 24px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.range-value::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--white);
+}
+
+.rating-range {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.rating-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-progress {
+    background: transparent;
+}
+
+.rating-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.rating-range::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.range-ticks {
+    position: absolute;
+    top: 104px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.range-ticks span {
+    width: 1px;
+    height: 6px;
+    background: rgba(9, 13, 11, .35);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-top: 22px;
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.range-labels span:last-child {
+    text-align: right;
+}
+
+.widget {
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.focus-card,
+.step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 40px;
+    border-radius: var(--radius-panel);
+}
+
+.focus-card {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.step-card {
+    background: var(--blue);
+    box-shadow: var(--shadow-blue);
+    color: #fff;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.focus-card>.text-button,
+.step-card>.text-button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.step-card .eyebrow,
+.step-card p {
+    color: rgba(255, 255, 255, .86);
+}
+
+.step-card .card-title {
+    color: #fff;
+}
+
+.step-card .text-button {
+    color: #fff;
+}
+
+.step-card .text-button:hover {
+    color: #fff;
+    border-bottom-width: 2px;
+}
+
+.step-card .text-button:focus-visible {
+    background: rgba(255, 255, 255, .18);
+}
+
+.values-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.values-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin-inline: -12px;
+    padding: 12px;
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.value-row:hover,
+.value-row.is-active {
+    background: var(--white);
+}
+
+.value-name {
+    font-size: var(--text-base);
+    font-weight: 500;
+}
+
+.value-tag {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    background: var(--sand-off);
+    font-size: var(--text-small);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.value-row.is-strong .value-tag {
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+}
+
+.value-text {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.value-row .rating {
+    font: 500 26px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.value-row .rating small {
+    font: 400 var(--text-small) var(--sans);
+    color: var(--muted);
+}
+
+.value-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.value-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--blue);
+    transform-origin: left;
+    animation: barIn .7s ease both;
+}
+
+.value-row.is-weak .value-bar span {
+    background: var(--sand-off);
+}
+
+.result {
+    display: grid;
+    gap: var(--gap);
+    align-content: start;
+}
+
+.result-head {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.review-list {
+    display: grid;
+    gap: 8px;
+}
+
+.review-row {
+    display: grid;
+    gap: 6px;
+    padding: 16px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+    overflow-wrap: anywhere;
+}
+
+.review-row h3 {
+    font-size: 22px;
+}
+
+.review-row p {
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+.review-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.widget-center {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 20px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.practice-text {
+    display: grid;
+    gap: 4px;
+}
+
+.practice-text h2 {
+    font-size: clamp(28px, 2.5vw, 36px);
+}
+
+.practice-text .hint {
+    min-height: 3em;
+    margin: 10px 0;
+    font-size: 16px;
+    text-wrap: balance;
+}
+
+.practice-body {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: center;
+    width: 100%;
+    min-height: 80px;
+}
+
+.practice-meta {
+    position: absolute;
+    inset: 20px 48px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.button-row>* {
+    min-width: 180px;
+}
+
+.phases {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    text-align: left;
+}
+
+.phase {
+    min-width: 0;
+}
+
+.phase-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--sand);
+    overflow: hidden;
+}
+
+.phase-track b {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.phase span {
+    display: block;
+    margin-top: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.phase.is-current span {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.tally {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.tally b {
+    display: block;
+    font: 500 40px/1 var(--serif);
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.tally span {
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.field-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.field-group legend {
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+.picks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(76px, calc((100% - 40px) / 6)), 1fr));
+    gap: 8px;
+}
+
+.tile,
+.pick {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.tile {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    min-height: 56px;
+    padding: 10px 6px;
+    font-size: var(--text-caption);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.pick {
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    min-height: 68px;
+    padding: 12px 20px;
+}
+
+.tile input,
+.pick input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.tile svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.pick-name {
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.pick small {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.pick-scheme,
+.pick-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pick-scheme svg,
+.pick-time svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tile:hover,
+.pick:hover {
+    border-color: var(--sand-off);
+    background: var(--sand-off);
+}
+
+.tile:has(input:focus-visible),
+.pick:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.tile:has(input:disabled),
+.pick:has(input:disabled) {
+    opacity: .55;
+    cursor: default;
+}
+
+.tile:has(input:checked),
+.pick:has(input:checked) {
+    border-color: transparent;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.switch-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.switch-row small {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.switch-row input {
+    position: absolute;
+    left: 0;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switch {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--sand-off);
+    transition: background .2s;
+}
+
+.switch::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .2s;
+}
+
+.switch-row input:checked+.switch {
+    background: var(--blue);
+}
+
+.switch-row input:checked+.switch::after {
+    transform: translateX(20px);
+}
+
+.switch-row input:focus-visible+.switch {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check-label input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--blue);
+}
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 680px;
+    max-height: 85svh;
+    padding: 40px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.6 var(--sans);
+    overflow-y: auto;
+}
+
+dialog,
+.share-preview,
+.field {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+}
+
+dialog::backdrop {
+    background: rgba(9, 13, 11, .5);
+    backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+    animation: reveal .25s ease both;
+}
+
+dialog h2 {
+    margin-bottom: 16px;
+    font-size: 36px;
+}
+
+dialog h3 {
+    margin: 24px 0 12px;
+    font-size: 22px;
+}
+
+dialog p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font-size: 28px;
+    transition: background .2s, color .2s;
+}
+
+.dialog-close:hover {
+    background: var(--sand-hover);
+    color: var(--ink);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.share-preview {
+    max-height: 230px;
+    margin: 0 0 12px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    font: var(--text-small)/1.6 var(--sans);
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.link-output {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.export-text {
+    min-height: 200px;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    box-shadow: 0 5px 20px #0002;
+    color: #fff;
+    font-size: var(--text-small);
+    pointer-events: none;
+}
+
+.notice:empty {
+    display: none;
+}
+
+.no-script {
+    padding: 24px;
+    text-align: center;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+@keyframes barIn {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media (min-width: 1101px) {
+    .col-first {
+        order: -1;
+    }
+}
+
+@media (max-width: 1100px) {
+    .grid-split {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-split>.col-half {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --page-padding: 24px;
+        --nav-height: 52px;
+    }
+
+    .nav {
+        margin-top: 16px;
+    }
+
+    .caption {
+        display: none;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    .progress-track {
+        width: 80px;
+    }
+
+    .progress-label {
+        display: none;
+    }
+
+    .screen {
+        padding-top: 32px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-text,
+    .col-main,
+    .col-half,
+    .col-3,
+    .col-4,
+    .col-8 {
+        grid-column: 1 / -1;
+    }
+
+    .chat {
+        height: clamp(240px, 38svh, 340px);
+    }
+
+    .chat-log {
+        padding: 24px 20px;
+    }
+
+    .choices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .choice.has-meter {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
+    }
+
+    .path {
+        display: flex;
+    }
+
+    .path li {
+        flex: 1;
+    }
+
+    .path li:not(:last-child)::before {
+        top: 9px;
+        right: 0;
+        bottom: auto;
+        left: 20px;
+        width: auto;
+        height: 1px;
+    }
+
+    .path-item {
+        grid-template-columns: 20px;
+    }
+
+    .path-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .actions>.primary {
+        flex: 1 1 100%;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .range-card,
+    .widget,
+    .focus-card,
+    .step-card,
+    .values-card,
+    .widget-center,
+    .panel {
+        padding: 24px 20px;
+    }
+
+    dialog {
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 56px 24px 28px;
+        border-radius: 0;
+    }
+
+    dialog h2 {
+        font-size: 30px;
+    }
+
+    .dialog-actions>* {
+        width: 100%;
+    }
+
+    .picks {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-meta {
+        inset: 12px 20px auto;
+    }
+
+    .practice-text .hint {
+        min-height: 4.5em;
+    }
+
+    .tally b {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 420px) {
+    .answer {
+        padding: 12px 16px;
+    }
+
+    .custom-row {
+        flex-wrap: wrap;
+    }
+
+    .custom-row .field {
+        flex-basis: 100%;
+    }
+
+    .data-actions>* {
+        flex: 1 1 100%;
+    }
+}
+.scale {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+}
+
+.scale-input {
+    display: block;
+    width: 100%;
+    height: 112px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.scale-input::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.scale-input::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.scale-input::-moz-range-progress {
+    background: transparent;
+}
+
+.scale-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.scale-input::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.scale-input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+    background: transparent;
+}
+
+.scale-ticks {
+    position: absolute;
+    top: 78px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.scale-ticks span {
+    width: 1px;
+    height: 6px;
+    background: rgba(9, 13, 11, .35);
+}
+
+.scale-words {
+    position: relative;
+    height: 22px;
+    margin-top: -16px;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.scale-words span {
+    position: absolute;
+    top: 0;
+    left: calc(18px + (100% - 36px) * var(--k));
+    transform: translateX(-50%);
+    color: var(--muted);
+}
+
+.scale-words span:first-child {
+    left: 0;
+    transform: none;
+}
+
+.scale-words span:last-child {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.scale-words span.is-on {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+#alt .text-button {
+    color: var(--ink);
+}
+
+#alt .text-button:hover {
+    color: var(--blue);
+}
+
+.ring-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.ring-card .ring {
+    margin-top: auto;
+}
+
+.ring-card .ring-legend {
+    margin-bottom: auto;
+}
+
+.ring {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.ring-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ring-hole {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.ring-center {
+    display: grid;
+    gap: 4px;
+    width: var(--hole);
+    text-align: center;
+}
+
+.ring-title {
+    font: 500 22px/1.15 var(--serif);
+    letter-spacing: -.03em;
+    text-wrap: balance;
+}
+
+.ring-sub {
+    font-size: var(--text-small);
+    line-height: 1.3;
+    color: var(--muted);
+}
+
+.ring-track {
+    fill: #efebe5;
+    stroke: #efebe5;
+    stroke-width: 6;
+    stroke-linejoin: round;
+}
+
+.ring-wedge {
+    fill: var(--blue);
+    stroke: var(--blue);
+    stroke-width: 6;
+    stroke-linejoin: round;
+    transform-origin: 50% 50%;
+    animation: ringIn .7s cubic-bezier(.2, .8, .2, 1) both;
+    transition: opacity .2s;
+}
+
+.ring-skip {
+    fill: none;
+    stroke: rgba(9, 13, 11, .3);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+    stroke-linejoin: round;
+}
+
+.ring-focus {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.ring-hit {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.ring-label {
+    font: 400 15px var(--sans);
+    fill: var(--muted);
+    transition: fill .2s;
+}
+
+.ring-domain.is-active .ring-label {
+    fill: var(--blue);
+    font-weight: 500;
+}
+
+.has-active .ring-domain:not(.is-active) .ring-wedge {
+    opacity: .4;
+}
+
+.ring-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    margin-top: 12px;
+}
+
+.ring-legend>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-skip {
+    width: 14px;
+    height: 14px;
+    border: 1.5px dashed rgba(9, 13, 11, .4);
+    border-radius: 2px;
+}
+
+.result-stack {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--gap);
+}
+
+.answer-chips {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.answer-chip {
+    padding: 1px 10px;
+    border-radius: var(--radius);
+    background: rgba(9, 13, 11, .06);
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.review-item {
+    display: grid;
+    gap: 2px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+}
+
+.big-title {
+    font-size: 30px;
+    line-height: 1.12;
+}
+
+.step-card .big-title {
+    color: #fff;
+}
+
+.reflect-title {
+    font-size: 22px;
+}
+
+.answer-list {
+    display: grid;
+    flex: 1;
+    align-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@keyframes ringIn {
+    from {
+        opacity: 0;
+        transform: scale(.6)
+    }
+}
+
+@media (max-width: 760px) {
+    .scale-words {
+        height: 44px;
+    }
+
+    .scale-words span:not(:first-child):not(:last-child) {
+        display: none;
+    }
+
+    .scale-words span.is-on:not(:first-child):not(:last-child) {
+        display: block;
+        top: 22px;
+    }
+
+    #chat-eyebrow {
+        display: none;
+    }
+
+    .ring-title {
+        font-size: 17px;
+    }
+
+    .big-title {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
 <body>
-<main class="quiz" id="quiz" aria-label="Чекап потребностей">
-<section id="intro" class="intro view">
- <div class="intro-copy"><h1>Чего вам<br>сейчас<br><em>не хватает</em><span class="title-dot">?</span></h1>
- <p class="lead">Небольшая пауза, чтобы прислушаться к себе и понять, каким потребностям хочется уделить внимание.</p>
- <p class="small">Вспомните последние две недели. Здесь нет правильных ответов — только ваш опыт.</p></div>
- <div><div class="intro-aside"><div class="art"><svg viewBox="0 0 380 270" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false">
-<circle cx="190" cy="136" r="105" stroke="#e9e5dc" stroke-width="1.5" stroke-dasharray="3 7"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" fill="#324bc5"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(60 190 136)" fill="#d5dcf6"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(120 190 136)" fill="#bfc6a8"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(180 190 136)" fill="#e9e5dc"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(240 190 136)" fill="#abb6e7"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(300 190 136)" fill="#ece9e1"/>
-<path d="M190 47C174 47 162 65 162 91" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M113 181C122 196 143 201 165 188" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M268 92C260 77 238 72 216 85" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
-<circle cx="190" cy="136" r="28" fill="#fffdfa"/>
-<g class="art-orb"><circle cx="190" cy="136" r="17" fill="#324bc5"/><path d="M184 131C186 128 189 127 192 128" stroke="#d5dcf6" stroke-width="1.5" stroke-linecap="round"/></g>
-<circle cx="292" cy="58" r="10" fill="#bfc6a8"/>
-<circle cx="85" cy="201" r="7" fill="#324bc5"/>
-<path d="M80 74H94M87 67V81" stroke="#abb6e7" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M285 214C294 209 300 211 304 218" stroke="#abb6e7" stroke-width="1.5" stroke-linecap="round"/>
-</svg></div>
- <p class="art-caption">Найти место для себя</p><p class="intro-meta">12 вопросов · около 4 минут</p>
- <button class="primary" id="start" type="button">Начать</button>
- <p class="privacy">Ответы обрабатываются на этой странице.<br>Для самонаблюдения; не заменяет консультацию.</p></div>
- <div class="intro-links"><button class="text-button about" type="button">О подходе и источниках</button></div></div>
-</section>
-<section id="conversation" class="conversation view" hidden>
- <aside class="side-copy"><h2>Сначала —<br><em>прислушаться.</em></h2><p>Вспомните последние две недели. Выбирайте то, что ближе вашему опыту.</p><div class="side-bottom"><button class="text-button about" type="button">О подходе и источниках</button></div></aside>
- <div class="chat-panel"><div class="chat-top"><span id="progress-label" class="eyebrow"></span><button id="back" class="text-button chat-back" type="button">Назад</button></div>
- <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="progress-fill"></span></div>
- <div id="messages" class="messages" aria-label="История разговора"></div>
- <div class="answer-panel"><p class="period">В последние две недели…</p><p id="answer-prompt" class="answer-prompt">Как часто это было?</p>
- <div id="choices" class="choices" role="group" aria-labelledby="answer-prompt"></div>
- <button id="skip" class="text-button skip-answer" type="button">Затрудняюсь ответить</button><p id="answer-help" class="answer-help">Ответ можно изменить — нажмите на него в переписке.</p></div></div>
-</section>
-<section id="result" class="result view" hidden>
- <div class="result-heading"><h2>Что сейчас<br><em>важно для вас.</em></h2><p>Перед вами — ваши ответы о последних двух неделях. Посмотрите, чего было достаточно, а чего хотелось бы больше.</p></div>
- <div class="result-grid"><div class="needs-card"><p class="eyebrow">ВАШИ ОТВЕТЫ</p><h3>Шесть направлений</h3><p class="small">Положение точки отражает средний ответ по направлению. Это не оценка вас и не сравнение с другими.</p><div id="needs-chart"></div><p class="needs-foot">Чем правее точка, тем чаще нужное вам присутствовало в повседневной жизни. Отсутствие точки означает, что ответов пока недостаточно.</p></div>
- <div class="insight-card"><h3 id="priority-heading">Чему хочется<br>уделить внимание?</h3><p class="priority-copy">Выберите любое направление — даже если по ответам там всё относительно благополучно.</p>
- <div id="priorities" class="priorities" role="group" aria-labelledby="priority-heading"></div>
- <button id="no-priority" class="text-button" type="button">Пока просто посмотрю результат</button>
- <p id="browse-note" class="small" hidden>Можно остановиться здесь. Если захотите, выберите направление позже.</p>
- <div id="detail" class="detail" hidden><p class="eyebrow">ВАШ ФОКУС</p><h4 id="detail-title"></h4><p id="detail-observation"></p><p id="detail-copy"></p><p class="small">Выберите один шаг, который подходит вам сейчас. Можно ничего не выбирать и вернуться к этому позже.</p><div id="steps" class="steps" role="group" aria-label="Небольшой шаг"></div></div>
- <div id="my-step" class="my-step" role="status" hidden><h4>Мой небольшой шаг</h4><p id="my-step-copy"></p></div>
- <div class="result-actions-wrap"><div class="result-actions"><button type="button" class="primary" id="discuss">Обсудить со специалистом</button><button type="button" id="copy" class="secondary">Скопировать результат</button><div class="result-links"><button type="button" id="review" class="text-button">Посмотреть ответы</button><button type="button" class="text-button restart">Пройти заново</button></div></div></div>
- </div></div>
- <div class="reflection"><span class="section-number">ВОПРОС ДЛЯ СЕБЯ</span><div><h3 id="reflection-question">Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?</h3></div></div>
- <div class="result-method"><button class="text-button about" type="button">О подходе и источниках</button><p class="small">Авторский инструмент для самонаблюдения. Не является диагностическим тестом.</p></div>
-</section>
-<section id="review-view" class="review-view view" hidden><h2>Можно <em>пересмотреть.</em></h2><p>Нажмите на ответ, если хотите его изменить. Остальные ответы сохранятся.</p><div id="review-list"></div><button type="button" class="primary" id="back-result">Вернуться к результату</button></section>
-</main>
-<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><h2 id="about-title">Немного<br><em>о подходе.</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body">
- <p>«Чекап потребностей» — авторский интерактив для самонаблюдения. Он предлагает вспомнить последние две недели и посмотреть, насколько в повседневной жизни находилось место для отдыха, устойчивости, близости, свободы выбора, развития и радости.</p>
- <p>Шесть направлений — рабочая группировка для этого интерактива, а не универсальная классификация потребностей. Вопросы, тексты и рекомендации написаны специально для него. Инструмент не проходил психометрическую валидацию, не определяет причины состояния и не ставит диагноз.</p>
- <h3>Как читать результат</h3><p>Ответы от «Почти никогда» до «Почти всегда» получают значения от 0 до 4. Для каждого направления рассчитывается среднее двух ответов. На шкале показывается положение этого среднего, без диагностических порогов, процентов и общего балла.</p>
- <p>Ответ «Затрудняюсь ответить» исключается из расчёта. Если остаётся один ответ, рядом появляется соответствующая пометка. Если оба ответа пропущены, точка не показывается. Выбранный фокус — ваш личный приоритет, а не заключение алгоритма.</p>
- <h3>Источники и границы использования</h3><ul>
- <li><a href="https://www.cnvc.org/images/pdf/Feelings-Needs-CNVC.pdf" target="_blank" rel="noopener noreferrer">CNVC — Feelings and Needs Inventory ↗</a><br>Ориентир для тем потребностей: отдыха, поддержки, безопасности, выбора, развития и радости. Готовый перечень не воспроизводится.</li>
- <li><a href="https://selfdeterminationtheory.org/theory/" target="_blank" rel="noopener noreferrer">Self-Determination Theory — обзор теории ↗</a><br>Теоретическая опора для тем автономии, компетентности и связи с другими людьми. Опросники SDT, их вопросы и ключи не используются.</li>
- </ul><p>Теоретические источники не подтверждают валидность именно этого интерактива. Его результат — повод для размышления или разговора со специалистом.</p>
- <p class="small">Ответы и выбранный шаг хранятся только в памяти открытой страницы и удаляются при перезагрузке. Отправки ответов на сервер и регистрации нет. Шрифты Lora и Onest загружаются из Google Fonts; при отсутствии интернета используются системные шрифты.</p>
-</div></dialog>
-<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Начать <em>заново?</em></h2><p>Текущие ответы и выбранный шаг будут очищены.</p><div class="dialog-actions"><button type="button" id="confirm-restart" class="primary">Начать заново</button><button type="button" id="cancel-restart" class="secondary" autofocus>Оставить ответы</button></div></dialog>
-<p id="notice" role="status" class="notice"></p><noscript>Для прохождения чекапа включите JavaScript в браузере.</noscript>
-<script>
-'use strict';
-const domains = [
- {title:'Отдых и восстановление', short:'Отдых', copy:'Какой отдых помогает именно вам? Иногда хочется тишины, иногда — смены занятия или возможности ничего не решать.', steps:['Освободить десять минут от задач.','Перенести одно необязательное дело.','Подумать, какую нагрузку можно разделить.'], reflection:'Как вы обычно замечаете, что вам пора отдохнуть?'},
- {title:'Безопасность и устойчивость', short:'Устойчивость', copy:'Присмотритесь, что даёт вам ощущение опоры: понятный план, спокойное место, доступная помощь или привычный порядок дня.', steps:['Уточнить один вопрос, который создаёт неопределённость.','Составить посильный план на завтра.','Определить, к кому можно обратиться за практической помощью.'], reflection:'Что помогает вам чувствовать чуть больше опоры в повседневной жизни?'},
- {title:'Близость и поддержка', short:'Поддержка', copy:'Поддержка бывает разной. Возможно, вам хочется быть услышанными, провести время вместе или получить конкретную помощь.', steps:['Написать человеку, с которым комфортно.','Предложить короткую встречу.','Прямо попросить о подходящей вам поддержке.'], reflection:'Какую поддержку вам хотелось бы получить и как можно о ней попросить?'},
- {title:'Свобода выбора и личное пространство', short:'Свобода выбора', copy:'Где сейчас есть место вашему собственному решению? Это может быть небольшой выбор в повседневной жизни.', steps:['Выбрать одно дело по своему желанию.','Взять паузу перед ответом на просьбу.','Обозначить одну границу там, где это безопасно.'], reflection:'В каком небольшом решении вам хотелось бы больше учитывать собственное желание?'},
- {title:'Развитие и ощущение «я справляюсь»', short:'Развитие', copy:'Попробуйте заметить не только то, что ещё предстоит, но и то, что уже получается. Развитие может идти в удобном вам темпе.', steps:['Отметить одно завершённое дело.','Разбить сложную задачу на посильные части.','Уделить немного времени интересному навыку.'], reflection:'Что у вас получилось недавно, даже если это кажется чем-то небольшим?'},
- {title:'Радость и интерес к жизни', short:'Радость', copy:'Что обычно вызывает у вас хотя бы небольшой интерес или удовольствие? Можно начать с чего-то знакомого и доступного.', steps:['Вернуться к приятному занятию.','Запланировать небольшое событие, которого хочется ждать.','Попробовать что-то новое без требования получить результат.'], reflection:'Чего приятного вам хотелось бы добавить в один из ближайших дней?'}
-];
-const questions = [
- {d:0,t:'Удавалось ли вам отдыхать так, чтобы почувствовать восстановление?'},
- {d:1,t:'Было ли у вас место, где вы могли чувствовать себя спокойно и безопасно?'},
- {d:2,t:'Был ли рядом человек, с которым вы могли поделиться важным и почувствовать, что вас слышат?'},
- {d:3,t:'Получалось ли учитывать собственные желания, принимая повседневные решения?'},
- {d:4,t:'Получалось ли замечать, что вы справляетесь хотя бы с частью повседневных задач?'},
- {d:5,t:'Находилось ли время для занятий, которые приносят вам удовольствие?'},
- {d:0,t:'Получалось ли делать паузу, когда вы замечали усталость?'},
- {d:1,t:'Было ли в повседневной жизни достаточно понятности, чтобы планировать ближайшие дни?'},
- {d:2,t:'Хватало ли вам тёплого общения?'},
- {d:3,t:'Удавалось ли обозначать свои границы, когда вам что-то не подходило?'},
- {d:4,t:'Была ли возможность учиться или пробовать то, что вам интересно?'},
- {d:5,t:'Было ли в ваших днях что-то, чего вы ждали с интересом?'}
-];
-const labels = ['Почти никогда','Редко','Иногда','Часто','Почти всегда'];
-const SKIP = 'skip', $ = id => document.getElementById(id);
-let answers=Array(12).fill(null), current=0, editing=false, editOrigin='conversation', editReturn=0, focusDomain=null, chosenStep=null, noticeTimer;
-function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
-function meanLabel(value){return Number.isInteger(value)?labels[value]:labels[Math.floor(value)]+' / '+labels[Math.ceil(value)];}
-function answerLabel(value){return value===SKIP?'Затрудняюсь ответить':labels[value];}
-function summarize(values){
- if(values.length!==12||values.some(v=>v!==SKIP&&(!Number.isInteger(v)||v<0||v>4)))throw new Error('Нужны все 12 ответов');
- return domains.map((_,d)=>{const valid=values.filter((v,i)=>questions[i].d===d&&v!==SKIP);return {count:valid.length,mean:valid.length?valid.reduce((sum,v)=>sum+v,0)/valid.length:null};});
-}
-function show(id){document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==id);const h=$(id).querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo({top:0,behavior:'smooth'});}
-function speak(text){const line=node('div','chat-line'),bubble=node('div','bubble');bubble.append(node('p','',text));line.append(bubble);$('messages').append(line);return bubble;}
-function renderChat(){
- $('messages').replaceChildren();speak('Вспомните последние две недели. Можно отвечать приблизительно или выбрать «Затрудняюсь ответить».');
- const end=Math.min(current,11);
- for(let i=0;i<=end;i++){speak(questions[i].t);if(answers[i]!==null&&!(editing&&i===current)){const line=node('div','chat-line user'),b=node('button','bubble',answerLabel(answers[i]));b.type='button';b.setAttribute('aria-label','Изменить ответ: '+questions[i].t+' '+answerLabel(answers[i]));b.addEventListener('click',()=>edit(i,'conversation'));line.append(b);$('messages').append(line);}}
- const count=answers.filter(v=>v!==null).length,complete=current===12&&!editing;
- $('progress-label').textContent=editing?'Изменение ответа':complete?'Все ответы готовы':'Вопрос '+(current+1)+' из 12';
- $('progress-fill').style.width=count/12*100+'%';document.querySelector('.progress-track').setAttribute('aria-valuenow',String(count));
- $('back').hidden=current===0&&!editing;$('back').textContent=editing?'Отмена':'Назад';
- $('choices').replaceChildren();$('choices').classList.toggle('is-complete',complete);$('skip').hidden=complete;document.querySelector('.period').hidden=complete;
- if(complete){$('answer-prompt').textContent='Можно посмотреть, что получилось';const b=node('button','primary','Посмотреть результат');b.type='button';b.addEventListener('click',renderResult);$('choices').append(b);$('answer-help').textContent='Перед просмотром можно изменить любой ответ.';}
- else{$('answer-prompt').textContent=editing?'Выберите новый ответ':'Как часто это было?';labels.forEach((label,value)=>{const b=node('button','choice',label);b.type='button';b.setAttribute('aria-pressed',String(answers[current]===value));b.addEventListener('click',()=>choose(value));b.addEventListener('keydown',event=>{const step=['ArrowRight','ArrowDown'].includes(event.key)?1:['ArrowLeft','ArrowUp'].includes(event.key)?-1:0;if(!step&&!['Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?4:(value+step+5)%5;$('choices').children[next].focus();});$('choices').append(b);});$('answer-help').textContent=editing?'Остальные ответы сохранятся.':'Ответ можно изменить — нажмите на него в переписке.';}
- requestAnimationFrame(()=>{$('messages').scrollTo({top:$('messages').scrollHeight,behavior:'smooth'});const active=complete?$('choices').querySelector('button'):$('messages').lastElementChild?.querySelector('.bubble');if(active){active.tabIndex=active.tagName==='BUTTON'?0:-1;active.focus({preventScroll:true});}});
-}
-function choose(value){answers[current]=value;if(editing){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=answers.findIndex(v=>v===null);if(current===-1)current=12;}else current++;renderChat();}
-function edit(index,origin){editReturn=current;current=index;editing=true;editOrigin=origin;show('conversation');renderChat();}
-function cancelEdit(){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=editReturn;renderChat();}
-function drawChart(stats){
- $('needs-chart').replaceChildren();stats.forEach((stat,i)=>{const row=node('div','need-row'+(stat.count?'':' no-data')),top=node('div','need-top');top.append(node('h4','',domains[i].short));top.append(node('span','',stat.count?meanLabel(stat.mean):'Нет ответов'));row.append(top);
- const track=node('div','need-track');track.setAttribute('role','img');track.setAttribute('aria-label',domains[i].title+': '+(stat.count?'средний ответ '+stat.mean.toLocaleString('ru-RU')+' из 4; '+stat.count+' из 2 ответов':'недостаточно ответов'));
- if(stat.count){const dot=node('span','need-dot');dot.style.left='0%';track.append(dot);requestAnimationFrame(()=>requestAnimationFrame(()=>dot.style.left=stat.mean/4*100+'%'));}row.append(track);
- const captions=node('div','need-caption');captions.append(node('span','','Почти никогда'),node('span','','Почти всегда'));row.append(captions);
- if(stat.count===1)row.append(node('p','need-note','По одному ответу · второй не учтён'));if(stat.count===0)row.append(node('p','need-note','Оба ответа — «Затрудняюсь ответить»'));
- if(stat.count===2&&Math.abs(answers[i]-answers[i+6])>=3)row.append(node('p','need-note','Ответы заметно различаются — можно рассмотреть каждый отдельно.'));
- $('needs-chart').append(row);});
-}
-function renderResult(){const stats=summarize(answers);drawChart(stats);$('priorities').replaceChildren();domains.forEach((domain,i)=>{const b=node('button','priority',domain.short);b.type='button';b.setAttribute('aria-pressed',String(focusDomain===i));b.addEventListener('click',()=>selectDomain(i));$('priorities').append(b);});$('copy-fallback')?.remove();renderDetail(stats);show('result');}
-function selectDomain(i){if(focusDomain!==i)chosenStep=null;focusDomain=i;$('browse-note').hidden=true;renderDetail(summarize(answers));[...$('priorities').children].forEach((el,index)=>el.setAttribute('aria-pressed',String(index===i)));}
-function renderDetail(stats){
- $('detail').hidden=focusDomain===null;$('my-step').hidden=focusDomain===null||chosenStep===null;
- $('reflection-question').textContent=focusDomain===null?'Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?':domains[focusDomain].reflection;
- if(focusDomain===null)return;const domain=domains[focusDomain],stat=stats[focusDomain];$('detail-title').textContent=domain.title;
- const rows=questions.map((q,i)=>({q,v:answers[i]})).filter(row=>row.q.d===focusDomain);
- const observed=rows.map(row=>'«'+row.q.t+'» — '+answerLabel(row.v).toLowerCase()+'.').join(' ');
- $('detail-observation').textContent=observed;
- const valid=rows.filter(row=>row.v!==SKIP);let lead='';
- if(!stat.count)lead='По ответам пока недостаточно информации. При этом вы можете выбрать это направление по собственному ощущению. ';
- else if(valid.every(row=>row.v>=3))lead='В обоих ответах вы отметили «Часто» или «Почти всегда». Можно подумать, что помогает сохранять эту опору. ';
- else if(valid.every(row=>row.v<=1))lead='Здесь вы выбирали «Редко» или «Почти никогда». Можно начать с небольшого доступного шага или поддержки другого человека. ';
- if(stat.count===1&&lead)lead=lead.replace('В обоих ответах вы отметили','В единственном содержательном ответе вы отметили');
- $('detail-copy').textContent=lead+domain.copy;$('steps').replaceChildren();domain.steps.forEach((text,i)=>{const b=node('button','step',text);b.type='button';b.setAttribute('aria-pressed',String(chosenStep===i));b.addEventListener('click',()=>{chosenStep=chosenStep===i?null:i;renderDetail(summarize(answers));$('steps').children[i].focus({preventScroll:true});});$('steps').append(b);});
- if(chosenStep!==null)$('my-step-copy').textContent=domain.steps[chosenStep];
-}
-function renderReview(){$('review-list').replaceChildren();questions.forEach((q,i)=>{const row=node('div','review-row'),body=node('div');body.append(node('span','small',domains[q.d].title),node('p','',q.t));const b=node('button','text-button',answerLabel(answers[i])+' · изменить');b.type='button';b.addEventListener('click',()=>edit(i,'review-view'));body.append(b);row.append(body);$('review-list').append(row);});show('review-view');}
-function resultText(){const stats=summarize(answers);return ['Чекап потребностей','Мои ответы о последних двух неделях.',...domains.map((d,i)=>d.title+': '+(stats[i].count?'средний ответ '+stats[i].mean.toLocaleString('ru-RU')+' из 4 ('+stats[i].count+' из 2 ответов).':'недостаточно ответов.')),'Шкала: 0 — почти никогда, 1 — редко, 2 — иногда, 3 — часто, 4 — почти всегда. Ответы «Затрудняюсь ответить» не учитываются.',focusDomain!==null?'Мой фокус: '+domains[focusDomain].title+'.':'',chosenStep!==null&&focusDomain!==null?'Мой небольшой шаг: '+domains[focusDomain].steps[chosenStep]:'','Авторский инструмент для самонаблюдения, без психометрической валидации. Не заменяет консультацию специалиста.'].filter(Boolean).join('\n');}
-function notify(text){clearTimeout(noticeTimer);$('notice').textContent=text;noticeTimer=setTimeout(()=>$('notice').textContent='',4500);}
-$('start').addEventListener('click',()=>{show('conversation');renderChat();});$('skip').addEventListener('click',()=>choose(SKIP));
-$('back').addEventListener('click',()=>{if(editing){cancelEdit();return;}if(current>0)edit(current-1,'conversation');});
-$('review').addEventListener('click',renderReview);$('back-result').addEventListener('click',renderResult);
-$('no-priority').addEventListener('click',()=>{focusDomain=null;chosenStep=null;[...$('priorities').children].forEach(el=>el.setAttribute('aria-pressed','false'));renderDetail(summarize(answers));$('browse-note').hidden=false;});
-document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelector('.dialog-close').addEventListener('click',()=>$('about-dialog').close());
-document.querySelectorAll('dialog').forEach(d=>{let press=false;const outside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};d.addEventListener('pointerdown',e=>{press=e.target===d&&outside(e);});d.addEventListener('pointercancel',()=>{press=false;});d.addEventListener('click',e=>{if(press&&e.target===d&&outside(e))d.close();press=false;});d.addEventListener('close',()=>{press=false;});});
-document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>$('restart-dialog').showModal()));$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());
-$('confirm-restart').addEventListener('click',()=>{$('restart-dialog').close();answers=Array(12).fill(null);current=0;editing=false;editOrigin='conversation';focusDomain=null;chosenStep=null;$('browse-note').hidden=true;$('copy-fallback')?.remove();show('conversation');renderChat();});
-$('copy').addEventListener('click',async()=>{const text=resultText();try{await navigator.clipboard.writeText(text);$('copy-fallback')?.remove();notify('Результат скопирован');}catch{let field=$('copy-fallback');if(!field){field=node('textarea','copy-fallback');field.id='copy-fallback';field.readOnly=true;field.setAttribute('aria-label','Результат для ручного копирования');$('copy').after(field);}field.value=text;field.focus();field.select();notify('Выделенный текст можно скопировать вручную.');}});
-</script>
-</body></html>
+    <main class="quiz" id="quiz" aria-label="Чекап потребностей">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" /></svg>
+                Назад
+            </button>
+            <span class="caption"><b>Квиз</b> · Чекап потребностей</span>
+            <div class="progress" id="progress">
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0"
+                    aria-valuemax="12" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+        </header>
+        <section id="chat" class="screen view">
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow" id="chat-eyebrow"></p>
+                    <h2 id="chat-title" tabindex="-1"></h2>
+                    <p class="hint" id="chat-hint"></p>
+                    <p class="hint" id="first-note" hidden>Это не диагноз. Ответы никуда не отправляются.</p>
+                    <ol class="path" id="path" aria-label="Путь по чекапу"></ol>
+                </div>
+                <div class="col-8 stack">
+                    <div class="chat"><div class="chat-log" id="messages" role="log" aria-label="Переписка"></div></div>
+                    <div class="controls">
+                        <p class="small" id="answer-prompt"></p>
+                        <div class="scale" id="scale" hidden>
+                            <input class="scale-input" id="scale-input" type="range" min="0" max="4" step="1" value="2" aria-label="Как часто это было?">
+                            <div class="scale-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                            <div class="scale-words" id="scale-words" aria-hidden="true"></div>
+                        </div>
+                        <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-prompt"></div>
+                        <div class="custom-editor" id="custom-editor" hidden>
+                            <label class="custom-label" for="custom-step">Или напишите свой шаг</label>
+                            <div class="custom-row">
+                                <input class="field" id="custom-step" maxlength="150" autocomplete="off">
+                                <button type="button" class="secondary" id="custom-save">Записать</button>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <div id="alt"></div>
+                            <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ, чтобы изменить его.</p>
+                            <button type="button" class="primary" id="answer" hidden>Ответить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Что сейчас важно для вас</h2>
+                <p class="small">Это снимок ваших ответов о последних двух неделях. Он не оценивает вас и не сравнивает с другими людьми.</p>
+            </div>
+            <div class="grid grid-equal">
+                <div class="focus-card col-main">
+                    <p class="eyebrow">Ваш фокус сейчас</p>
+                    <h3 class="big-title" id="focus-title"></h3>
+                    <span class="answer-chips" id="focus-answers"></span>
+                    <p id="focus-copy"></p>
+                    <button type="button" class="text-button" id="edit-focus">Изменить направление</button>
+                </div>
+                <div class="result-stack col-text">
+                    <div class="step-card">
+                        <p class="eyebrow">Ваш небольшой шаг</p>
+                        <h3 class="big-title" id="step-title"></h3>
+                        <button type="button" class="text-button" id="edit-step">Изменить шаг</button>
+                    </div>
+                    <div class="values-card">
+                        <p class="eyebrow">Вопрос для себя</p>
+                        <h3 class="reflect-title" id="reflection-question"></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-equal">
+                <div class="values-card col-4">
+                    <p class="eyebrow">Что вы ответили</p>
+                    <ol class="answer-list" id="values-list"></ol>
+                </div>
+                <div class="widget ring-card col-8">
+                    <p class="eyebrow">Шесть направлений</p>
+                    <div class="ring" id="ring"></div>
+                    <div class="ring-legend small" aria-hidden="true">
+                        <span><span class="meter meter-blue"><i class="on"></i><i></i><i></i><i></i><i></i></span>Почти никогда</span>
+                        <span><span class="meter meter-blue"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Почти всегда</span>
+                        <span><span class="legend-skip"></span>Нет ответа</span>
+                    </div>
+                </div>
+            </div>
+            <div class="result-actions">
+                <div class="data-actions">
+                    <button type="button" class="primary" id="share">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
+                        Поделиться результатом
+                    </button>
+                    <button type="button" class="secondary" id="copy">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>
+                        Скопировать результат
+                    </button>
+                    <button type="button" class="secondary" id="discuss">Обсудить со специалистом</button>
+                </div>
+                <div class="result-links">
+                    <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                    <button type="button" class="text-button" id="restart">Начать заново</button>
+                </div>
+            </div>
+        </section>
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Ответы</p>
+                    <h2 id="review-title" tabindex="-1">Можно пересмотреть</h2>
+                    <p class="hint">Ваши ответы не обязаны оставаться прежними. Изменения отразятся в результате.</p>
+                    <div><button type="button" class="primary" id="back-result">Вернуться к результату</button></div>
+                </div>
+                <div class="col-main stack">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript в браузере.</p>
+    </noscript>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться результатом</h2>
+        <p>В ссылку войдут все 12 ответов, выбранное направление и небольшой шаг. Ниже показано, что увидит получатель.</p>
+        <label class="check-label" id="include-step-row" hidden>
+            <input type="checkbox" id="include-step">
+            <span>Включить мой собственный шаг</span>
+        </label>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока действия.</p>
+        <p id="share-status" class="small" role="status"></p>
+        <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        <div class="link-output" id="link-output" hidden>
+            <label for="result-link">Ссылка на результат</label>
+            <textarea id="result-link" class="field" rows="4" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
+    </dialog>
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие ответы, направление и шаг исчезнут.</p>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" id="cancel-restart">Оставить ответы</button>
+            <button type="button" class="primary" id="confirm-restart">Начать заново</button>
+        </div>
+    </dialog>
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <button type="button" class="secondary" id="select-export">Выделить текст</button>
+    </dialog>
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>Результат не отправляется автоматически. Скопируйте его или создайте ссылку и передайте специалисту сами.</p>
+    </dialog>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    <script>
+        'use strict';
+        (() => {
+            const $ = id => document.getElementById(id);
+            const domains = [
+                {title: 'Отдых и восстановление', short: 'Отдых', copy: 'Какой отдых помогает именно вам? Иногда хочется тишины, иногда — смены занятия или возможности ничего не решать.', steps: ['Освободить десять минут от задач.', 'Перенести одно необязательное дело.', 'Подумать, какую нагрузку можно разделить.'], reflection: 'Как вы обычно замечаете, что вам пора отдохнуть?'},
+                {title: 'Безопасность и устойчивость', short: 'Устойчивость', copy: 'Присмотритесь, что даёт вам ощущение опоры: понятный план, спокойное место, доступная помощь или привычный порядок дня.', steps: ['Уточнить один вопрос, который создаёт неопределённость.', 'Составить посильный план на завтра.', 'Определить, к кому можно обратиться за практической помощью.'], reflection: 'Что помогает вам чувствовать чуть больше опоры в повседневной жизни?'},
+                {title: 'Близость и поддержка', short: 'Поддержка', copy: 'Поддержка бывает разной. Возможно, вам хочется быть услышанными, провести время вместе или получить конкретную помощь.', steps: ['Написать человеку, с которым комфортно.', 'Предложить короткую встречу.', 'Прямо попросить о подходящей вам поддержке.'], reflection: 'Какую поддержку вам хотелось бы получить и как можно о ней попросить?'},
+                {title: 'Свобода выбора и личное пространство', short: 'Свобода выбора', copy: 'Где сейчас есть место вашему собственному решению? Это может быть небольшой выбор в повседневной жизни.', steps: ['Выбрать одно дело по своему желанию.', 'Взять паузу перед ответом на просьбу.', 'Обозначить одну границу там, где это безопасно.'], reflection: 'В каком небольшом решении вам хотелось бы больше учитывать собственное желание?'},
+                {title: 'Развитие и ощущение «я справляюсь»', short: 'Развитие', copy: 'Попробуйте заметить не только то, что ещё предстоит, но и то, что уже получается. Развитие может идти в удобном вам темпе.', steps: ['Отметить одно завершённое дело.', 'Разбить сложную задачу на посильные части.', 'Уделить немного времени интересному навыку.'], reflection: 'Что у вас получилось недавно, даже если это кажется чем-то небольшим?'},
+                {title: 'Радость и интерес к жизни', short: 'Радость', copy: 'Что обычно вызывает у вас хотя бы небольшой интерес или удовольствие? Можно начать с чего-то знакомого и доступного.', steps: ['Вернуться к приятному занятию.', 'Запланировать небольшое событие, которого хочется ждать.', 'Попробовать что-то новое без требования получить результат.'], reflection: 'Чего приятного вам хотелось бы добавить в один из ближайших дней?'}
+            ];
+            const questions = [
+                {d: 0, t: 'Удавалось ли вам отдыхать так, чтобы почувствовать восстановление?'},
+                {d: 1, t: 'Было ли у вас место, где вы могли чувствовать себя спокойно и безопасно?'},
+                {d: 2, t: 'Был ли рядом человек, с которым вы могли поделиться важным и почувствовать, что вас слышат?'},
+                {d: 3, t: 'Получалось ли учитывать собственные желания, принимая повседневные решения?'},
+                {d: 4, t: 'Получалось ли замечать, что вы справляетесь хотя бы с частью повседневных задач?'},
+                {d: 5, t: 'Находилось ли время для занятий, которые приносят вам удовольствие?'},
+                {d: 0, t: 'Получалось ли делать паузу, когда вы замечали усталость?'},
+                {d: 1, t: 'Было ли в повседневной жизни достаточно понятности, чтобы планировать ближайшие дни?'},
+                {d: 2, t: 'Хватало ли вам тёплого общения?'},
+                {d: 3, t: 'Удавалось ли обозначать свои границы, когда вам что-то не подходило?'},
+                {d: 4, t: 'Была ли возможность учиться или пробовать то, что вам интересно?'},
+                {d: 5, t: 'Было ли в ваших днях что-то, чего вы ждали с интересом?'}
+            ];
+            const labels = ['Почти никогда', 'Редко', 'Иногда', 'Часто', 'Почти всегда'];
+            const SKIP = 'skip', NONE = 'none', LAST = 11, FOCUS = 12, STEP = 13, READY = 14, MAX_STEP = 150;
+            const ASK_FOCUS = 'Чему хочется уделить внимание?', ASK_STEP = 'Какой небольшой шаг вам подходит?';
+            const hints = {
+                ask: 'Здесь нет правильных ответов, только ваш опыт.',
+                focus: 'Можно выбрать любое направление, даже если по ответам там всё благополучно. Можно ничего не выбирать.',
+                step: 'Шаг можно выбрать из готовых или написать свой. Можно ничего не выбирать и вернуться к этому позже.'
+            };
+            const RING = {r0: 76, R: 168, wide: '-310 -200 620 400', narrow: '-190 -190 380 380'};
+            let answers = Array(12).fill(null), focus, step, stage = 0, view = 'chat', editFrom = null;
+            let timer = null, hover = null, pinned = null, noticeTimer, stats = [], scaleValue = 2, scaleTouched = false;
+            const compact = window.matchMedia ? window.matchMedia('(max-width: 760px)') : {matches: false};
+            const el = (tag, cls, text) => {
+                const n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text !== undefined) n.textContent = text;
+                return n;
+            };
+            const btn = (text, cls, fn) => {
+                const b = el('button', cls, text);
+                b.type = 'button';
+                b.addEventListener('click', fn);
+                return b;
+            };
+            const answerLabel = v => v === SKIP ? 'Затрудняюсь ответить' : labels[v];
+            const hasFocus = () => typeof focus === 'number';
+            const rowsOf = d => [d, d + 6];
+            const qOf = s => (s >> 1) + (s & 1) * 6;
+            const customStep = () => hasFocus() && typeof step === 'string' ? step : '';
+            const stepText = (withCustom = true) => !hasFocus() ? '' : typeof step === 'number' ? domains[focus].steps[step] : withCustom && typeof step === 'string' ? step : '';
+            function nextStage() {
+                for (let s = 0; s <= LAST; s++) if (answers[qOf(s)] === null) return s;
+                if (focus === undefined) return FOCUS;
+                if (hasFocus() && step === undefined) return STEP;
+                return READY;
+            }
+            function prevStage(s) {
+                return s === READY ? (hasFocus() ? STEP : FOCUS) : s - 1;
+            }
+            function summarize(values) {
+                if (values.length !== 12 || values.some(v => v !== SKIP && (!Number.isInteger(v) || v < 0 || v > 4)))
+                    throw new Error('Нужны все 12 ответов');
+                return domains.map((_, d) => {
+                    const valid = rowsOf(d).map(i => values[i]).filter(v => v !== SKIP);
+                    return {count: valid.length, mean: valid.length ? valid.reduce((sum, v) => sum + v, 0) / valid.length : null};
+                });
+            }
+            function show(id) {
+                clearTimeout(timer);
+                timer = null;
+                view = id;
+                ['chat', 'result', 'review-view'].forEach(v => $(v).hidden = v !== id);
+                $('progress').hidden = id !== 'chat';
+                syncBack();
+            }
+            function syncBack() {
+                const first = view === 'chat' && stage === 0;
+                $('nav-back').hidden = first;
+                $('first-note').hidden = !first;
+            }
+            function notice(text) {
+                clearTimeout(noticeTimer);
+                $('notice').textContent = text;
+                noticeTimer = setTimeout(() => $('notice').textContent = '', 4500);
+            }
+            function meter(v) {
+                const m = el('span', 'meter');
+                m.setAttribute('aria-hidden', 'true');
+                for (let k = 0; k < 5; k++) m.append(el('i', typeof v === 'number' && k <= v ? 'on' : ''));
+                return m;
+            }
+            function choice(checked, text, sub, onPick, meters) {
+                const label = el('label', 'choice' + (meters ? ' has-meter' : '')), input = el('input'), body = el('span', 'choice-text');
+                input.type = 'radio';
+                input.name = 'choice';
+                input.checked = checked;
+                input.addEventListener('click', onPick);
+                body.append(document.createTextNode(text));
+                if (sub) body.append(el('small', '', sub));
+                label.append(input);
+                if (meters) {
+                    const box = el('span', 'meters');
+                    meters.forEach(v => box.append(meter(v)));
+                    label.append(box);
+                }
+                label.append(body);
+                return label;
+            }
+            function domainAnswers(d) {
+                return rowsOf(d).map(i => answerLabel(answers[i])).join(' · ');
+            }
+            function themeLine(j) {
+                const t = '«' + domains[j].title + '»';
+                return j === 0 ? 'Начнём с темы ' + t + '.' : j === 5 ? 'Последняя тема — ' + t + '.' : 'Дальше — ' + t + '.';
+            }
+            function renderPath() {
+                const list = $('path'), ask = stage <= LAST, theme = ask ? stage >> 1 : -1;
+                list.replaceChildren();
+                const add = (name, state, note, go, label) => {
+                    const li = el('li', 'is-' + state), body = el('span', 'path-name', name);
+                    const item = go ? btn('', 'path-item', go) : el('div', 'path-item');
+                    item.append(el('span', 'path-dot'), body);
+                    item.querySelector('.path-dot').setAttribute('aria-hidden', 'true');
+                    if (go) item.setAttribute('aria-label', label);
+                    if (state === 'current') li.setAttribute('aria-current', 'step');
+                    li.append(item);
+                    list.append(li);
+                };
+                domains.forEach((d, j) => {
+                    const done = answers[j] !== null && answers[j + 6] !== null && theme !== j;
+                    add(d.short, theme === j ? 'current' : done ? 'done' : 'todo', '', done ? () => edit(2 * j) : null, d.short + ': пройдено, изменить ответы');
+                });
+                const picking = stage === FOCUS || stage === STEP;
+                const picked = !picking && focus !== undefined && (focus === null || step !== undefined);
+                add('Направление и шаг', picking ? 'current' : picked ? 'done' : 'todo', '', picked ? () => edit(FOCUS) : null, 'Направление и шаг: выбрано, изменить');
+                add('Результат', stage === READY ? 'current' : 'todo', '', null, '');
+            }
+            function renderChat(moveFocus = true) {
+                clearTimeout(timer);
+                timer = null;
+                const log = $('messages'), box = $('choices'), alt = $('alt');
+                log.replaceChildren();
+                const lines = [];
+                const say = text => {
+                    const line = el('div', 'chat-line');
+                    line.append(el('div', 'bubble bubble-bot', text));
+                    log.append(line);
+                    lines.push(line);
+                };
+                const reply = (text, asked, to) => {
+                    const line = el('div', 'chat-line user'), b = btn(text, 'bubble bubble-edit', () => edit(to));
+                    b.setAttribute('aria-label', 'Изменить ответ: ' + asked + ' ' + text);
+                    line.append(b);
+                    log.append(line);
+                    lines.push(line);
+                };
+                say('Вспомните последние две недели. Можно отвечать приблизительно или выбрать «Затрудняюсь ответить».');
+                for (let i = 0; i <= Math.min(stage, LAST); i++) {
+                    const qi = qOf(i);
+                    if (i % 2 === 0) say(themeLine(i >> 1));
+                    say(questions[qi].t);
+                    if (i !== stage && answers[qi] !== null) reply(answerLabel(answers[qi]), questions[qi].t, i);
+                }
+                if (stage >= FOCUS) {
+                    say(ASK_FOCUS);
+                    if (stage !== FOCUS) reply(hasFocus() ? domains[focus].short : 'Пока не выбирать', ASK_FOCUS, FOCUS);
+                }
+                if (stage >= STEP && hasFocus()) {
+                    say(ASK_STEP);
+                    if (stage !== STEP) reply(stepText() || 'Пока без шага', ASK_STEP, STEP);
+                }
+                const lastUser = lines.findLastIndex(l => l.classList.contains('user'));
+                if (lastUser !== -1) lines[lastUser].classList.add('is-new');
+                lines.at(-1).firstElementChild.className = 'bubble bubble-now';
+                $('edit-hint').hidden = lastUser === -1;
+                log.scrollTop = log.scrollHeight;
+
+                const ask = stage <= LAST;
+                $('chat-eyebrow').textContent = ask ? 'Тема ' + ((stage >> 1) + 1) + ' из 6' : 'Выбор';
+                $('chat-title').textContent = ask ? domains[stage >> 1].title : 'Теперь — выбрать';
+                $('chat-hint').textContent = ask ? hints.ask : stage === FOCUS ? hints.focus : hints.step;
+                const count = answers.filter(v => v !== null).length;
+                $('progress-label').textContent = ask ? 'Вопрос ' + (stage + 1) + ' из 12' : 'Выбор';
+                $('progress-fill').style.width = count / 12 * 100 + '%';
+                document.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(count));
+                renderPath();
+
+                box.replaceChildren();
+                alt.replaceChildren();
+                $('custom-editor').hidden = stage !== STEP;
+                let list = [], current, prompt, cols = 3, altText = '', altValue;
+                if (stage <= LAST) {
+                    current = answers[qOf(stage)];
+                    scaleTouched = typeof current === 'number';
+                    scaleValue = scaleTouched ? current : 2;
+                    altText = 'Затрудняюсь ответить';
+                    altValue = SKIP;
+                } else if (stage === FOCUS) {
+                    prompt = 'Выберите одно направление.';
+                    current = hasFocus() ? focus : undefined;
+                    list = domains.map((d, value) => ({value, text: d.title, sub: domainAnswers(value), meters: rowsOf(value).map(i => answers[i])}));
+                    altText = 'Пока не выбирать';
+                    altValue = NONE;
+                } else if (stage === STEP) {
+                    prompt = 'Выберите один шаг или напишите свой.';
+                    current = typeof step === 'number' ? step : undefined;
+                    list = domains[focus].steps.map((text, value) => ({value, text}));
+                    altText = 'Пока без шага';
+                    altValue = NONE;
+                    $('custom-step').value = customStep();
+                }
+                $('scale').hidden = !ask;
+                $('choices').hidden = ask;
+                $('answer').hidden = !ask;
+                $('answer-prompt').hidden = ask;
+                $('answer-prompt').textContent = prompt || '';
+                if (ask) drawScale();
+                box.style.setProperty('--cols', String(cols));
+                list.forEach(o => box.append(choice(current === o.value, o.text, o.sub, () => pick(o.value), o.meters)));
+                alt.append(btn(altText, 'text-button', () => pick(altValue)));
+                syncBack();
+                if (moveFocus) requestAnimationFrame(() => (ask ? $('scale-input') : box.querySelector('input:checked, input'))?.focus({preventScroll: true}));
+            }
+            function drawScale() {
+                $('scale').style.setProperty('--p', String(scaleValue / 4));
+                $('scale-input').value = String(scaleValue);
+                $('scale-input').setAttribute('aria-valuetext', labels[scaleValue]);
+                $('answer').disabled = !scaleTouched;
+                $('scale-words').replaceChildren();
+                labels.forEach((text, k) => {
+                    const w = el('span', scaleTouched && k === scaleValue ? 'is-on' : '', text);
+                    w.style.setProperty('--k', String(k / 4));
+                    $('scale-words').append(w);
+                });
+            }
+            function touchScale() {
+                scaleValue = Number($('scale-input').value);
+                scaleTouched = true;
+                drawScale();
+            }
+            $('scale-input').addEventListener('input', touchScale);
+            $('scale-input').addEventListener('click', touchScale);
+            $('scale-input').addEventListener('keydown', e => {
+                if (e.key === 'Enter' && scaleTouched) {
+                    e.preventDefault();
+                    pick(scaleValue);
+                }
+            });
+            $('answer').addEventListener('click', () => {
+                if (scaleTouched) pick(scaleValue);
+            });
+            function pick(value) {
+                if (timer !== null) return;
+                $('choices').setAttribute('aria-busy', 'true');
+                timer = setTimeout(() => {
+                    timer = null;
+                    $('choices').removeAttribute('aria-busy');
+                    apply(value);
+                }, 220);
+            }
+            function apply(value) {
+                clearShare();
+                if (stage <= LAST) answers[qOf(stage)] = value;
+                else if (stage === FOCUS) {
+                    const f = value === NONE ? null : value;
+                    if (f !== focus) step = f === null ? null : undefined;
+                    focus = f;
+                } else if (stage === STEP) step = value === NONE ? null : value;
+                stage = nextStage();
+                if (stage === READY) {
+                    const origin = editFrom;
+                    editFrom = null;
+                    origin === 'review' ? renderReview() : renderResult();
+                    return;
+                }
+                renderChat();
+            }
+            function saveCustom() {
+                const text = $('custom-step').value.replace(/\s+/g, ' ').trim().slice(0, MAX_STEP);
+                if (stage !== STEP || !text || timer !== null) return;
+                apply(text);
+            }
+            $('custom-save').addEventListener('click', saveCustom);
+            $('custom-step').addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveCustom();
+                }
+            });
+            function edit(s, from = null) {
+                stage = s;
+                editFrom = from;
+                show('chat');
+                renderChat();
+            }
+            $('choices').addEventListener('keydown', e => {
+                const move = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+                const items = [...$('choices').querySelectorAll('input')];
+                if (!items.length || (!move && e.key !== 'Home' && e.key !== 'End')) return;
+                e.preventDefault();
+                const at = items.indexOf(document.activeElement);
+                const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (at + move + items.length) % items.length;
+                items[next].focus({preventScroll: true});
+            });
+            function lead(d, stat) {
+                const valid = rowsOf(d).map(i => answers[i]).filter(v => v !== SKIP);
+                let text = '';
+                if (!stat.count) text = 'По ответам пока недостаточно информации. При этом вы можете выбрать это направление по собственному ощущению. ';
+                else if (valid.every(v => v >= 3)) text = 'Можно подумать, что помогает сохранять эту опору. ';
+                else if (valid.every(v => v <= 1)) text = 'Можно начать с небольшого доступного шага или поддержки другого человека. ';
+                return text + domains[d].copy;
+            }
+            function setActive() {
+                const shown = hover !== null ? hover : pinned, lit = shown !== null ? shown : hasFocus() ? focus : null;
+                document.querySelectorAll('[data-domain]').forEach(n => n.classList.toggle('is-active', Number(n.dataset.domain) === lit));
+                $('ring').classList.toggle('has-active', shown !== null);
+                const title = $('ring-title'), sub = $('ring-sub');
+                if (!title) return;
+                if (shown !== null) {
+                    title.textContent = domains[shown].short;
+                    sub.textContent = stats[shown].count ? domainAnswers(shown) : 'Нет ответов';
+                } else if (hasFocus()) {
+                    title.textContent = domains[focus].short;
+                    sub.textContent = 'ваш фокус';
+                } else {
+                    title.textContent = 'Ваши ответы';
+                    sub.textContent = 'о последних двух неделях';
+                }
+            }
+            function track(node, d) {
+                node.dataset.domain = String(d);
+                node.addEventListener('pointerenter', () => { hover = d; setActive(); });
+                node.addEventListener('pointerleave', () => { hover = null; setActive(); });
+                node.addEventListener('click', () => { pinned = pinned === d ? null : d; setActive(); });
+            }
+            const NS = 'http://www.w3.org/2000/svg';
+            const svgEl = (tag, attrs = {}, cls = '') => {
+                const n = document.createElementNS(NS, tag);
+                if (cls) n.setAttribute('class', cls);
+                Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, String(v)));
+                return n;
+            };
+            const polar = (r, deg) => [r * Math.cos((deg - 90) * Math.PI / 180), r * Math.sin((deg - 90) * Math.PI / 180)];
+            function wedgePath(r, a0, a1) {
+                const r0 = RING.r0 + 3, rr = r - 3, [x0, y0] = polar(r0, a0 + 1.4), [x1, y1] = polar(rr, a0 + .8), [x2, y2] = polar(rr, a1 - .8), [x3, y3] = polar(r0, a1 - 1.4);
+                const f = n => n.toFixed(2);
+                return 'M' + f(x0) + ' ' + f(y0) + 'L' + f(x1) + ' ' + f(y1) + 'A' + f(rr) + ' ' + f(rr) + ' 0 0 1 ' + f(x2) + ' ' + f(y2) + 'L' + f(x3) + ' ' + f(y3) + 'A' + f(r0) + ' ' + f(r0) + ' 0 0 0 ' + f(x0) + ' ' + f(y0) + 'Z';
+            }
+            function drawRing() {
+                const narrow = compact.matches, root = $('ring');
+                root.replaceChildren();
+                const svg = svgEl('svg', {viewBox: narrow ? RING.narrow : RING.wide, role: 'img', 'aria-label': 'Шесть направлений: длина сектора показывает, как часто это было. Подробности в списке ответов.'}, 'ring-svg');
+                domains.forEach((d, i) => {
+                    const g = svgEl('g', {}, 'ring-domain'), base = i * 60;
+                    g.append(svgEl('path', {d: wedgePath(RING.R + 6, base, base + 60)}, 'ring-hit'));
+                    rowsOf(i).forEach((qi, k) => {
+                        const a0 = base + 3 + k * 28, a1 = a0 + 26, v = answers[qi];
+                        g.append(svgEl('path', {d: wedgePath(RING.R, a0, a1)}, 'ring-track'));
+                        if (v === SKIP) g.append(svgEl('path', {d: wedgePath(RING.R, a0, a1)}, 'ring-skip'));
+                        else g.append(svgEl('path', {d: wedgePath(RING.r0 + (RING.R - RING.r0) * (v + 1) / 5, a0, a1)}, 'ring-wedge'));
+                    });
+                    if (hasFocus() && focus === i) {
+                        const [fx0, fy0] = polar(RING.R + 12, base + 4), [fx1, fy1] = polar(RING.R + 12, base + 56);
+                        g.append(svgEl('path', {d: 'M' + fx0.toFixed(2) + ' ' + fy0.toFixed(2) + 'A' + (RING.R + 12) + ' ' + (RING.R + 12) + ' 0 0 1 ' + fx1.toFixed(2) + ' ' + fy1.toFixed(2)}, 'ring-focus'));
+                    }
+                    if (!narrow) {
+                        const [x, y] = polar(RING.R + 22, base + 30), label = svgEl('text', {x: x.toFixed(1), y: y.toFixed(1), 'dominant-baseline': 'middle', 'text-anchor': x > 14 ? 'start' : x < -14 ? 'end' : 'middle'}, 'ring-label');
+                        label.textContent = d.short;
+                        g.append(label);
+                    }
+                    track(g, i);
+                    svg.append(g);
+                });
+                const hole = el('div', 'ring-hole'), center = el('div', 'ring-center');
+                center.style.setProperty('--hole', (RING.r0 * 1.8 / (narrow ? 380 : 620) * 100).toFixed(1) + '%');
+                const title = el('p', 'ring-title'), sub = el('p', 'ring-sub');
+                title.id = 'ring-title';
+                sub.id = 'ring-sub';
+                center.append(title, sub);
+                hole.append(center);
+                root.append(svg, hole);
+                setActive();
+            }
+            function renderResult() {
+                editFrom = null;
+                hover = null;
+                pinned = null;
+                stats = summarize(answers);
+                $('focus-title').textContent = hasFocus() ? domains[focus].title : 'Можно пока не выбирать';
+                $('focus-copy').textContent = hasFocus() ? lead(focus, stats[focus]) : '';
+                $('focus-copy').hidden = !hasFocus();
+                $('focus-answers').replaceChildren();
+                if (hasFocus()) rowsOf(focus).forEach(k => $('focus-answers').append(el('span', 'answer-chip', answerLabel(answers[k]))));
+                $('focus-answers').hidden = !hasFocus();
+                $('edit-focus').textContent = hasFocus() ? 'Изменить направление' : 'Выбрать направление';
+                $('step-title').textContent = stepText() || 'Шаг можно выбрать позже';
+                $('edit-step').textContent = !hasFocus() ? 'Сначала выбрать направление' : stepText() ? 'Изменить шаг' : 'Выбрать шаг';
+                $('reflection-question').textContent = hasFocus() ? domains[focus].reflection : 'Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?';
+                $('values-list').replaceChildren();
+                domains.forEach((d, i) => {
+                    const stat = stats[i], li = el('li', 'value-row' + (hasFocus() && focus === i ? ' is-strong' : ''));
+                    const name = el('span', 'value-name', d.title);
+                    if (hasFocus() && focus === i) name.append(el('span', 'value-tag', 'Ваш фокус'));
+                    const chips = el('span', 'answer-chips');
+                    rowsOf(i).forEach(k => chips.append(el('span', 'answer-chip', answerLabel(answers[k]))));
+                    li.append(name, chips);
+                    const [a, b] = rowsOf(i).map(k => answers[k]);
+                    if (stat.count === 1) li.append(el('span', 'value-text', 'По одному ответу, второй не учтён.'));
+                    if (stat.count === 0) li.append(el('span', 'value-text', 'Оба ответа — «Затрудняюсь ответить».'));
+                    if (stat.count === 2 && Math.abs(a - b) >= 3) li.append(el('span', 'value-text', 'Ответы заметно различаются — можно рассмотреть каждый отдельно.'));
+                    track(li, i);
+                    $('values-list').append(li);
+                });
+                show('result');
+                drawRing();
+                $('result-title').focus({preventScroll: true});
+            }
+            if (compact.addEventListener) compact.addEventListener('change', () => { if (view === 'result') drawRing(); });
+            function renderReview() {
+                const root = $('review-list');
+                root.replaceChildren();
+                domains.forEach((d, j) => {
+                    const group = el('div', 'review-row');
+                    group.append(el('h3', '', d.title));
+                    [2 * j, 2 * j + 1].forEach(st => {
+                        const qi = qOf(st), item = el('div', 'review-item');
+                        item.append(el('p', '', questions[qi].t), btn(answerLabel(answers[qi]) + ' · изменить', 'text-button', () => edit(st, 'review')));
+                        group.append(item);
+                    });
+                    root.append(group);
+                });
+                const row = el('div', 'review-row'), actions = el('div', 'review-buttons');
+                row.append(el('h3', '', 'Направление и шаг'), el('p', '', hasFocus() ? domains[focus].title : 'Направление пока не выбрано'), el('p', '', stepText() || 'Шаг пока не выбран'));
+                actions.append(btn('Изменить направление', 'text-button', () => edit(FOCUS, 'review')));
+                if (hasFocus()) actions.append(btn('Изменить шаг', 'text-button', () => edit(STEP, 'review')));
+                row.append(actions);
+                root.append(row);
+                show('review-view');
+                $('review-title').focus({preventScroll: true});
+            }
+            function resultText(withCustom = true) {
+                const st = summarize(answers), own = stepText(withCustom);
+                return ['Чекап потребностей', 'Мои ответы о последних двух неделях.', ...domains.map((d, i) => d.title + ': ' + (st[i].count ? 'средний ответ ' + st[i].mean.toLocaleString('ru-RU') + ' из 4 (' + st[i].count + ' из 2 ответов).' : 'недостаточно ответов.')), 'Шкала: 0 — почти никогда, 1 — редко, 2 — иногда, 3 — часто, 4 — почти всегда. Ответы «Затрудняюсь ответить» не учитываются.', hasFocus() ? 'Мой фокус: ' + domains[focus].title + '.' : '', own ? 'Мой небольшой шаг: ' + own : '', 'Это не диагноз, а ответы для самонаблюдения.'].filter(Boolean).join('\n');
+            }
+            function shareText(withCustom) {
+                return resultText(withCustom) + '\n\nОтветы, включённые в ссылку:\n' + questions.map((q, i) => (i + 1) + '. ' + q.t + ' — ' + answerLabel(answers[i])).join('\n');
+            }
+            $('nav-back').addEventListener('click', () => {
+                if (view === 'review-view') return renderResult();
+                if (view === 'result') return edit(prevStage(READY));
+                if (editFrom) {
+                    const origin = editFrom;
+                    editFrom = null;
+                    return origin === 'review' ? renderReview() : renderResult();
+                }
+                if (stage > 0) {
+                    stage = prevStage(stage);
+                    renderChat();
+                }
+            });
+            $('edit-focus').addEventListener('click', () => edit(FOCUS, 'result'));
+            $('edit-step').addEventListener('click', () => edit(hasFocus() ? STEP : FOCUS, 'result'));
+            $('review').addEventListener('click', renderReview);
+            $('back-result').addEventListener('click', renderResult);
+            $('discuss').addEventListener('click', () => $('discuss-dialog').showModal());
+            $('copy').addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(resultText());
+                    notice('Результат скопирован.');
+                } catch {
+                    $('export-text').value = resultText();
+                    $('export-dialog').showModal();
+                    $('export-text').focus({preventScroll: true});
+                    $('export-text').select();
+                }
+            });
+            $('select-export').addEventListener('click', () => {
+                $('export-text').focus({preventScroll: true});
+                $('export-text').select();
+            });
+            document.querySelectorAll('dialog').forEach(d => {
+                d.querySelector('.dialog-close')?.addEventListener('click', () => d.close());
+                d.addEventListener('click', e => {
+                    const r = d.getBoundingClientRect();
+                    if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+                });
+            });
+            $('restart').addEventListener('click', () => $('restart-dialog').showModal());
+            $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
+            $('confirm-restart').addEventListener('click', () => {
+                $('restart-dialog').close();
+                answers = Array(12).fill(null);
+                focus = undefined;
+                step = undefined;
+                stage = 0;
+                editFrom = null;
+                clearShare();
+                if (location.hash) window.history.replaceState(null, '', location.pathname + location.search);
+                show('chat');
+                renderChat();
+            });
+            const PREFIX = '#needs-v1=', MAX_SNAPSHOT = 16000;
+            function snapshot(withCustom = true) {
+                const data = {version: 1, id: 'existing-needs', answers: [...answers], focusDomain: hasFocus() ? focus : null, chosenStep: hasFocus() && typeof step === 'number' ? step : null};
+                if (withCustom && customStep()) data.customStep = customStep();
+                return data;
+            }
+            function validateSnapshot(data) {
+                if (!data || data.version !== 1 || data.id !== 'existing-needs' || !Array.isArray(data.answers) || data.answers.length !== 12 || data.answers.some(v => v !== SKIP && (!Number.isInteger(v) || v < 0 || v > 4)))
+                    throw Error('format');
+                const valid = (value, max) => value === null || (Number.isInteger(value) && value >= 0 && value <= max);
+                const own = data.customStep === undefined ? null : data.customStep;
+                if (!valid(data.focusDomain, 5) || !valid(data.chosenStep, 2) || (data.focusDomain === null && data.chosenStep !== null))
+                    throw Error('selection');
+                if (own !== null && (typeof own !== 'string' || !own.trim() || own.length > MAX_STEP || /[\u0000-\u001f]/.test(own) || data.focusDomain === null || data.chosenStep !== null))
+                    throw Error('step');
+                return {version: 1, id: 'existing-needs', answers: [...data.answers], focusDomain: data.focusDomain, chosenStep: data.chosenStep, customStep: own};
+            }
+            function applySnapshot(data) {
+                const clean = validateSnapshot(data);
+                answers = clean.answers;
+                focus = clean.focusDomain;
+                step = clean.customStep !== null ? clean.customStep : clean.chosenStep;
+                stage = READY;
+                clearShare();
+                renderResult();
+            }
+            function clearShare() {
+                $('result-link').value = '';
+                $('share-preview').textContent = '';
+                $('link-output').hidden = true;
+                $('share-dialog').close();
+                $('export-dialog').close();
+                $('export-text').value = '';
+            }
+            function encodeSnapshot(data) {
+                const bytes = new TextEncoder().encode(JSON.stringify(data));
+                return btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            }
+            function decodeSnapshot(raw) {
+                if (!raw || raw.length > MAX_SNAPSHOT || !/^[A-Za-z0-9_-]+$/.test(raw)) throw Error('size');
+                const bytes = Uint8Array.from(atob(raw.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+                return validateSnapshot(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes)));
+            }
+            function sharePreview() {
+                $('link-output').hidden = true;
+                $('result-link').value = '';
+                $('share-preview').textContent = shareText($('include-step').checked);
+            }
+            $('share').addEventListener('click', () => {
+                $('include-step').checked = false;
+                $('include-step-row').hidden = !customStep();
+                sharePreview();
+                const web = /^https?:$/.test(location.protocol);
+                $('create-link').disabled = !web;
+                $('share-status').textContent = web ? 'Ссылка ещё не создана и не отправлена.' : 'Для общей ссылки разместите этот HTML на доступном сайте и откройте его по HTTPS. Локальный файл на другом устройстве недоступен.';
+                $('share-dialog').showModal();
+            });
+            $('include-step').addEventListener('change', sharePreview);
+            $('create-link').addEventListener('click', () => {
+                if (!/^https?:$/.test(location.protocol)) return;
+                const url = new URL(location.href);
+                url.hash = '';
+                url.searchParams.delete('gdpsy-interactive-demo');
+                url.hash = PREFIX.slice(1) + encodeSnapshot(snapshot($('include-step').checked));
+                if (url.href.length > MAX_SNAPSHOT) {
+                    $('share-status').textContent = 'Ссылка слишком длинная. Можно скопировать результат текстом.';
+                    return;
+                }
+                $('result-link').value = url.href;
+                $('link-output').hidden = false;
+                $('share-status').textContent = 'Ссылка готова. Скопируйте и отправьте её выбранному человеку самостоятельно.';
+                $('result-link').focus({preventScroll: true});
+            });
+            $('copy-link').addEventListener('click', async () => {
+                if (!$('result-link').value) return;
+                try {
+                    await navigator.clipboard.writeText($('result-link').value);
+                    $('share-status').textContent = 'Ссылка скопирована.';
+                } catch {
+                    $('result-link').focus({preventScroll: true});
+                    $('result-link').select();
+                    $('share-status').textContent = 'Автоматическое копирование недоступно. Ссылка выделена — скопируйте её вручную.';
+                }
+            });
+            function readIncoming() {
+                if (!location.hash) return;
+                try {
+                    if (!location.hash.startsWith(PREFIX)) throw Error('prefix');
+                    applySnapshot(decodeSnapshot(location.hash.slice(PREFIX.length)));
+                } catch {
+                    notice('Не удалось открыть результат: ссылка повреждена, имеет неподдерживаемый формат или версию. Можно начать новое прохождение.');
+                }
+            }
+            show('chat');
+            renderChat(false);
+            readIncoming();
+        })();
+    </script>
+</body>
+
+</html>

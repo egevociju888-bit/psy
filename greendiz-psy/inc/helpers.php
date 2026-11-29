@@ -56,6 +56,7 @@ function gdpsy_quiz_config() {
 		$modules[] = array( 'id' => $id, 'price' => gdpsy_price( $id ) ) + $module;
 	}
 	return array(
+		'archive' => gdpsy_archive_url(),
 		'modules' => $modules,
 		'prices'  => array(
 			'scratch' => gdpsy_price( 'base' ),
@@ -168,7 +169,19 @@ function gdpsy_demo_html( $file, $directory ) {
 			return $match[1] . $match[2] . $match[3] . $quote . $value . $quote;
 		}, $tag[0] );
 	}, $html );
-	return preg_replace_callback( '/url\(\s*(["\']?)([^)"\']*)\1\s*\)/i', function ( $match ) use ( $base ) {
-		return 'url(' . $match[1] . gdpsy_demo_url( $match[2], $base ) . $match[1] . ')';
-	}, $html );
+	if ( ! is_string( $html ) ) {
+		return '';
+	}
+	$parts = preg_split( '#(<script\b[^>]*>.*?</script\s*>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! is_array( $parts ) ) {
+		return '';
+	}
+	foreach ( $parts as $index => $part ) {
+		if ( $index % 2 === 0 ) {
+			$parts[ $index ] = preg_replace_callback( '/url\(\s*(["\']?)([^)"\']*)\1\s*\)/i', function ( $match ) use ( $base ) {
+				return 'url(' . $match[1] . gdpsy_demo_url( $match[2], $base ) . $match[1] . ')';
+			}, $part );
+		}
+	}
+	return implode( '', $parts );
 }

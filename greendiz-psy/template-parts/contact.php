@@ -3,13 +3,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $complete = gdpsy_contact_success();
-$gdpsy_contact_number = is_front_page() ? '' : '10';
+$gdpsy_contact_meta = empty( $args['page'] ) && is_front_page();
 $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
 ?>
-<section class="gz-block gz-contact gz-inner<?php echo ! empty( $args['dark'] ) ? ' gz-contact--dark' : ( ! empty( $args['light'] ) ? ' gz-contact--light' : '' ); ?>" id="gz-contact" data-contact-variant="main"<?php echo '' !== $gdpsy_contact_number ? ' data-screen-number="' . esc_attr( $gdpsy_contact_number ) . '"' : ''; ?> aria-labelledby="gz-contact-title"<?php echo ! empty( $args['popup_source'] ) ? ' data-popup-source' : ''; ?>>
-<?php if ( empty( $args['page'] ) ) : ?>
+<section class="gz-block gz-contact gz-inner<?php echo ! empty( $args['dark'] ) ? ' gz-contact--dark' : ( ! empty( $args['light'] ) ? ' gz-contact--light' : '' ); echo $gdpsy_contact_meta ? '' : ' gz-contact--plain'; ?>" id="gz-contact" data-contact-variant="main" aria-labelledby="gz-contact-title"<?php echo ! empty( $args['popup_source'] ) ? ' data-popup-source' : ''; ?>>
+<?php if ( $gdpsy_contact_meta ) : ?>
 <div class="gz-screen-meta">
-  <div class="gz-index"><?php if ( '' !== $gdpsy_contact_number ) : ?><span><?php echo esc_html( $gdpsy_contact_number ); ?></span><span class="gz-screen-slash" aria-hidden="true">/</span><?php endif; ?><span>Ваш первый шаг</span></div>
+  <div class="gz-index"><span>Ваш первый шаг</span></div>
   <div class="gz-screen-caption">Личный ответ</div>
 </div>
 <?php endif; ?>
@@ -21,7 +21,10 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
 </div>
 <form class="gz-contact-form" id="gz-contact-form" aria-label="Обсудить сайт" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php echo $complete ? ' data-contact-complete="true"' : ''; ?>>
 <div class="gz-contact-inputs"<?php echo $complete ? ' hidden' : ''; ?>><?php gdpsy_form_fields( 'contact' ); ?>
-  <label for="gz-message">Ваше сообщение</label>
+  <div class="gz-message-head">
+    <label for="gz-message">Ваше сообщение</label>
+    <p class="gz-message-stale" role="status" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 5.5v5.5"/><circle cx="10" cy="14.3" r="1.1"/></svg><span><span data-message-stale></span> <button class="gz-text-action" type="button" data-message-action="refresh">Обновить текст</button></span></p>
+  </div>
   <p class="gz-message-hint" id="gz-message-hint">Можно изменить или скопировать для мессенджера.</p>
   <div class="gz-message-box">
     <textarea class="gz-field" id="gz-message" name="message" rows="4" maxlength="5000" required aria-describedby="gz-message-hint"><?php echo esc_textarea( gdpsy_text( $args['message'] ?? 'Здравствуйте, Анастасия! Мне нужен сайт, давайте обсудим.' ) ); ?></textarea>

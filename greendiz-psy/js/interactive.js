@@ -83,7 +83,6 @@
     const body = results.querySelector('.gz-interactive-body');
     const count = results.querySelector('.gz-interactive-count');
     const chips = results.querySelector('.gz-interactive-chips');
-    const badge = scope.querySelector('.gz-interactive-panel-count');
     const reset = scope.querySelector('.gz-interactive-reset');
     const paramName = name => name.replace(/\[\d*\]$/, '');
     const pathOf = value => { const url = new URL(value, location.href); return url.pathname + url.search; };
@@ -132,7 +131,6 @@
         replaceContent(chips, next.chips);
         const total = next.chips.querySelectorAll('li').length;
         chips.hidden = total === 0;
-        if (badge) { badge.textContent = String(total); badge.hidden = total === 0; }
         if (reset) reset.hidden = total === 0;
         if (live) live.textContent = count.textContent;
         if (!fromForm) applyParams(url);
@@ -213,4 +211,61 @@
     const submitted = new URL(location.href).searchParams.get('selection_ids') || '';
     if (submitted !== ids.join(',')) submitSelection();
   }
+})();
+
+(() => {
+  const scope = window.GdpsyThemeScope || document;
+  const details = scope.querySelector('.gz-interactive-ref');
+  const body = details?.querySelector('.gz-interactive-ref-body');
+  const list = body?.querySelector('.gz-interactive-ref-tabs');
+  const groups = body ? [...body.querySelectorAll('.gz-interactive-ref-group')] : [];
+  if (!list || groups.length < 2) return;
+  const tabs = groups.map((group, index) => {
+    const title = group.querySelector('h3');
+    const tab = document.createElement('button');
+    const count = document.createElement('span');
+    tab.type = 'button';
+    tab.id = `${group.id}-tab`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', group.id);
+    tab.append(title.textContent.trim());
+    count.textContent = group.dataset.refCount || '';
+    tab.append(count);
+    title.classList.add('gz-sr-only');
+    group.setAttribute('role', 'tabpanel');
+    group.setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', () => select(index));
+    return tab;
+  });
+  function select(active) {
+    tabs.forEach((tab, index) => {
+      tab.setAttribute('aria-selected', String(index === active));
+      tab.tabIndex = index === active ? 0 : -1;
+      groups[index].hidden = index !== active;
+    });
+  }
+  list.addEventListener('keydown', event => {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    const current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    const next = (current + keys[event.key] + tabs.length) % tabs.length;
+    select(next);
+    tabs[next].focus();
+  });
+  list.append(...tabs);
+  list.hidden = false;
+  body.dataset.tabs = '';
+  select(0);
+  const openFromHash = () => {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = id ? scope.querySelector(`[id="${CSS.escape(id)}"]`) : null;
+    if (!target || !details.contains(target)) return;
+    details.open = true;
+    const index = groups.findIndex(group => group === target || group.contains(target));
+    if (index >= 0) select(index);
+  };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 })();

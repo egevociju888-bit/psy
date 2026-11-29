@@ -87,8 +87,7 @@ function gdpsy_enqueue() {
 		wp_enqueue_script( 'gdpsy-project-gipnopro', get_theme_file_uri( 'js/project-gipnopro.js' ), array(), gdpsy_asset_version( 'js/project-gipnopro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	if ( gdpsy_is_vdoh_case() ) {
-		wp_enqueue_style( 'gdpsy-vdoh-demo', get_theme_file_uri( 'css/vdoh-demo.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/vdoh-demo.css' ) );
-		wp_enqueue_style( 'gdpsy-project-vdoh', get_theme_file_uri( 'css/project-vdoh.css' ), array( 'gdpsy-vdoh-demo' ), gdpsy_asset_version( 'css/project-vdoh.css' ) );
+		wp_enqueue_style( 'gdpsy-project-vdoh', get_theme_file_uri( 'css/project-vdoh.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/project-vdoh.css' ) );
 		wp_enqueue_script( 'gdpsy-project-vdoh', get_theme_file_uri( 'js/project-vdoh.js' ), array(), gdpsy_asset_version( 'js/project-vdoh.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	wp_enqueue_script( 'gdpsy-content', get_theme_file_uri( 'js/content.js' ), array(), gdpsy_asset_version( 'js/content.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -121,6 +120,9 @@ function gdpsy_enqueue() {
 		$dependencies = is_singular( 'interactive' ) ? array( 'gdpsy-article' ) : array( 'gdpsy-theme' );
 		wp_enqueue_style( 'gdpsy-interactive', get_theme_file_uri( 'css/interactive.css' ), $dependencies, gdpsy_asset_version( 'css/interactive.css' ) );
 		wp_enqueue_script( 'gdpsy-interactive', get_theme_file_uri( 'js/interactive.js' ), array(), gdpsy_asset_version( 'js/interactive.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		if ( is_singular( 'interactive' ) ) {
+			wp_enqueue_script( 'gdpsy-interactive-detail', get_theme_file_uri( 'js/interactive-detail.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/interactive-detail.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
 	}
 	if ( gdpsy_is_courses_possibility() ) {
 		wp_enqueue_style( 'gdpsy-possibility-courses', get_theme_file_uri( 'css/possibility-courses.css' ), array( 'gdpsy-possibility-blog' ), gdpsy_asset_version( 'css/possibility-courses.css' ) );
@@ -143,7 +145,7 @@ function gdpsy_enqueue() {
 	if ( gdpsy_is_price_page() || gdpsy_is_courses_possibility() ) {
 		wp_enqueue_script( 'gdpsy-course-survey', get_theme_file_uri( 'js/course-survey.js' ), array( 'gdpsy-common', 'gdpsy-forms' ), gdpsy_asset_version( 'js/course-survey.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
-	if ( is_front_page() || gdpsy_is_price_page() ) {
+	if ( is_front_page() || gdpsy_is_price_page() || is_post_type_archive( 'portfolio' ) ) {
 		wp_enqueue_script( 'gdpsy-quiz', get_theme_file_uri( 'js/quiz.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/quiz.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	if ( is_front_page() ) {
@@ -160,6 +162,9 @@ function gdpsy_enqueue() {
 			wp_enqueue_script( 'gdpsy-home', get_theme_file_uri( 'js/home.js' ), array( 'gdpsy-common', 'gdpsy-audio' ), gdpsy_asset_version( 'js/home.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		} else {
 			wp_enqueue_script( 'gdpsy-portfolio', get_theme_file_uri( 'js/portfolio.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/portfolio.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			if ( is_post_type_archive( 'portfolio' ) ) {
+				wp_enqueue_script( 'gdpsy-portfolio-quiz', get_theme_file_uri( 'js/portfolio-quiz.js' ), array( 'gdpsy-quiz', 'gdpsy-portfolio' ), gdpsy_asset_version( 'js/portfolio-quiz.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+			}
 		}
 	}
 }

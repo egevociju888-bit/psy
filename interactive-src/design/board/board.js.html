@@ -1,0 +1,278 @@
+<div class="ui-wrap">
+  <div class="ui-bar" id="bar"></div>
+  <main id="grid"></main>
+  <section class="ui-note">
+    <h2>Что изменилось</h2>
+    <ul>
+      <li>Решение (2026-11-04): стартовые экраны не используются, интерактив открывается сразу с первого шага. Два шаблона в рамке «Старты» (старт А — панель, старт Б — шапка) оставлены как запасные, на исключительный случай.</li>
+      <li>Рамка «Упражнение» нарисована по коду Компаса ценностей: вопрос, оценка, направление, шаг, результат из четырёх карточек, попапы. Квиз, практика и холст остались образцами типов и обновлены по общим компонентам.</li>
+      <li>Рамка «Практика» нарисована по коду «Дыхательной паузы»: панель настроек слева и виджет справа (6 + 6) выше 1100 px, ниже одна колонка (устройство «Планшет 1024»). Плашки выбора с рамкой, при наведении песок темнее. 12 видов показа и 6 звуков; рисунки видов построены кодом приложения. Лист компонентов: вкладка «Практика».</li>
+      <li>Приватность: согласия, «?» и «Что это значит?» нет. «Поделиться» и «Скопировать» — отдельные кнопки.</li>
+      <li>Навигация: «Назад» ячейкой на всю высоту с вертикальной чертой, чёрная линия по ширине сетки, отступ 32 px сверху. На старте навигации нет. Справа счётчик и полоса.</li>
+      <li>Ползунок: бегунок 36 px из двух кругов, подсказка 46 px с хвостиком, деления одинаковые.</li>
+      <li>Попапы на телефоне на весь экран, закрывает «×».</li>
+      <li>Переключатель «Ширина сетки» сравнивает 1320 (как сайт), 1120 и 960. Клик по строке сферы или оси компаса переключает подсветку, как наведение в коде.</li>
+    </ul>
+  </section>
+</div>
+<div class="ui-zoom" id="zoom" aria-hidden="true"><button class="ui-x" id="zx" type="button">Закрыть</button><div class="ui-zbox" id="zbox"></div></div>
+
+<script>
+const IMG={quiz:'__IMG_QUIZ__',canvas:'__IMG_CANVAS__'};
+const SPH=['Здоровье','Отношения','Работа','Деньги','Отдых','Развитие','Дом и быт','Смысл'];
+const SC=[7,5,6,4,3,6,5,7];
+const FAC=[['Движение',80,'Прогулки и разминка возвращают вам силы быстрее всего. Начинайте паузу с десяти минут шагом.'],['Тишина',62,'Тишина без экрана помогает собраться. Оставляйте вечером 15 минут без телефона.'],['Творчество',52,'Занятия руками отвлекают от мыслей. Подойдут готовка, рисование, уборка под музыку.'],['Общение',45,'Разговор помогает, когда есть силы. Не планируйте его на самые тяжёлые дни.'],['Новые впечатления',38,'Новое место или маршрут даёт короткую встряску. Хватит одного раза в неделю.']];
+const ST={frame:'ex',dev:'both',screen:'all',sel:4,fac:0,k:2,w:'',c:'quiz'};
+
+function pol(cx,cy,r,a){const t=(a-90)*Math.PI/180;return[cx+r*Math.cos(t),cy+r*Math.sin(t)]}
+function sector(cx,cy,r,i,n,gap,fill,extra=''){const w=360/n,a0=i*w+gap/2,a1=(i+1)*w-gap/2;const[x0,y0]=pol(cx,cy,r,a0),[x1,y1]=pol(cx,cy,r,a1);return`<path ${extra} d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}"/>`}
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ARW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M7 3L2 8l5 5"/></svg>';
+const SHR='<svg viewBox="0 0 20 20"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1"/></svg>';
+const CPY='<svg viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>';
+const eb=t=>`<p class="eb">${t}</p>`;
+const bt=(t,o='',ic='')=>`<span class="btn ${o}">${ic}${t}</span>`;
+const tx=t=>`<span class="txt">${t}</span>`;
+const nav=(cap,{back=true,n=null,lb='',flat=false}={})=>`<div class="nav"${flat?' style="margin:0"':''}>${back?`<span class="back">${ARW}Назад</span>`:''}<span class="cap">${cap}</span>${n!=null?`<span class="step"><span class="lb">${lb}</span><span class="prog"><i style="width:${n}%"></i></span></span>`:''}</div>`;
+const ans=(t,sub,s='',kind='sq')=>`<div class="ans ${s}"><div><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div><span class="ind ${kind==='sq'?'':'rd'}">${s==='sel'&&kind==='sq'?CK:''}</span></div>`;
+const I3={eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg>',info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg>'};
+const hero=(d,{cap,eyebrow,title,items,cvr,cta='Начать'})=>{
+ const mid=`<div class="mid">${items.map(([ic,h,p])=>`<div>${I3[ic]}<b>${h}</b><p>${p}</p></div>`).join('')}</div>`;
+ const bot=`<div class="bot solo"><div>${bt(cta,'f lg')}</div></div>`;
+ const top=`<div class="top"><div class="tt">${eb(eyebrow)}<h1>${title}</h1></div><div class="pic"><img src="${IMG[cvr]}" alt=""></div></div>`;
+ return`<div class="m3"><div class="main"><div class="hero">${top}${mid}${bot}</div></div></div>`};
+const rng=(v,lo='0',hi='10')=>`<div class="range" style="--v:${v}"><span class="bub">${v}</span><div class="t"></div><div class="f"></div><div class="tk">${Array.from({length:11},()=>'<i></i>').join('')}</div><div class="tl"><span>${lo}</span><span>${hi}</span></div><div class="h"></div></div>`;
+
+/* ---------- квиз ---------- */
+const CAPQ='<b>Квиз</b> · Как вы отдыхаете';
+const QUIZ={
+q:d=>{const rows=`<div class="rows">${ans('Прогулка или разминка','Выйти из дома, подвигаться','sel')}${ans('Тишина','Побыть без разговоров и экранов','')}${ans('Общение','Поделиться с близким человеком','')}${ans('Занятие руками','Готовка, рисование, уборка','sel')}</div>`;
+  return`<div class="m3">${nav(CAPQ,{n:25,lb:'Вопрос 3 из 8'})}<div class="main"><div class="g12"><div class="c5 col" style="gap:16px">${eb('Ваш выбор')}<h2>Что чаще всего помогает вам выдохнуть после тяжёлого дня?</h2><p class="hint">Выберите всё, что подходит.</p></div><div class="c7 col" style="gap:16px">${rows}<div class="between">${bt('Дальше','f')}${tx('Пропустить')}</div></div></div></div></div>`},
+  res:d=>{
+  const f=FAC[ST.fac];
+  const bars=FAC.map(([n,v],i)=>`<div class="bar ${i==ST.fac?'sel':''}" data-fi="${i}" style="cursor:pointer"><span class="n">${n}</span><span class="t"><b style="width:${v}%"></b></span><span class="v">${v}%</span></div>`).join('');
+  const info=`<div class="widget col" style="gap:16px"><div class="between">${eb('Что возвращает вам силы')}<span class="sm">Нажмите на строку</span></div><div class="bars">${bars}</div><p class="detail"><b style="font-weight:500">${f[0]}.</b> ${f[2]}</p></div>`;
+  const step=`<div class="bluecard step-card">${eb('Шаг на сегодня')}<p class="card-title">Пройдитесь десять минут до ужина, без телефона</p></div>`;
+  const strip=`<div class="result-actions"><div class="data-actions">${bt('Поделиться результатом','',SHR)}${bt('Скопировать результат','sec',CPY)}${bt('Обсудить со специалистом','sec')}</div>${tx('Пройти заново')}</div>`;
+  return`<div class="m3">${nav(CAPQ)}<div class="main"><div class="g12"><div class="c5 col" style="gap:24px">${eb('Ваш результат')}<h1>Вам помогает <span class="accent">движение</span></h1><p class="lead">По вашим ответам силы чаще всего возвращаются через тело и смену обстановки.</p>${step}</div><div class="c7">${info}</div><div class="c12">${strip}</div></div></div></div>`}
+};
+
+/* ---------- практика (по коду «Дыхательной паузы») ---------- */
+/*__PRACTICE_VIEWS__*/
+const CAPP='<b>Практика</b> · Дыхательная пауза';
+const PLAY='<svg viewBox="0 0 20 20"><path d="M6.5 4.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';
+const PAUSE='<svg viewBox="0 0 20 20"><path d="M6 4.5v11M14 4.5v11"/></svg>';
+const REPEAT='<svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 3.5v3h-3"/></svg>';
+const ICS='viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+const SV='fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"';
+const CLK=`<svg viewBox="0 0 16 16" ${SV}><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.2 1.4"/></svg>`;
+const PLS=`<svg viewBox="0 0 16 16" ${SV}><path d="M1 8h3l1.8-4.5 3 9L11 8h4"/></svg>`;
+const IN=s=>['in',s,0,1],OUT=s=>['out',s,1,0],HF=s=>['hold',s,1,1],HE=s=>['hold',s,0,0];
+const TECH=[['Улучшить настроение','3+1–6',[['in',3,0,.8],['in2',1,.8,1],OUT(6)],5],['Успокоиться','4–6',[IN(4),OUT(6)],2],['Расслабиться','5–5',[IN(5),OUT(5)],5],['Уснуть','4–7–8',[IN(4),HF(7),OUT(8)],0,4],['Сфокусироваться','4–4–4–4',[IN(4),HF(4),OUT(4),HE(4)],3],['Взбодриться','3–3',[IN(3),OUT(3)],2]];
+const eased=x=>(1-Math.cos(Math.PI*x))/2;
+const cycMs=ph=>ph.reduce((a,x)=>a+x[1],0)*1000;
+const nCyc=ti=>{const t=TECH[ti],c=cycMs(t[2])/1000;return t[4]||Math.max(1,Math.round(t[3]*60/c))};
+const tSec=ti=>cycMs(TECH[ti][2])/1000*nCyc(ti);
+const clock=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+function loc(ph,w){let st=0;for(let i=0;i<ph.length;i++){const[k,sec,a,b]=ph[i],d=sec*1000;if(w<st+d||i===ph.length-1){const pr=Math.min(1,Math.max(0,(w-st)/d));return{idx:i,p:pr,level:a+(b-a)*eased(pr)}}st+=d}}
+const FIGDEFS='<defs><radialGradient id="orb" cx="36%" cy="30%" r="78%"><stop class="orb-a" offset="0"/><stop class="orb-b" offset="1"/></radialGradient><radialGradient id="orb-shine" cx="50%" cy="50%" r="50%"><stop class="orb-s" offset="0"/><stop class="orb-s0" offset="1"/></radialGradient></defs>';
+const FIGHOST={dandelion:'transform="scale(1.1667)"',spiral:'transform="scale(1.1667)"',rings:'transform="scale(1.1667)"',water:'transform="scale(1.1667)"',rosette:'transform="scale(1.1667)"',spring:'transform="translate(140 140) scale(.4667)"'};
+function figure(view,ti,w,count=''){
+ const ph=TECH[ti][2],cm=cycMs(ph),ww=w%cm,lv=loc(ph,ww).level,pr=ww/cm;let svg=FIGDEFS,over='',mount=false;
+ if(view==='circle'){const r=118*(.38+.62*lv),cx=140-.3*r,cy=140-.38*r;svg+=`<circle class="fig-guide" cx="140" cy="140" r="132"/><g data-part="circle"><circle class="fig-orb" cx="140" cy="140" r="${r.toFixed(2)}" fill="url(#orb)"/><ellipse cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" rx="${(.36*r).toFixed(2)}" ry="${(.22*r).toFixed(2)}" fill="url(#orb-shine)" transform="rotate(-32 ${cx.toFixed(2)} ${cy.toFixed(2)})"/></g>`}
+ else if(view==='wave'){let d='';for(let k=0;k<=72;k++){const q=loc(ph,Math.min(cm-1,k/72*cm));d+=(k?'L':'M')+(14+252*k/72).toFixed(1)+' '+(220-156*q.level).toFixed(1)}
+  svg+=`<g data-part="wave"><path class="fig-base" d="M14 220H266"/><path class="fig-wave" d="${d}"/><circle class="fig-fill" cx="${(14+252*pr).toFixed(2)}" cy="${(220-156*lv).toFixed(2)}" r="8"/></g>`}
+ else if(view==='lungs')svg+=`<g data-part="lungs"><g class="fig-fill" style="fill-opacity:${(.3+lv*.7).toFixed(3)}" transform="translate(140 140) scale(${(.9+lv*.1).toFixed(4)}) translate(-140 -140)"><path d="M126 78C120 65 107 62 96 74C69 101 50 137 43 178C37 212 44 228 64 225L104 213C123 205 130 186 130 161V102C130 92 129 84 126 78Z"/><path d="M154 78C160 65 173 62 184 74C211 101 230 137 237 178C243 212 236 228 216 225L176 213C157 205 150 186 150 161V102C150 92 151 84 154 78Z"/></g><path class="fig-airway" d="M140 34V99M140 91L114 116M140 91L166 116"/><path class="fig-branches" d="M115 115L82 189M103 142L76 140M92 168L110 184M165 115L198 189M177 142L204 140M188 168L170 184"/></g>`;
+ else if(view==='done')svg+=`<circle class="fig-guide" cx="140" cy="140" r="132"/><g data-part="done"><circle class="fig-fill" cx="140" cy="140" r="96"/><path class="fig-check" d="M104 140l24 24 48-52"/></g>`;
+ else{mount=true;if(view==='bubble')over='<div class="fig-bubble" data-part="bubble"></div>';else if(view==='particles'||view==='contours')over=`<canvas class="fig-canvas" data-part="${view}"></canvas>`;else svg+=`<g data-part="${view}" ${FIGHOST[view]}></g>`}
+ return`<div class="fig idle" data-view="${view}"${mount?` data-mount="${view}" data-ti="${ti}" data-w="${w}"`:''}><svg viewBox="0 0 280 280" fill="none">${svg}</svg>${over}<span class="fig-count">${count}</span></div>`}
+function mountFigures(root){root.querySelectorAll('.fig[data-mount]').forEach(f=>{
+ const kind=f.dataset.mount,ph=TECH[+f.dataset.ti][2],w=+f.dataset.w/1000,cm=cycMs(ph)/1000;
+ const host=f.querySelector('[data-part~="'+kind+'"]'),b=PV.VIEWS[kind](host);if(!b)return;
+ const lv=t=>loc(ph,(t%cm)*1000).level;
+ for(let t=Math.max(0,w-1.6);t<w;t+=.1)b.draw(lv(t),t,t);b.draw(lv(w),w,w)})}
+const LBL={in:'Вдох',hold:'Пауза',out:'Выдох'};
+const phasesH=(ph,cur=-1,pr=0)=>`<div class="phases">${ph.map(([k,sec],i)=>`<div class="phase ${i===cur?'is-current':''}" style="flex:${Math.max(sec,1.5)}"><div class="phase-track"><b style="width:${i<cur?100:i===cur?pr*100:0}%"></b></div><span>${k==='in2'?'+1':LBL[k]+' '+sec}</span></div>`).join('')}</div>`;
+const tileH=(t,paths,c='')=>`<div class="tile ${c}"><svg ${ICS}>${paths}</svg><span>${t}</span></div>`;
+const pickH=(ti,c='')=>`<div class="pick ${c}"><b>${TECH[ti][0]}</b><small><span class="pick-scheme">${PLS}${TECH[ti][1]}</span><span class="pick-time">${CLK}${clock(tSec(ti))}</span></small></div>`;
+const swH=(on)=>`<div class="switch-row"><span class="sw ${on?'':'off'}"></span><span>Вибрация при смене фаз<small>Можно закрыть глаза</small></span></div>`;
+const ppanel=`<div class="panel c6 first"><div class="field-group">${eb('Что нужно сейчас')}<div class="picks">${TECH.map((_,i)=>pickH(i,i===2?'sel':'')).join('')}</div></div><div class="field-group">${eb('Как показывать')}<div class="tiles">${PV.VISUALS.map(([id,t,pa],i)=>tileH(t,pa,i===0?'sel':'')).join('')}</div></div><div class="field-group">${eb('Звук')}<div class="tiles">${PV.SOUNDS.map(([id,t,pa],i)=>tileH(t,pa,i===0?'sel':'')).join('')}</div></div>${swH(false)}</div>`;
+const meta=(a,b)=>`<div class="practice-meta"><span class="sm">${a}</span><span class="sm">${b}</span></div>`;
+const pw=o=>`<div class="widget-center c6">${o.fig}${o.meta||''}<div class="practice-text"><h2>${o.head}</h2><p class="hint">${o.hint}</p></div><div class="practice-body">${o.body}</div><div class="button-row">${o.btns}</div></div>`;
+const pstage=(o,back)=>`<div class="m3">${nav(CAPP,{back})}<div class="main"><div class="g12 eq split">${pw(o)}${ppanel}</div></div></div>`;
+const PT=2,PHS=TECH[PT][2];
+const PRACTICE={
+ ready:d=>pstage({fig:figure('circle',PT,0),meta:meta(nCyc(PT)+' циклов',clock(tSec(PT))),head:'Готовы начать?',hint:'Сядьте удобно и расслабьте плечи. При головокружении остановитесь и вернитесь к обычному дыханию.',body:phasesH(PHS),btns:bt('Начать','',PLAY)},false),
+ run:d=>pstage({fig:figure('circle',PT,2000,'3'),meta:meta('12/'+nCyc(PT),'3:08'),head:'Вдох',hint:'Вдох носом, мягко и ровно.',body:phasesH(PHS,0,.4),btns:bt('Приостановить','',PAUSE)+bt('Закончить','sec')},true),
+ done:d=>pstage({fig:figure('done',PT,0),head:'Готово',hint:'Заметьте, как вы себя чувствуете: дыхание, плечи, лицо.',body:`<div class="tally"><div><b>${nCyc(PT)}</b><span>циклов</span></div><div><b>${clock(tSec(PT))}</b><span>время</span></div><div><b>${TECH[PT][1]}</b><span>счёт</span></div></div>`,btns:bt('Продолжить','',REPEAT)+bt('Другое действие','sec')},true)
+};
+
+/* ---------- холст ---------- */
+const CAPC='<b>Холст</b> · Колесо баланса';
+function wheel({w,scores,active=-1,hi=-1,names=null,mx=26,my=26,inter=false,big=false}){
+ const R=w/2,vb=`${-R-mx} ${-R-my} ${w+2*mx} ${w+2*my}`;let s=`<circle r="${R}" fill="#f6f2ec"/>`;
+ for(let k=1;k<=5;k++)s+=`<circle r="${R*k/5}" fill="none" stroke="var(--line)" opacity="${k==5?1:.8}"/>`;
+ for(let i=0;i<8;i++){const[x,y]=pol(0,0,R,i*45);s+=`<path d="M0 0L${x.toFixed(1)} ${y.toFixed(1)}" stroke="var(--line)"/>`}
+ scores.forEach((v,i)=>{if(v==null)return;const on=i==active||i==hi;s+=sector(0,0,R*v/10,i,8,2,on?'#2e50c8':'#d9d1c6',inter?`class="ws" data-wi="${i}"`:'')});
+ scores.forEach((v,i)=>{if(v==null||v<2)return;const on=i==active||i==hi;const[x,y]=pol(0,0,Math.max(R*v/10-20,22),i*45+22.5);s+=`<text pointer-events="none" x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-size="17" font-weight="500" fill="${on?'#fff':'#090d0b'}">${v}</text>`});
+ for(let i=0;i<8;i++){const[x,y]=pol(0,0,R+18,i*45+22.5);const a=x>5?'start':x<-5?'end':'middle';const on=i==active||i==hi;
+  s+=`<text pointer-events="none" x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="${names?a:'middle'}" font-family="Onest,Arial,sans-serif" font-size="${names?16:15}" font-weight="${on?600:500}" fill="${on?'#2e50c8':'#090d0b'}">${i+1}${names?'  '+names[i]:''}</text>`}
+ return`<svg class="wheel ${big?'big':''}" viewBox="${vb}">${s}</svg>`}
+const srows=(sc,a,h)=>`<div class="srows">${SPH.map((n,i)=>`<span class="srow ${i==a?'sel':i==h?'hv':''}"><em>${i+1}</em><span>${n}</span><b>${sc[i]!=null?sc[i]:''}</b></span>`).join('')}</div>`;
+const CANVAS={
+ work:d=>{const done=[7,5,6,null,null,null,null,null],sc=[7,5,6,4,null,null,null,null];
+  const panel=`<div class="card col" style="gap:14px;padding:24px 28px"><div class="between">${eb('Сфера 4 из 8')}<span class="sm">Оценено: 3</span></div><div class="col" style="gap:6px"><h3 style="font-size:32px">Деньги</h3><p class="sm" style="font-size:17px">Насколько вас устраивает эта сфера? От 0 до 10.</p></div><div class="col" style="gap:4px">${eb('Оценка')}${rng(4)}</div><div class="pair">${bt('Назад','sec')}${bt('Дальше','')}</div></div>`;
+  return d==='d'?`<div class="m3">${nav(CAPC,{n:37.5,lb:'Сфера 4 из 8'})}<div class="main"><div class="g12 eq"><div class="c7"><div class="widget" style="display:grid;align-content:center">${wheel({w:310,scores:sc,active:3,names:SPH,mx:105,my:24,big:true})}</div></div><div class="c5 col" style="gap:20px">${panel}${srows(done,3,6)}</div></div></div></div>`
+  :`<div class="m3">${nav(CAPC,{n:37.5,lb:'Сфера 4 из 8'})}<div class="main"><div class="col" style="gap:20px"><div class="widget"><div style="max-width:320px;margin:auto">${wheel({w:240,scores:sc,active:3})}</div></div>${panel}${srows(done,3,6)}</div></div></div>`},
+ res:d=>{const sc=SC,i=ST.sel,avg=sc.reduce((a,b)=>a+b,0)/8,diff=(avg-sc[i]);
+  const fmt=n=>n.toFixed(1).replace('.',',');
+  const stats=`<div class="stats"><div><span class="eb">Среднее</span><span class="big">${fmt(avg)}</span><span class="sm">по восьми сферам</span></div><div class="hi"><span class="eb">Выше всего</span><span class="big">7</span><span class="sm">Здоровье, Смысл</span></div><div><span class="eb">Ниже всего</span><span class="big">3</span><span class="sm">Отдых</span></div></div>`;
+  const pick=`<div class="bluecard col" style="gap:16px"><div class="between">${eb('Сфера для шага')}<span class="sm">Нажмите на сектор колеса</span></div><div class="between" style="align-items:baseline"><h3 style="font-size:40px">${SPH[i]}</h3><span style="font-size:16px;color:rgba(255,255,255,.9)">${sc[i]} из 10 · ${diff>0?'ниже среднего на '+fmt(diff):'выше среднего на '+fmt(-diff)}</span></div><div class="col" style="gap:8px">${eb('Шаг на неделю')}<div class="field" style="min-height:60px;background:var(--white);color:var(--ink)">Ложиться спать на полчаса раньше три раза</div></div></div>`;
+  const act=`<div class="result-actions"><div class="data-actions">${bt('Поделиться результатом','',SHR)}${bt('Скопировать результат','sec',CPY)}</div><div class="result-links">${bt('Обсудить со специалистом','sec')}${tx('Пройти заново')}</div></div>`;
+  const wl=wheel({w:310,scores:sc,hi:i,names:SPH,mx:105,my:24,inter:true});
+  return d==='d'?`<div class="m3">${nav(CAPC)}<div class="main"><div class="g12 eq"><div class="c7"><div class="widget col" style="gap:8px">${eb('Ваше колесо баланса')}${wl}</div></div><div class="c5 col" style="gap:28px">${pick}${stats}</div><div class="c12">${act}</div></div></div></div>`
+  :`<div class="m3">${nav(CAPC)}<div class="main"><div class="col" style="gap:20px">${eb('Ваше колесо баланса')}<div class="widget"><div style="max-width:320px;margin:auto">${wheel({w:240,scores:sc,hi:i,inter:true})}</div></div>${stats}${pick}${act}</div></div></div>`}
+};
+
+/* ---------- упражнение: Компас ценностей (по коду) ---------- */
+const KCAP='<b>Упражнение</b> · Компас ценностей';
+const KD=[{n:'Отношения и близкие',s:'Близкие',v:['Быть внимательным','Быть рядом'],r:8},{n:'Работа или учёба',s:'Дело',v:['Развивать мастерство','Сотрудничать'],r:6},{n:'Забота о себе',s:'Забота о себе',v:['Относиться к себе бережно'],r:3},{n:'Отдых и увлечения',s:'Отдых',v:['Творить'],r:5},{n:'Развитие и смыслы',s:'Смыслы',v:['Размышлять о важном'],r:7}];
+const KF=2,KSTEP='Сделать короткую паузу в момент усталости.';
+const chosen=(l,v)=>`<div class="chosen"><p class="sm">${l}</p><ul class="chips">${v.map(x=>`<li class="chip">${x}</li>`).join('')}</ul></div>`;
+const kleft=(e,t,l,h)=>`<div class="c5 col" style="gap:16px">${eb(e)}<h2>${t}</h2><p class="lead">${l}</p><p class="hint">${h}</p></div>`;
+const kscr=(nv,left,right)=>`<div class="m3">${nv}<div class="main"><div class="g12">${left}<div class="c7 col" style="gap:16px">${right}</div></div></div></div>`;
+const kact=(a,b)=>`<div class="between" style="margin-top:8px">${bt(a,'f mw')}${b?tx(b):''}</div>`;
+const kadd=`<div class="ans"><div><b>Свой ориентир</b></div><span class="plus">+</span></div>`;
+function kchart(act){const cx=260,cy=210,r=150,f=n=>n.toFixed(1);
+ const pt=(i,d)=>{const a=(-90+i*72)*Math.PI/180;return[cx+Math.cos(a)*d,cy+Math.sin(a)*d]};
+ let g='';[.25,.5,.75,1].forEach(t=>g+=`<circle cx="${cx}" cy="${cy}" r="${r*t}" class="chart-ring"/>`);
+ g+=`<polygon points="${KD.map((d,i)=>pt(i,d.r/10*r).map(f).join(',')).join(' ')}" class="compass-shape"/>`;
+ KD.forEach((d,i)=>{const[x,y]=pt(i,r),[mx,my]=pt(i,d.r/10*r),[tx,ty]=pt(i,r+40),on=i===act;
+  g+=`<g class="chart-domain ${on?'is-active':''}" data-k="${i}"><line x1="${cx}" y1="${cy}" x2="${f(x)}" y2="${f(y)}" class="chart-axis"/><line x1="${cx}" y1="${cy}" x2="${f(mx)}" y2="${f(my)}" class="chart-spoke"/>${i===KF?`<circle cx="${f(mx)}" cy="${f(my)}" r="10" class="chart-focus"/>`:''}<circle cx="${f(mx)}" cy="${f(my)}" r="${on?7:4.5}" class="compass-mark"/><text x="${f(tx)}" y="${f(ty)}" text-anchor="middle"><tspan x="${f(tx)}" dy="0" class="chart-name">${d.s}</tspan><tspan x="${f(tx)}" dy="20" class="chart-value">${d.r} / 10</tspan></text></g>`});
+ g+=`<circle cx="${cx}" cy="${cy}" r="3" class="chart-center"/><text x="${cx+8}" y="${cy+16}" class="chart-zero">0</text>`;
+ return`<svg viewBox="0 0 520 415" class="compass-chart ${act>=0?'has-active':''}" role="img" aria-label="Компас ваших ответов">${g}</svg>`}
+function krows(act){const rated=KD.map(d=>d.r),mx=Math.max(...rated),mn=Math.min(...rated);
+ return KD.map((d,i)=>i).sort((a,b)=>KD[b].r-KD[a].r||a-b).map(i=>{const d=KD[i],st=d.r===mx,wk=d.r===mn;
+  return`<li class="value-row ${st?'is-strong':''} ${wk?'is-weak':''} ${i===act?'is-active':''}" data-k="${i}"><span class="value-name">${d.n}${st||wk?`<span class="value-tag">${st?'Удаётся лучше всего':'Проседает'}</span>`:''}</span><span class="rating">${d.r}<small> / 10</small></span><span class="value-text">${d.v.join(' · ')}</span><span class="value-bar"><span style="width:${d.r*10}%"></span></span></li>`}).join('')}
+const KTXT=['КОМПАС ЦЕННОСТЕЙ','Мои ориентиры и действия за последние 2 недели:','',...KD.map(d=>d.n+'\n'+d.v.join('; ')+'\nДействия: '+d.r+' из 10'),'','Мой фокус: '+KD[KF].n+' — '+KD[KF].v[0],'','Авторское упражнение для самонаблюдения. Не является психологической диагностикой. Пропуски не равны нулю.'].join('\n');
+const dlg=(inner)=>`<div class="m3 nolim"><div class="pop"><div class="dlg">${inner}</div></div></div>`;
+const KOMPAS={
+ val:d=>kscr(nav(KCAP,{n:16.7,lb:'Вопрос 3 из 12'}),kleft('Ваши ориентиры','Работа или учёба','Что для вас важно в этой сфере?','Выберите до двух ориентиров или добавьте свой.'),`<div class="rows">${ans('Делать осмысленное','','')}${ans('Развивать мастерство','','sel')}${ans('Сотрудничать','','sel')}${ans('Проявлять самостоятельность','','hv')}${ans('Действовать добросовестно','','')}${kadd}</div>${kact('Продолжить','Пропустить сферу')}`),
+ rate:d=>kscr(nav(KCAP,{n:25,lb:'Вопрос 4 из 12'}),kleft('Ваши действия','Работа или учёба','Насколько вам удавалось делать то, что важно для вас в этой сфере за последние 2 недели?','Оцените по шкале от 0 до 10.'),`${chosen('Вам важно:',KD[1].v)}<div class="rcard">${rng(6,'Совсем не удавалось','Полностью удавалось')}</div>${kact('Продолжить','Трудно оценить')}`),
+ focus:d=>kscr(nav(KCAP,{n:83.3,lb:'Вопрос 11 из 12'}),kleft('Финал','Ваше направление','Какому из выбранных ориентиров вы хотите уделить больше внимания сейчас?','Выберите один ориентир.'),`<div class="groups">${KD.map((x,i)=>`<div class="rows"><p class="group-title">${x.n}</p>${x.v.map(v=>ans(v,'',i===KF?'sel':'','rd')).join('')}</div>`).join('')}</div><div class="between" style="margin-top:8px">${tx('Пока без фокуса')}</div>`),
+ step:d=>kscr(nav(KCAP,{n:91.7,lb:'Вопрос 12 из 12'}),kleft('Финал','Ближайший шаг','Какой небольшой шаг вы готовы сделать в ближайшие дни?','Выберите готовый шаг или напишите свой.'),`${chosen('Ваш ориентир:',KD[KF].v)}<div class="rows">${ans(KSTEP,'','sel','rd')}${ans('После небольшой ошибки обратиться к себе так, как вы обратились бы к другу.','','','rd')}</div><p class="sm">Свой шаг</p><div class="field empty" style="min-height:88px">Что вы сделаете? Когда и в каком посильном объёме?</div>${kact('Посмотреть результат','Пока без шага')}`),
+ res:d=>{const a=ST.k,d0=a>=0?KD[a]:null;
+  return`<div class="m3">${nav(KCAP)}<div class="main"><div class="col" style="gap:24px"><div class="result-head">${eb('Результат')}<h2>Что для вас важно и с чего начать</h2><p class="sm">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p></div>
+  <div class="g12 eq"><div class="focus-card c5">${eb('Ваш фокус сейчас')}<span class="badge">${KD[KF].n}</span><p class="card-title">${KD[KF].v[0]}</p>${tx('Изменить направление')}</div><div class="bluecard step-card c7">${eb('Ваш ближайший шаг')}<p class="card-title">${KSTEP}</p>${tx('Изменить шаг')}</div></div>
+  <div class="g12 eq"><div class="values-card c5">${eb('Что удаётся, а что проседает')}<ol class="values-list">${krows(a)}</ol></div><div class="widget compass-card c7">${eb('Ваш компас')}${kchart(a)}<div class="chart-values">${d0?chosen('Вам важно:',d0.v):''}</div></div></div>
+  <div class="result-actions"><div class="data-actions">${bt('Поделиться результатом','',SHR)}${bt('Скопировать результат','sec',CPY)}</div><div class="result-links">${tx('Посмотреть и изменить ответы')}${tx('Начать заново')}</div></div></div></div></div>`},
+ share:d=>dlg(`<span class="x">×</span><h2>Поделиться компасом.</h2><p>В ссылку войдут пять сфер, выбранные ориентиры (включая свои формулировки), оценки и фокус. Ближайший шаг можно добавить отдельно.</p><div class="check"><span class="cb"></span><span>Включить мой ближайший шаг</span></div><h3>Получатель увидит</h3><pre>${KTXT}</pre><p class="sm">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока действия.</p><p class="sm">Ссылка ещё не создана и не отправлена.</p>${bt('Создать ссылку на этот результат')}`),
+ rst:d=>dlg(`<h2>Начать заново?</h2><p>Текущие ответы исчезнут.</p><div class="acts">${bt('Оставить ответы','sec')}${bt('Начать заново')}</div>`)
+};
+
+/* ---------- лист компонентов ---------- */
+const cp=(t,h)=>`<div><div>${h}</div><p class="cp">${t}</p></div>`;
+const PARTS={
+ btn:d=>`<div class="m3 nolim"><div class="main"><div class="col" style="gap:40px">
+  <div class="col" style="gap:16px">${eb('Кнопки')}<div class="g5">${cp('обычная',bt('Дальше','f'))}${cp('наведение: navy',bt('Дальше','hv f'))}${cp('фокус',bt('Дальше','fo f'))}${cp('недоступна',bt('Дальше','dis f'))}${cp('текстовая',tx('Пропустить'))}</div><div class="g5">${cp('вторичная',bt('Назад','sec f'))}${cp('наведение',bt('Назад','sec hv f'))}${cp('фокус',bt('Назад','sec fo f'))}${cp('недоступна',bt('Назад','sec dis f'))}</div></div>
+  <div class="col" style="gap:16px">${eb('Ответы: чекбокс (несколько) и радио (один)')}<div class="g3">${cp('обычный',ans('Вариант ответа','Пояснение к варианту',''))}${cp('наведение: белая',ans('Вариант ответа','Пояснение к варианту','hv'))}${cp('выбран',ans('Вариант ответа','Пояснение к варианту','sel'))}${cp('радио: обычный',ans('Спокойнее','','','rd'))}${cp('радио: выбран',ans('Спокойнее','','sel','rd'))}${cp('фокус',ans('Вариант ответа','','fo'))}</div></div>
+  <div class="col" style="gap:16px">${eb('Чипы и строки сфер')}<div class="g5">${cp('чип',`<span class="chip">Спокойнее</span>`)}${cp('наведение',`<span class="chip hv">Спокойнее</span>`)}${cp('выбран',`<span class="chip sel">Спокойнее</span>`)}${cp('строка',`<span class="srow"><em>1</em><span>Здоровье</span><b>7</b></span>`)}${cp('строка: выбрана',`<span class="srow sel"><em>5</em><span>Отдых</span><b>3</b></span>`)}</div></div>
+ </div></div></div>`,
+ fld:d=>`<div class="m3 nolim"><div class="main"><div class="col" style="gap:40px">
+  <div class="col" style="gap:16px">${eb('Поверхности')}<div class="g5">${cp('виджет: круг, колесо, инфографика',`<div class="widget" style="padding:20px">Белая подложка</div>`)}${cp('вторичный блок: настройки, цифры',`<div class="card" style="padding:20px">Песок</div>`)}${cp('главное: шаг, сфера для шага',`<div class="bluecard" style="padding:20px">Синяя</div>`)}${cp('действия: без карточки',`<div class="data-actions">${bt('Поделиться','sm2',SHR)}${bt('Копировать','sec sm2',CPY)}</div>`)}${cp('поле',`<div class="field" style="min-height:0">Поле ввода</div>`)}</div></div>
+  <div class="col" style="gap:16px">${eb('Линии')}<div class="g3">${cp('светлая: разделители',`<div style="border-top:1px solid var(--line);height:0"></div><div class="field" style="margin-top:12px;min-height:0">Поле</div>`)}${cp('чёрная: структура (под навигацией и черта у «Назад»)',`<div style="border-top:1px solid var(--line-strong);height:0"></div>`)}</div></div>
+  <div class="col" style="gap:16px">${eb('Навигация: ячейка «Назад» на всю высоту, линия по ширине сетки')}<div class="g2">${cp('вопрос: подпись, счётчик и полоса',nav(KCAP,{n:25,lb:'Вопрос 4 из 12',flat:true}))}${cp('результат: без счётчика',nav(KCAP,{flat:true}))}</div></div>
+  <div class="col" style="gap:16px">${eb('Ползунок')}<div class="g3">${[0,4,10].map(v=>cp(String(v),`<div class="rcard">${rng(v,'Совсем не удавалось','Полностью удавалось')}</div>`)).join('')}</div></div>
+ </div></div></div>`,
+ res:d=>`<div class="m3 nolim"><div class="main"><div class="col" style="gap:40px">
+  <div class="col" style="gap:16px">${eb('Карточки результата')}<div class="g2">${cp('фокус: белая, шильдик сферы над названием',`<div class="focus-card">${eb('Ваш фокус сейчас')}<span class="badge">${KD[KF].n}</span><p class="card-title">${KD[KF].v[0]}</p>${tx('Изменить направление')}</div>`)}${cp('шаг: синяя, с тенью',`<div class="bluecard step-card">${eb('Ваш ближайший шаг')}<p class="card-title">${KSTEP}</p>${tx('Изменить шаг')}</div>`)}</div></div>
+  <div class="col" style="gap:16px">${eb('Список сфер и компас')}<div class="g2">${cp('песок; сортировка по оценке; полоса 0–10; метки при разбросе оценок; наведение: белая строка (вторая)',`<div class="values-card">${eb('Что удаётся, а что проседает')}<ol class="values-list">${krows(1)}</ol></div>`)}${cp('белый виджет; при наведении на сферу остальные приглушены, внизу «Вам важно:»',`<div class="widget compass-card">${eb('Ваш компас')}${kchart(2)}<div class="chart-values">${chosen('Вам важно:',KD[2].v)}</div></div>`)}</div></div>
+ </div></div></div>`,
+ prc:d=>`<div class="m3 nolim"><div class="main"><div class="col" style="gap:40px">
+  <div class="col" style="gap:16px">${eb('Карточки действий, плитки вида и звука, переключатель')}<div class="g5">${cp('карточка: рамка --line, без фона',pickH(1))}${cp('наведение: --sand-off',pickH(1,'hv'))}${cp('выбрана: белая с тенью, рамка прозрачная',pickH(1,'sel'))}${cp('фокус',pickH(1,'fo'))}${cp('переключатель: выкл',swH(false))}</div><div class="g5">${cp('плитка: рамка --line, подпись 13 px',tileH('Круг',PV.VISUALS[0][2]))}${cp('наведение: --sand-off',tileH('Круг',PV.VISUALS[0][2],'hv'))}${cp('выбрана: белая с тенью',tileH('Круг',PV.VISUALS[0][2],'sel'))}${cp('фокус',tileH('Круг',PV.VISUALS[0][2],'fo'))}${cp('переключатель: вкл',swH(true))}</div></div>
+  <div class="col" style="gap:16px">${eb('Полоса фаз (подписи 15 px) и итог')}<div class="g3">${cp('ровное дыхание, идёт вдох',phasesH(TECH[2][2],0,.4))}${cp('4–7–8, идёт пауза',phasesH(TECH[3][2],1,.5))}${cp('3+1–6, идёт «+1»',phasesH(TECH[0][2],1,.5))}</div><div class="g3">${cp('итог практики: циклов, время, счёт',`<div class="tally"><div><b>30</b><span>циклов</span></div><div><b>5:00</b><span>время</span></div><div><b>5–5</b><span>счёт</span></div></div>`)}</div></div>
+  <div class="col" style="gap:16px">${eb('Виды показа: 12. Цифра секунд только у круга, волны, лёгких и пузыря. Пунктирный круг только у круга и финала')}<div class="g6">${PV.VISUALS.map(([id,t])=>cp(t,figure(id,PT,3000,'3'))).join('')}</div><div class="g6">${cp('круг: готовность',figure('circle',PT,0))}${cp('финал',figure('done',PT,0))}</div></div>
+  <div class="col" style="gap:16px">${eb('Поверхности практики')}<div class="g2">${cp('виджет: белый, по центру, отступы 40 / 48; сверху по углам циклы и время',`<div class="widget-center"><p class="eb">Фигура, заголовок, подсказка</p><p class="sm">Полоса фаз, кнопки</p></div>`)}${cp('панель настроек: песок, отступы 40 / 48; слева, выше 1100 px',`<div class="panel"><p class="eb">Что нужно сейчас</p><p class="sm">Карточки, плитки, переключатель</p></div>`)}</div></div>
+ </div></div></div>`,
+ tok:d=>{const sw=[['paper','#f3efea','Фон страницы'],['white','#fcfaf7','Виджеты, поля'],['sand','#e7e1da','Вторичные блоки, ответы'],['line','rgba(9,13,11,.12)','Светлая линия'],['ink','#090d0b','Текст, структурная линия'],['muted','#605f5b','Вторичный текст'],['blue','#2e50c8','Выбор и кнопка'],['navy','#17297a','Кнопка: наведение'],['sand-hover','#ddd5c9','Наведение'],['sand-dark','#d9d1c6','Диаграмма, неактивное']];
+  const row=a=>`<div class="gridviz">${a.map(([n,c])=>`<b class="${c}" style="grid-column:span ${n}">${n}</b>`).join('')}</div>`;
+  const cols=`<div class="gridviz">${Array.from({length:12},()=>'<i></i>').join('')}</div>`;
+  return`<div class="m3 nolim"><div class="main"><div class="col" style="gap:40px">
+  <div class="col" style="gap:16px">${eb('Цвета')}<div class="g5">${sw.map(([n,h,u])=>`<div class="swc"><i style="background:${h}"></i><span><b>${n}</b> ${h}<br>${u}</span></div>`).join('')}</div></div>
+  <div class="col" style="gap:16px">${eb('Сетка: 12 колонок, зазор 24 px, поля 60 px (на телефоне одна колонка, поля 24 px)')}<div class="col" style="gap:8px">${cols}${row([[12,'']])}${row([[7,''],[5,'s']])}${row([[5,'s'],[7,'']])}<p class="cp">Квиз: текст 5 + ответы или результат 7. Холст: виджет 7 + панель 5. Практика: панель 6 + виджет 6. Стартовых экранов нет (решение владелицы 2026-11-04); запасные шаблоны — в рамке «Старты».</p></div></div>
+  <div class="col" style="gap:12px">${eb('Шрифты')}<h1 style="font-size:56px">Заголовок h1 · Lora 56</h1><h2>Заголовок h2 · Lora 44</h2><h3>Заголовок h3 · Lora 28</h3><p class="lead">Вводный текст 20 · Onest, межстрочный 1,5</p><p>Основной текст 18 · Onest 400, межстрочный 1,6</p><p class="sm">Малый текст 15 · пояснения и подписи</p>${eb('Метка 13 · капслок, разрядка .14em')}</div>
+ </div></div></div>`}
+};
+
+/* ---------- старты ---------- */
+const SDATA={
+ quiz:{eb:'Квиз',cvr:'quiz',title:'Как вы отдыхаете',items:[['eye','Что покажет','Не «правильный» способ отдыха, а то, что чаще возвращает вам силы.'],['pen','Как отвечать','О том, как есть сейчас, а не как «должно быть». Правильных ответов нет.'],['info','Важно','Это наблюдение за собой, а не диагноз. Ответы никуда не отправляются.']]},
+ ex:{eb:'Упражнение',cvr:'quiz',title:'Компас ценностей',items:[['eye','Что покажет','Что важно для вас в разных сферах жизни и насколько вам удаётся этому следовать.'],['pen','Как отвечать','Выбирайте ориентиры и оценивайте по шкале. Сферу можно пропустить, а ответ изменить.'],['info','Важно','Результат — снимок ваших ответов сейчас, а не диагноз. Ответы никуда не отправляются.']]},
+ cv:{eb:'Холст',cvr:'canvas',title:'Колесо баланса',items:[['eye','Что покажет','Колесо по восьми сферам жизни: где вам хорошо, а где чего-то не хватает.'],['pen','Как оценивать','Каждую сферу от 0 до 10, так как есть сейчас. В конце вы выберете сферу и один небольшой шаг.'],['info','Важно','Результат — снимок ваших оценок сейчас, а не диагноз. Ответы никуда не отправляются.']]}
+};
+const COVER=D=>`<img class="st-photo" src="${IMG[D.cvr]}" alt="">`;
+const sFacts=it=>`<ul class="st-facts">${it.map(([ic,h,p])=>`<li>${I3[ic]}<b>${h}</b><p>${p}</p></li>`).join('')}</ul>`;
+const sTitle=D=>`<div class="col" style="gap:16px">${eb(D.eb)}<h1>${D.title}</h1></div>`;
+const sInfo=D=>`<div class="st-info">${sFacts(D.items)}<div>${bt('Начать','f lg')}</div></div>`;
+const STARTS={
+ panel:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${sTitle(D)}${COVER(D)}</div>${sInfo(D)}</div></div></div>`},
+ cap:d=>{const D=SDATA[ST.c];return hero(d,{cap:'',eyebrow:D.eb,title:D.title,items:D.items,cvr:D.cvr})}
+};
+const FRAMES={
+ ex:{name:'Упражнение',fn:KOMPAS,states:[['val','Ориентиры'],['rate','Оценка'],['focus','Направление'],['step','Шаг'],['res','Результат'],['share','Попап: поделиться'],['rst','Попап: начать заново']]},
+ quiz:{name:'Квиз',fn:QUIZ,states:[['q','Вопрос'],['res','Результат']]},
+ practice:{name:'Практика',fn:PRACTICE,states:[['ready','Готовность'],['run','Идёт практика'],['done','Финал']]},
+ canvas:{name:'Холст',fn:CANVAS,states:[['work','Работа'],['res','Результат']]},
+ starts:{name:'Старты',fn:STARTS,states:[['panel','Запасной · старт А · панель: синяя панель слева (5 + 7), картинка под заголовком'],['cap','Запасной · старт Б · шапка: синяя шапка сверху, три блока в ряд']]},
+ parts:{name:'Компоненты',fn:PARTS,states:[['btn','Кнопки и ответы'],['fld','Поверхности, линии, поля'],['res','Результат: карточки'],['prc','Практика: плитки, фазы, фигуры'],['tok','Цвета, сетка, шрифты']]}
+};
+
+/* ---------- доска ---------- */
+const $=s=>document.querySelector(s);
+function segCtl(label,opts,cur,on){const g=document.createElement('div');g.className='ui-g';g.innerHTML=`<span>${label}</span><div class="ui-seg" role="group" aria-label="${label}"></div>`;const box=g.lastChild;opts.forEach(([val,txt])=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',String(cur===val));b.onclick=()=>on(val);box.appendChild(b)});return g}
+function bar(){
+ const b=$('#bar');b.replaceChildren();
+ b.append(segCtl('Каркас',Object.entries(FRAMES).map(([k,v])=>[k,v.name]),ST.frame,v=>{ST.frame=v;ST.screen='all';draw()}));
+ if(ST.frame!=='practice'&&ST.dev==='t')ST.dev='both';
+ b.append(segCtl('Устройство',[['both','Оба'],['d','Десктоп'],...(ST.frame==='practice'?[['t','Планшет 1024']]:[]),['p','Телефон']],ST.dev,v=>{ST.dev=v;draw()}));
+ b.append(segCtl('Ширина сетки',[['','Как сайт 1320'],['1120','1120'],['960','960']],ST.w,v=>{ST.w=v;draw()}));
+ if(ST.frame==='starts')b.append(segCtl('Содержание',[['quiz','Квиз'],['ex','Упражнение'],['cv','Холст']],ST.c,v=>{ST.c=v;draw()}));
+ b.append(segCtl('Экран',[['all','Все'],...FRAMES[ST.frame].states],ST.screen,v=>{ST.screen=v;draw()}));
+}
+function screenHTML(state,dev){return`<div class="cell ${dev==='d'?'w-d':dev==='t'?'w-t':'w-p'}" data-w="${ST.w}">${FRAMES[ST.frame].fn[state](dev)}</div>`}
+let zoomCur=null;
+function draw(){
+ const y=window.scrollY;
+ bar();
+ const F=FRAMES[ST.frame];const list=ST.screen==='all'?F.states:F.states.filter(s=>s[0]===ST.screen);
+ const devs=ST.dev==='both'&&ST.frame!=='parts'?['d','p']:[ST.frame==='parts'?'d':ST.dev==='both'?'d':ST.dev];
+ const g=$('#grid');g.replaceChildren();
+ list.forEach(([id,name])=>{
+  const sec=document.createElement('section');sec.className='ui-row';
+  sec.innerHTML=`<h2>${name}</h2><div class="ui-cells" style="grid-template-columns:${devs.length==2?'minmax(0,1440fr) minmax(0,390fr)':devs[0]==='p'?'minmax(0,390px)':devs[0]==='t'?'minmax(0,1024px)':'minmax(0,1fr)'}"></div>`;
+  devs.forEach(dv=>{
+   const c=document.createElement('div');
+   c.innerHTML=`<div class="ui-tag"><span>${dv==='d'?'Десктоп':dv==='t'?'Планшет':'Телефон'}</span><button type="button" class="ui-zb" data-d="${dv}" data-s="${id}" aria-label="Увеличить: ${name}">Увеличить</button></div><div class="ui-frame">${screenHTML(id,dv)}</div>`;
+   sec.lastChild.appendChild(c)});
+  g.appendChild(sec)});
+ mountFigures(g);
+ fit();
+ window.scrollTo(0,y);
+ if(zoomCur&&$('#zoom').classList.contains('on'))open(zoomCur.d,zoomCur.s,true);
+}
+function fitOne(frame){const cell=frame.querySelector('.cell');const s=Math.min(1,frame.clientWidth/cell.offsetWidth);cell.style.transform=`scale(${s})`;frame.style.height=Math.ceil(cell.offsetHeight*s)+'px'}
+function fit(){document.querySelectorAll('.ui-frame').forEach(f=>{fitOne(f);const m=f.querySelector('.m3');const tag=f.previousElementSibling;const old=tag.querySelector('.ui-warn');if(old)old.remove();
+ if(f.querySelector('.cell').classList.contains('w-d')&&m&&!m.classList.contains('nolim')&&m.offsetHeight>702){const w=document.createElement('em');w.className='ui-warn';w.textContent=`выше экрана на ${m.offsetHeight-700} px`;tag.insertBefore(w,tag.querySelector('.ui-zb'))}})}
+function open(dv,state,keep){const z=$('#zoom'),b=$('#zbox');zoomCur={d:dv,s:state};b.innerHTML=screenHTML(state,dv);z.classList.add('on');z.setAttribute('aria-hidden','false');b.style.width=Math.min(z.clientWidth-32,dv==='d'?1440:dv==='t'?1024:420)+'px';mountFigures(b);const cell=b.firstElementChild;const s=Math.min(1,b.clientWidth/cell.offsetWidth);cell.style.transform=`scale(${s})`;b.style.height=Math.ceil(cell.offsetHeight*s)+'px';if(!keep)z.scrollTop=0}
+function close(){const z=$('#zoom');z.classList.remove('on');z.setAttribute('aria-hidden','true');zoomCur=null}
+document.addEventListener('click',e=>{
+ const zb=e.target.closest('.ui-zb');if(zb){open(zb.dataset.d,zb.dataset.s);return}
+ const ws=e.target.closest('.ws');if(ws){ST.sel=+ws.dataset.wi;draw();return}
+ const br=e.target.closest('.bar[data-fi]');if(br){ST.fac=+br.dataset.fi;draw();return}
+ const kd=e.target.closest('[data-k]');if(kd){ST.k=ST.k===+kd.dataset.k?-1:+kd.dataset.k;draw();return}
+ if(e.target.id==='zoom'||e.target.id==='zx')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+new ResizeObserver(()=>{if(!$('#zoom').classList.contains('on'))fit()}).observe(document.body);
+draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fit()});
+</script>
