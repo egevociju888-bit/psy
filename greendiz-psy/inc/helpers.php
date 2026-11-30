@@ -73,6 +73,67 @@ function gdpsy_offer_icon( $name ) {
 	return isset( $paths[ $name ] ) ? '<svg class="gz-offer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . esc_attr( $paths[ $name ] ) . '"/></svg>' : '';
 }
 
+function gdpsy_tariffs() {
+	return array(
+		array(
+			'key'    => 'mini',
+			'badge'  => 'Mini',
+			'level'  => 1,
+			'title'  => 'Онлайн-визитка',
+			'lead'   => 'Самое главное в одном месте',
+			'price'  => gdpsy_money( 'mini' ),
+			'open'   => false,
+			'cta'    => 'Обсудить Mini',
+			'preset' => 'Здравствуйте, Анастасия! Хочу обсудить тариф Mini «Онлайн-визитка».',
+			'items'  => array(
+				array( 'icon' => 'link', 'text' => 'Страница-визитка', 'note' => 'Одну ссылку удобно давать в профилях и каналах.' ),
+				array( 'icon' => 'layout', 'text' => 'С чем помогаете, подход, о вас, формат и стоимость', 'note' => 'Можно добавить отзывы, образование и супервизии.' ),
+				array( 'icon' => 'tag', 'text' => 'Карточка прозрачных цен' ),
+				array( 'icon' => 'chat', 'text' => 'Кнопки мессенджеров' ),
+				array( 'icon' => 'chart', 'text' => 'Яндекс Метрика и Вебмастер', 'why' => 'Показывает, сколько людей заходило на сайт, откуда они пришли, что читали, сколько дошли до заявки.' ),
+				array( 'icon' => 'pen', 'text' => 'Доступ в админку: при желании сами правите тексты и фото' ),
+				array( 'icon' => 'life', 'text' => 'Месяц поддержки' ),
+			),
+		),
+		array(
+			'key'    => 'medium',
+			'badge'  => 'Medium',
+			'level'  => 2,
+			'title'  => 'Сайт психолога',
+			'lead'   => 'Чтобы вас находили, узнавали и записывались',
+			'price'  => gdpsy_money( 'medium' ),
+			'open'   => true,
+			'cta'    => 'Обсудить Medium',
+			'preset' => 'Здравствуйте, Анастасия! Хочу обсудить тариф Medium «Сайт психолога».',
+			'items'  => array(
+				array( 'icon' => 'check', 'text' => 'Всё из Mini' ),
+				array( 'icon' => 'pages', 'text' => 'До 2 дополнительных страниц небольшого объёма' ),
+				array( 'icon' => 'article', 'text' => 'Блог с пятью стартовыми статьями' ),
+				array( 'icon' => 'search', 'text' => 'Основы SEO и GEO', 'why' => 'SEO: настройки, благодаря которым сайт могут находить в Google и Яндекс. GEO: когда нейросеть, отвечая человеку, может назвать ваш сайт среди источников.' ),
+				array( 'icon' => 'cal', 'text' => 'По желанию: форма заявки на почту и/или виджет записи стороннего сервиса' ),
+				array( 'icon' => 'spark', 'text' => 'По желанию: 1–3 интерактива из каталога' ),
+			),
+		),
+		array(
+			'key'    => 'pro',
+			'badge'  => 'Pro',
+			'level'  => 3,
+			'title'  => 'Проект под ваши задачи',
+			'lead'   => 'Когда нужно что-то особенное',
+			'price'  => gdpsy_price_label( 'pro', "от\u{00A0}" ),
+			'open'   => false,
+			'cta'    => 'Обсудить Pro',
+			'preset' => 'Здравствуйте, Анастасия! Хочу обсудить тариф Pro «Проект под ваши задачи».',
+			'items'  => array(
+				array( 'icon' => 'check', 'text' => 'Всё из Medium' ),
+				array( 'icon' => 'sliders', 'text' => 'Индивидуальный состав по запросу' ),
+				array( 'icon' => 'spark', 'text' => 'Интерактивы под запрос, в том числе новые' ),
+				array( 'icon' => 'layers', 'text' => 'Страницы и разделы любого объёма' ),
+			),
+		),
+	);
+}
+
 function gdpsy_cost_modules() {
 	return array(
 		'blog'     => array( 'label' => 'Блог', 'counted' => false, 'minimum' => false, 'requires' => array() ),
