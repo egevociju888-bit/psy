@@ -5096,6 +5096,12 @@ body {
   }
 }
 
+#gz-quiz .gz-quiz-result .gz-quiz-adds-intro {
+  margin: -2px 0 10px;
+  color: var(--gz-ink);
+  font-size: 15px;
+}
+
 #gz-quiz .gz-quiz-adds {
   display: grid;
   gap: 8px;

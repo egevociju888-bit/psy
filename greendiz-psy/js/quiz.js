@@ -4,7 +4,7 @@
   const addOrder = ['page', 'toolkit', 'autopost'];
   const addCopy = {
     autopost: { phrase: 'автопубликацию анонсов', note: 'Анонсы новых статей уходят в Telegram, VK и MAX.', from: 2 },
-    toolkit: { phrase: 'дополнительные интерактивы сверх включённых в тариф', note: 'Сверх 1–3 интерактивов, которые входят в Medium. От пяти дополнительных — скидка.', from: 2 },
+    toolkit: { phrase: 'дополнительные интерактивы сверх включённых в тариф', note: 'Сверх 1–3 интерактивов, которые входят в Medium. От пяти дополнительных — скидка.', proNote: 'Из каталога или новые под ваш запрос. От пяти дополнительных — скидка.', from: 2 },
     page: { phrase: 'страницу курса', note: 'Если страница больше небольшой: мини-лендинг с программой, датами и заявкой.', from: 1 },
   };
   const questions = [
@@ -248,7 +248,7 @@
       else if (result.second) lines.push('', 'Рассматриваю также тариф ' + tariffs[result.second].badge + '.');
       const list = result.adds(key);
       if (list.length) {
-        lines.push('', 'Хочу обсудить также:');
+        lines.push('', key === 'pro' ? 'Хочу включить в проект:' : 'Хочу обсудить также:');
         list.forEach((id) => lines.push('• ' + addCopy[id].phrase));
       }
       lines.push('', 'Давайте обсудим!');
@@ -325,13 +325,15 @@
 
       const extra = result.adds(result.key);
       if (extra.length) {
-        view.appendChild(node('h4', 'gz-quiz-subhead', 'Отдельно, сверх тарифа'));
+        const pro = result.key === 'pro';
+        view.appendChild(node('h4', 'gz-quiz-subhead', pro ? 'Можно включить в проект' : 'Отдельно, сверх тарифа'));
+        if (pro) view.appendChild(node('p', 'gz-quiz-adds-intro', 'Стоимость Pro зависит от состава проекта: что включим, то и посчитаем. Цены ниже — ориентир.'));
         const list = node('div', 'gz-quiz-adds');
         extra.forEach((id) => {
           const row = node('div', 'gz-quiz-add');
           row.append(node('span', 'gz-quiz-add-title', adds[id].label));
           if (adds[id].price) row.appendChild(node('b', 'gz-quiz-add-price', adds[id].price));
-          row.appendChild(node('p', 'gz-quiz-add-note', addCopy[id].note));
+          row.appendChild(node('p', 'gz-quiz-add-note', (pro && addCopy[id].proNote) || addCopy[id].note));
           list.appendChild(row);
         });
         view.appendChild(list);
