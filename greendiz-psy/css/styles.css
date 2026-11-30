@@ -225,19 +225,6 @@
   transition: background-color 0.2s, color 0.2s;
 }
 
-.gz-reserved {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: var(--gz-radius-large);
-  background: var(--gz-charcoal);
-  color: #fff;
-  font-size: 13px;
-  line-height: 1.5;
-  letter-spacing: normal;
-  text-transform: none;
-  word-spacing: 0;
-}
-
 .gz-button--large {
   min-height: 60px;
   padding: 16px 32px;
@@ -7283,9 +7270,3 @@ html.gz-contact-modal-open body {
   color: var(--gz-blue);
 }
 
-#gz-articles .gz-related-project-price {
-  margin-right: auto;
-  color: var(--gz-ink);
-  font-size: 18px;
-  font-weight: 700;
-}
