@@ -274,9 +274,13 @@
       if (role === 'main') {
         if (tariff.lead) card.appendChild(node('p', 'gz-quiz-tariff-lead', tariff.lead));
         if ((tariff.items || []).length) {
+          const more = node('details', 'gz-quiz-tariff-more');
+          const summary = node('summary', '', 'Что входит в тариф');
+          summary.appendChild(node('span', 'gz-quiz-tariff-chevron'));
           const list = node('ul', 'gz-quiz-tariff-items');
           tariff.items.forEach((item) => list.appendChild(node('li', '', item)));
-          card.appendChild(list);
+          more.append(summary, list);
+          card.appendChild(more);
         }
       }
       if (opener) card.appendChild(opener);
