@@ -21,7 +21,8 @@ $gdpsy_addons = array(
 		'lead'   => 'Тест, упражнение или практика из каталога в стиле вашего сайта.',
 		'rows'   => array(
 			array( 'label' => 'Тест, упражнение или практика', 'desc' => 'Дополнительный интерактив из каталога', 'price' => gdpsy_price_label( 'toolkit', $gdpsy_from ) ),
-			array( 'label' => 'Набор интерактивов', 'desc' => 'От пяти дополнительных интерактивов действует скидка', 'price' => '' ),
+			array( 'label' => 'Набор интерактивов', 'desc' => 'Действует скидка: можно взять любое количество, вплоть до целой библиотеки', 'price' => '' ),
+			array( 'label' => 'Интерактив по вашей методике', 'desc' => 'Разработаю под вашу методику, стоимость зависит от сложности', 'price' => '' ),
 		),
 		'note'   => 'Для тарифов Medium и Pro. В Medium входят 1–3 интерактива из каталога, остальные считаются дополнительными.',
 		'link'   => array( 'url' => get_post_type_archive_link( 'interactive' ) ?: home_url( '/interactive/' ), 'text' => 'Каталог интерактивов' ),
@@ -65,10 +66,10 @@ $gdpsy_addons = array(
         <li>
 <?php if ( $gdpsy_row['label'] !== '' ) : ?>
           <div><b><?php echo esc_html( $gdpsy_row['label'] ); ?></b><span><?php echo esc_html( $gdpsy_row['desc'] ); ?></span>
-<?php if ( ! empty( $gdpsy_row['dialog'] ) ) : ?>
-            <a class="gz-inline-link gz-text-action" href="#<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" data-open-dialog="<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" aria-haspopup="dialog" aria-controls="<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" aria-label="<?php echo esc_attr( 'Идея и опрос: ' . $gdpsy_row['label'] ); ?>">Идея и опрос</a>
-<?php endif; ?>
           </div>
+<?php endif; ?>
+<?php if ( ! empty( $gdpsy_row['dialog'] ) ) : ?>
+          <a class="gz-inline-link gz-text-action" href="#<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" data-open-dialog="<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" aria-haspopup="dialog" aria-controls="<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" aria-label="<?php echo esc_attr( 'Идея и опрос: ' . $gdpsy_row['label'] ); ?>">Идея и опрос</a>
 <?php endif; ?>
 <?php if ( $gdpsy_row['price'] !== '' ) : ?>
           <p class="gz-addon-price"><?php echo esc_html( $gdpsy_row['price'] ); ?></p>

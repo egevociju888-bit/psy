@@ -31,7 +31,7 @@
 .gz-addon h3 {
   margin: 0 0 8px;
   font-family: var(--gz-display-font);
-  font-size: 24px;
+  font-size: 30px;
   font-weight: var(--gz-display-weight);
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -96,8 +96,9 @@
   margin-top: auto;
 }
 .gz-addon-rows li .gz-text-action {
-  display: inline-block;
-  margin-top: 6px;
+  flex: none;
+  margin: 0 0 0 auto;
+  white-space: nowrap;
 }
 .gz-addon .gz-addon-rows + .gz-addon-note {
   margin-top: 12px;
