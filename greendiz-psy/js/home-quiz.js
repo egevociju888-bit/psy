@@ -7,7 +7,6 @@
     root,
     dialog,
     actions: (quiz) => [
-      quiz.action('Обсудить тариф ' + quiz.tariff.badge, 'gz-primary gz-button', (event) => quiz.discuss(quiz.message(), event.currentTarget)),
       quiz.action('Изменить ответы', 'gz-inline-button gz-text-action', quiz.edit),
     ],
   });

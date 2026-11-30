@@ -3,19 +3,20 @@
   const tariffOrder = ['mini', 'medium', 'pro'];
   const addOrder = ['page', 'toolkit', 'autopost'];
   const addCopy = {
-    autopost: { phrase: 'автопубликацию анонсов', note: 'Анонсы новых статей уходят в Telegram, VK и MAX.' },
-    toolkit: { phrase: 'дополнительные интерактивы сверх включённых в тариф', note: 'Сверх 1–3 интерактивов, которые входят в Medium. От пяти дополнительных — скидка.' },
-    page: { phrase: 'страницу курса', note: 'Если страница больше небольшой: мини-лендинг с программой, датами и заявкой.' },
+    autopost: { phrase: 'автопубликацию анонсов', note: 'Анонсы новых статей уходят в Telegram, VK и MAX.', from: 2 },
+    toolkit: { phrase: 'дополнительные интерактивы сверх включённых в тариф', note: 'Сверх 1–3 интерактивов, которые входят в Medium. От пяти дополнительных — скидка.', from: 2 },
+    page: { phrase: 'страницу курса', note: 'Если страница больше небольшой: мини-лендинг с программой, датами и заявкой.', from: 1 },
   };
   const questions = [
     {
       q: 'Что сейчас для вас важнее всего?',
       short: 'Приоритет',
-      impact: 'Этот ответ задаёт минимальный тариф. Остальные ответы могут поднять его: например, блог и интерактивы входят только в Medium.',
+      impact: 'Этот ответ задаёт минимальный тариф. Остальные ответы могут поднять его: например, блог и интерактивы входят только в Medium. Если выбрать «Потратить меньше», основным советом будет Mini, а то, что в него не входит, я покажу отдельно.',
       answers: [
-        { text: 'Чтобы было куда отправить клиента: кто я, чем помогаю, цены, как записаться', say: 'Мне нужно, чтобы было куда отправить клиента по ссылке: кто я, чем помогаю, цены и как записаться.', level: 1, why: 'вам нужна страница, на которую можно отправить клиента по одной ссылке: кто вы, чем помогаете, цены и как записаться.' },
+        { text: 'Чтобы было куда отправить клиента: кто я, чем помогаю, цены, как записаться', say: 'Мне нужно, чтобы было куда отправить клиента по ссылке: кто я, чем помогаю, цены и как записаться.', level: 1, why: 'вам нужна одна ссылка для клиента: кто вы, чем помогаете, цены и запись.' },
         { text: 'Чтобы меня находили в поиске и в ответах нейросетей', say: 'Хочу, чтобы меня находили в поиске и в ответах нейросетей.', level: 2, why: 'вы хотите, чтобы вас находили: в Medium есть блог и основы SEO и GEO.' },
         { text: 'Нужно что-то своё: особая структура или новая механика', say: 'Мне нужно что-то своё: особая структура или новая механика.', level: 3, why: 'вам нужен индивидуальный состав: это задачи тарифа Pro.' },
+        { text: 'Потратить меньше: начать с главного, остальное добавить позже', say: 'Мне важно потратить меньше: начать с главного, остальное добавить позже.', level: 1, budget: true, why: 'вам важно потратить меньше: Mini — самый доступный тариф, а при переходе на Medium без смены дизайна оплачиваются только новые функции.' },
         { text: 'Пока не знаю', say: 'Пока не знаю, что именно мне нужно.', level: 1 },
       ],
     },
@@ -24,9 +25,9 @@
       short: 'Канал или соцсети',
       impact: 'Блог — это раздел со статьями на сайте. Он входит в Medium вместе с пятью стартовыми статьями. Если ведёте канал или соцсети, анонс новой статьи можно отправлять в подключённые каналы автопубликацией. В Mini блога нет, его можно добавить позже переходом на Medium.',
       answers: [
-        { text: 'Да, веду канал или соцсети', say: 'Пишу посты или статьи, веду канал или соцсети.', level: 2, adds: ['autopost'], why: 'вы пишете и ведёте канал: в Medium есть блог с пятью стартовыми статьями, а анонсы можно отправлять в каналы автопубликацией.' },
+        { text: 'Да, веду канал или соцсети', say: 'Пишу посты или статьи, веду канал или соцсети.', level: 2, adds: ['autopost'], why: 'вы ведёте канал: в Medium есть блог, а анонсы можно отправлять в каналы автопубликацией.' },
         { text: 'Хочу начать', say: 'Хочу начать писать посты или статьи.', level: 2, soft: true, why: 'вы хотите начать писать: блог входит в Medium.' },
-        { text: 'Нет, это не моё', say: 'Посты и статьи не пишу.', level: 1 },
+        { text: 'Нет, это не моё', say: 'Посты и статьи не пишу.', level: 1, why: 'блог пока не нужен: его можно добавить позже, перейдя на Medium.' },
       ],
     },
     {
@@ -36,7 +37,7 @@
       answers: [
         { text: 'Да, один-два: тест или упражнение', say: 'Даю клиентам упражнения или опросники между сессиями, хочу один-два на сайте.', level: 2, why: 'в Medium входят 1–3 интерактива из каталога.' },
         { text: 'Да, хочу собрать подборку', say: 'Даю клиентам упражнения или опросники между сессиями, хочу собрать на сайте целую подборку.', level: 2, adds: ['toolkit'], why: 'в Medium входят 1–3 интерактива, остальные оплачиваются отдельно; от пяти — со скидкой.' },
-        { text: 'Нет, пока не даю', say: 'Упражнения и опросники между сессиями пока не даю.', level: 1 },
+        { text: 'Нет, пока не даю', say: 'Упражнения и опросники между сессиями пока не даю.', level: 1, why: 'интерактивы вам пока не нужны, их можно добавить позже.' },
       ],
     },
     {
@@ -55,9 +56,9 @@
       impact: 'Для живых групп и интенсивов понадобится страница курса: программа, даты и заявка. В Medium входят до двух дополнительных страниц небольшого объёма. Закрытый доступ к урокам с личным кабинетом — отдельная разработка в тарифе Pro. Если курсов нет, ничего не добавится.',
       answers: [
         { text: 'Да, живые группы или интенсивы', say: 'Провожу живые группы или интенсивы.', level: 2, adds: ['page'], why: 'в Medium есть до двух дополнительных страниц, на них можно описать программу и принимать заявки.' },
-        { text: 'Да, уроки в записи с доступом после оплаты', say: 'Есть курс: уроки в записи с доступом после оплаты.', level: 3, why: 'доступ к урокам после оплаты и личный кабинет — отдельная разработка в тарифе Pro. Готового модуля пока нет, обсудим вместе.' },
+        { text: 'Да, уроки в записи с доступом после оплаты', say: 'Есть курс: уроки в записи с доступом после оплаты.', level: 3, why: 'доступ к урокам после оплаты — отдельная разработка в Pro. Готового модуля пока нет, обсудим вместе.' },
         { text: 'Пока только планирую', say: 'Курсы пока только планирую.', level: 2, soft: true, why: 'в Medium есть до двух дополнительных страниц, на одной из них можно описать будущую программу.' },
-        { text: 'Нет, и не планирую', say: 'Групп и курсов у меня нет, и я их не планирую.', level: 1 },
+        { text: 'Нет, и не планирую', say: 'Групп и курсов у меня нет, и я их не планирую.', level: 1, why: 'страницы курса вам не нужны.' },
       ],
     },
   ];
@@ -110,21 +111,51 @@
       root.dispatchEvent(new CustomEvent('gz:open-dialog', { detail: { id: 'gz-contact-dialog', opener } }));
     });
 
+    const levelOf = (key) => tariffOrder.indexOf(key) + 1;
+    const reasonsFor = (picks, level) => picks.filter((answer) => answer.why && answer.level === level);
+
     function evaluate() {
       let level = 1;
       let firm = 1;
+      let budget = false;
       const picked = new Set();
       const picks = questions.map(chosen).filter(Boolean);
       picks.forEach((answer) => {
         level = Math.max(level, answer.level);
         if (!answer.soft) firm = Math.max(firm, answer.level);
+        if (answer.budget) budget = true;
         (answer.adds || []).forEach((id) => picked.add(id));
       });
+      const soft = level === 2 && firm < 2;
+      let primary = tariffOrder[level - 1];
+      let second = '';
+      let kind = '';
+      if (budget) {
+        primary = 'mini';
+        if (level > 1) {
+          second = tariffOrder[level - 1];
+          kind = 'budget';
+        }
+      } else if (soft) {
+        second = 'mini';
+        kind = 'soft';
+      }
+      const primaryLevel = levelOf(primary);
+      const reasons = {
+        primary: reasonsFor(picks, primaryLevel),
+        second: second ? reasonsFor(picks, levelOf(second)) : [],
+      };
+      if (budget) reasons.primary = picks.filter((answer) => answer.budget);
+      if (kind === 'budget') reasons.second = picks.filter((answer) => answer.why && answer.level === level && !answer.budget);
+      if (kind === 'soft') reasons.second = [];
+      if (!reasons.primary.length) reasons.primary = [{ why: 'по вашим ответам достаточно основы: страницы-визитки с самым главным.' }];
+      const ids = addOrder.filter((id) => picked.has(id) && adds[id]);
       return {
-        key: tariffOrder[level - 1],
-        soft: level === 2 && firm < 2,
-        adds: addOrder.filter((id) => picked.has(id) && adds[id]),
-        reasons: picks.filter((answer) => answer.why && answer.level === level),
+        key: primary,
+        second,
+        kind,
+        reasons,
+        adds: (key) => ids.filter((id) => addCopy[id].from <= levelOf(key)),
       };
     }
 
@@ -208,22 +239,52 @@
       status.textContent = 'Вопрос ' + (step + 1) + ' из ' + questions.length + ': ' + question.short;
     }
 
-    function message() {
+    function message(key) {
       const result = evaluate();
-      const tariff = tariffs[result.key];
+      const tariff = tariffs[key];
       const story = questions.map((question, index) => chosen(question, index)?.say).filter(Boolean).join(' ');
-      const lines = ['Здравствуйте, Анастасия! Хочу обсудить создание сайта.', '', story, '', 'По итогам подбора мне подошёл бы тариф ' + tariff.badge + ' «' + tariff.title + '».'];
-      if (result.soft) lines.push('Можно начать с Mini и перейти на Medium позже.');
-      if (result.adds.length) {
+      const lines = [tariff.preset, '', story];
+      if (key !== result.key) lines.push('', 'По итогам подбора мне также подходил бы тариф ' + tariffs[result.key].badge + '.');
+      else if (result.second) lines.push('', 'Рассматриваю также тариф ' + tariffs[result.second].badge + '.');
+      const list = result.adds(key);
+      if (list.length) {
         lines.push('', 'Хочу обсудить также:');
-        result.adds.forEach((id) => lines.push('• ' + addCopy[id].phrase));
+        list.forEach((id) => lines.push('• ' + addCopy[id].phrase));
       }
       lines.push('', 'Давайте обсудим!');
       return lines.join('\n');
     }
 
-    function group(text) {
-      return node('h4', 'gz-quiz-group', text);
+    function reasonList(items) {
+      const list = node('ul', 'gz-quiz-why');
+      items.forEach((answer) => list.appendChild(node('li', '', answer.why.charAt(0).toUpperCase() + answer.why.slice(1))));
+      return list;
+    }
+
+    function tariffCard(key, role, opener) {
+      const tariff = tariffs[key];
+      const card = node('section', 'gz-quiz-tariff gz-quiz-tariff--' + role);
+      card.dataset.tariff = key;
+      const head = node('div', 'gz-quiz-tariff-head');
+      head.appendChild(node('span', 'gz-quiz-tariff-badge', tariff.badge));
+      if (role === 'main') head.appendChild(node('span', 'gz-quiz-tariff-flag', 'Рекомендую'));
+      card.appendChild(head);
+      card.appendChild(node(role === 'main' ? 'h3' : 'h4', 'gz-quiz-tariff-name', tariff.title));
+      if (tariff.price) card.appendChild(node('b', 'gz-quiz-tariff-price', tariff.price));
+      if (role === 'main') {
+        if (tariff.lead) card.appendChild(node('p', 'gz-quiz-tariff-lead', tariff.lead));
+        if ((tariff.items || []).length) {
+          const list = node('ul', 'gz-quiz-tariff-items');
+          tariff.items.forEach((item) => list.appendChild(node('li', '', item)));
+          card.appendChild(list);
+        }
+      }
+      if (opener) card.appendChild(opener);
+      return card;
+    }
+
+    function discussButton(key, className) {
+      return action('Обсудить ' + tariffs[key].badge, className, (event) => discuss(message(key), event.currentTarget));
     }
 
     function renderResult() {
@@ -232,30 +293,37 @@
       const view = node('div', 'gz-quiz-result');
       if (eyebrow) eyebrow.textContent = 'Итог';
       setTitle(['Что я', 'рекомендую']);
-      view.appendChild(node('p', 'gz-quiz-intro', 'Тариф подобран по вашим ответам. Детали обсудим вместе.'));
 
-      view.appendChild(group('Рекомендуемый тариф'));
-      const card = node('div', 'gz-quiz-tariff');
-      card.append(node('span', 'gz-quiz-tariff-name', tariff.badge + ' · ' + tariff.title));
-      if (tariff.price) card.appendChild(node('b', 'gz-quiz-tariff-price', tariff.price));
-      view.appendChild(card);
+      view.appendChild(tariffCard(result.key, 'main', discussButton(result.key, 'gz-primary gz-button gz-button--white')));
 
-      if (result.reasons.length) {
-        const reason = node('div', 'gz-quiz-reason');
-        reason.appendChild(node('b', '', 'Почему этот тариф:'));
-        const list = node('ul', 'gz-quiz-why');
-        result.reasons.forEach((answer) => list.appendChild(node('li', '', answer.why.charAt(0).toUpperCase() + answer.why.slice(1))));
-        reason.appendChild(list);
-        view.appendChild(reason);
+      const why = node('section', 'gz-quiz-reason');
+      why.appendChild(node('h4', 'gz-quiz-subhead', 'Почему так'));
+      why.appendChild(reasonList(result.reasons.primary));
+      view.appendChild(why);
+
+      if (result.second) {
+        const second = tariffs[result.second];
+        const intro = {
+          budget: result.second === 'pro'
+            ? 'Часть ваших задач в Mini не входит: их делают в тарифе Pro. Начать можно с Mini и обсудить Pro отдельно.'
+            : 'Часть ваших ответов выходит за рамки Mini. Можно начать с Mini и перейти на Medium позже: дизайн не меняется, оплачиваются только новые функции.',
+          soft: 'Если эти возможности пока не нужны, можно начать с Mini и перейти на Medium позже: дизайн не меняется, оплачиваются только новые функции.',
+        }[result.kind];
+        const block = node('div', 'gz-quiz-second');
+        block.appendChild(node('h4', 'gz-quiz-subhead', result.kind === 'soft' ? 'Можно скромнее' : 'Если понадобится больше'));
+        const card = tariffCard(result.second, 'second', discussButton(result.second, 'gz-inline-button gz-text-action'));
+        const opener = card.lastElementChild;
+        card.insertBefore(node('p', 'gz-quiz-second-intro', intro), opener);
+        if (result.reasons.second.length) card.insertBefore(reasonList(result.reasons.second), opener);
+        block.appendChild(card);
+        view.appendChild(block);
       }
-      if (result.soft) {
-        view.appendChild(node('p', 'gz-quiz-reason', 'Если эти возможности пока не нужны, можно начать с Mini. При переходе на Medium без изменений дизайна оплачиваются только новые функции.'));
-      }
 
-      if (result.adds.length) {
-        view.appendChild(group('Отдельно, сверх тарифа'));
+      const extra = result.adds(result.key);
+      if (extra.length) {
+        view.appendChild(node('h4', 'gz-quiz-subhead', 'Отдельно, сверх тарифа'));
         const list = node('div', 'gz-quiz-adds');
-        result.adds.forEach((id) => {
+        extra.forEach((id) => {
           const row = node('div', 'gz-quiz-add');
           row.append(node('span', 'gz-quiz-add-title', adds[id].label));
           if (adds[id].price) row.appendChild(node('b', 'gz-quiz-add-price', adds[id].price));
@@ -288,7 +356,6 @@
         action,
         discuss,
         message,
-        get tariff() { return tariff; },
         edit: () => {
           step = 0;
           render();
@@ -302,7 +369,7 @@
       actions.append(...options.actions(context));
       view.appendChild(actions);
       content.appendChild(view);
-      status.textContent = 'Результат: рекомендую тариф ' + tariff.badge;
+      status.textContent = 'Результат: рекомендую тариф ' + tariff.badge + (result.second ? ', дополнительно ' + tariffs[result.second].badge : '');
     }
 
     function render() {

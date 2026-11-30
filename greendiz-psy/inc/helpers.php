@@ -137,7 +137,14 @@ function gdpsy_tariffs() {
 function gdpsy_quiz_config() {
 	$tariffs = array();
 	foreach ( gdpsy_tariffs() as $tariff ) {
-		$tariffs[ $tariff['key'] ] = array( 'badge' => $tariff['badge'], 'title' => $tariff['title'], 'price' => $tariff['price'] );
+		$tariffs[ $tariff['key'] ] = array(
+			'badge'  => $tariff['badge'],
+			'title'  => $tariff['title'],
+			'price'  => $tariff['price'],
+			'lead'   => $tariff['lead'],
+			'preset' => $tariff['preset'],
+			'items'  => array_slice( array_column( $tariff['items'], 'text' ), 0, 3 ),
+		);
 	}
 	$from = "от\u{00A0}";
 	return array(
