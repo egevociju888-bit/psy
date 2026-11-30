@@ -18,10 +18,6 @@ function gdpsy_option_text( $name ) {
 
 function gdpsy_price( $id ) {
 	$keys = array(
-		'base'     => 'lending',
-		'concept'  => 'concept',
-		'pages'    => 'dop_straniczy',
-		'blog'     => 'blog',
 		'autopost' => 'auto-publishing',
 		'mail'     => 'newsletter',
 		'toolkit'  => 'knowledgebase_block',
