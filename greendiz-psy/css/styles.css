@@ -2481,6 +2481,12 @@ body {
   margin-top: 32px;
 }
 
+#gz-benefit .gz-benefit-tariff {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 #gz-benefit .gz-outcomes {
   margin: 32px 0 0;
   padding: 0;
