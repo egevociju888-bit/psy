@@ -26,6 +26,11 @@ function gdpsy_price( $id ) {
 		'mail'     => 'newsletter',
 		'toolkit'  => 'knowledgebase_block',
 		'annual'   => 'annual',
+		'mini'     => 'price_mini',
+		'medium'   => 'price_medium',
+		'pro'      => 'price_pro',
+		'page_simple'  => 'price_page_simple',
+		'page_complex' => 'price_page_complex',
 	);
 	$prices = gdpsy_option( 'price' );
 	$value = isset( $keys[ $id ] ) && is_array( $prices ) ? ( $prices[ $keys[ $id ] ] ?? '' ) : '';
@@ -38,6 +43,33 @@ function gdpsy_price( $id ) {
 function gdpsy_money( $id ) {
 	$amount = gdpsy_price( $id );
 	return $amount > 0 ? number_format( $amount, 0, '', "\u{00A0}" ) . "\u{00A0}₽" : '';
+}
+
+function gdpsy_offer_icon( $name ) {
+	$paths = array(
+		'link'    => 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+		'layout'  => 'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM4 10h16M10 10v10',
+		'tag'     => 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',
+		'chat'    => 'M4 5h16v11H9l-5 4V5z',
+		'chart'   => 'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6',
+		'pen'     => 'M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3',
+		'life'    => 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM6.3 6.3l3.2 3.2M14.5 14.5l3.2 3.2M17.7 6.3l-3.2 3.2M9.5 14.5l-3.2 3.2',
+		'pages'   => 'M5 3h11v15H5zM8 21h11V7',
+		'article' => 'M5 4h14v16H5zM8.5 9h7M8.5 12.5h7M8.5 16h4',
+		'search'  => 'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4 4',
+		'cal'     => 'M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM4 10h16M8 3v4M16 3v4',
+		'spark'   => 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+		'sliders' => 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+		'layers'  => 'M12 4l9 5-9 5-9-5 9-5zM3 14l9 5 9-5',
+		'check'   => 'M5 12.5l4.5 4.5L19 7',
+		'arrow'   => 'M5 12h14M13 6l6 6-6 6',
+		'up'      => 'M4 8h13l-3-3M20 16H7l3 3',
+		'globe'   => 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+		'ext'     => 'M14 4h6v6M20 4l-9 9M18 14v5H5V6h5',
+		'pie'     => 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 4v8h8',
+		'palette' => 'M12 3.5c-4.7 0-8.5 3.5-8.5 8 0 4.4 3.6 8 8 8 1.3 0 2-.8 2-1.7 0-1.3-1-1.6-1-2.8 0-1 .8-1.7 1.8-1.7H17c2.2 0 3.5-1.4 3.5-3.3 0-3.5-3.6-6.5-8.5-6.5zM7.6 11.2h.01M10 7.4h.01M14.4 7.4h.01',
+	);
+	return isset( $paths[ $name ] ) ? '<svg class="gz-offer-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . esc_attr( $paths[ $name ] ) . '"/></svg>' : '';
 }
 
 function gdpsy_cost_modules() {

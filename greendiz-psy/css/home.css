@@ -34,14 +34,6 @@
   animation: 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) both gz-concept-reveal;
   animation-delay: var(--gz-reveal-delay, 0s);
 }
-@media (max-width: 540px) {
-  #gz-formats .gz-formats-layout {
-    row-gap: 40px;
-  }
-  #gz-formats .gz-format-new .gz-format-price p {
-    max-width: 250px;
-  }
-}
 #gz-benefit .gz-benefit-intro p:first-child {
   font-weight: 400;
 }

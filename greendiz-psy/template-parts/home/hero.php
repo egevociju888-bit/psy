@@ -2,8 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base' ) ) );
-$gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0, '', "\u{00A0}" ) . "\u{00A0}₽" : '';
+$gdpsy_from_label = gdpsy_price_label( 'mini', 'от ' );
 ?>
 <section class="gz-hero gz-inner" id="gz-first" aria-labelledby="gz-hero-title">
         <div class="gz-hero-core">
@@ -46,7 +45,7 @@ $gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0
           <?php endif; ?>
           <div class="gz-hero-meta">
             <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Главная страница ' . $gdpsy_from_label . " · запуск за 7\u{00A0}дней" ); ?></p><?php endif; ?>
-            <p>С нуля или по авторскому концепту</p>
+            <p>Индивидуальный дизайн под вашу практику</p>
           </div>
         </div>
       </section>
