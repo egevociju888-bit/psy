@@ -153,6 +153,8 @@ function gdpsy_enqueue() {
 	}
 	if ( is_front_page() || gdpsy_is_price_page() ) {
 		wp_enqueue_script( 'gdpsy-offers', get_theme_file_uri( 'js/offers.js' ), array(), gdpsy_asset_version( 'js/offers.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+	if ( is_front_page() || gdpsy_is_price_page() || is_post_type_archive( 'portfolio' ) ) {
 		wp_enqueue_script( 'gdpsy-home-quiz', get_theme_file_uri( 'js/home-quiz.js' ), array( 'gdpsy-quiz' ), gdpsy_asset_version( 'js/home-quiz.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	if ( gdpsy_is_price_page() ) {
@@ -165,9 +167,6 @@ function gdpsy_enqueue() {
 			wp_enqueue_script( 'gdpsy-home', get_theme_file_uri( 'js/home.js' ), array( 'gdpsy-common', 'gdpsy-audio' ), gdpsy_asset_version( 'js/home.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		} else {
 			wp_enqueue_script( 'gdpsy-portfolio', get_theme_file_uri( 'js/portfolio.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/portfolio.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-			if ( is_post_type_archive( 'portfolio' ) ) {
-				wp_enqueue_script( 'gdpsy-portfolio-quiz', get_theme_file_uri( 'js/portfolio-quiz.js' ), array( 'gdpsy-quiz', 'gdpsy-portfolio' ), gdpsy_asset_version( 'js/portfolio-quiz.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-			}
 		}
 	}
 }

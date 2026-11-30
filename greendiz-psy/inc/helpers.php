@@ -134,29 +134,21 @@ function gdpsy_tariffs() {
 	);
 }
 
-function gdpsy_cost_modules() {
-	return array(
-		'blog'     => array( 'label' => 'Блог', 'counted' => false, 'minimum' => false, 'requires' => array() ),
-		'autopost' => array( 'label' => 'Автопубликация', 'counted' => false, 'minimum' => false, 'requires' => array( 'blog' ) ),
-		'mail'     => array( 'label' => 'Email-рассылка', 'counted' => false, 'minimum' => false, 'requires' => array() ),
-		'pages'    => array( 'label' => 'Дополнительные страницы', 'counted' => true, 'minimum' => true, 'requires' => array() ),
-		'toolkit'  => array( 'label' => 'Дополнительные интерактивы', 'counted' => true, 'minimum' => true, 'requires' => array() ),
-	);
-}
-
 function gdpsy_quiz_config() {
-	$modules = array();
-	foreach ( gdpsy_cost_modules() as $id => $module ) {
-		$modules[] = array( 'id' => $id, 'price' => gdpsy_price( $id ) ) + $module;
+	$tariffs = array();
+	foreach ( gdpsy_tariffs() as $tariff ) {
+		$tariffs[ $tariff['key'] ] = array( 'badge' => $tariff['badge'], 'title' => $tariff['title'], 'price' => $tariff['price'] );
 	}
+	$from = "от\u{00A0}";
 	return array(
-		'archive' => gdpsy_archive_url(),
-		'modules' => $modules,
-		'prices'  => array(
-			'scratch' => gdpsy_price( 'base' ),
-			'concept' => gdpsy_price( 'concept' ),
-			'annual'  => gdpsy_price( 'annual' ),
+		'priceUrl' => gdpsy_page_url( 'price' ),
+		'tariffs'  => $tariffs,
+		'adds'     => array(
+			'autopost' => array( 'label' => 'Автопубликация', 'price' => gdpsy_price_label( 'autopost' ) ),
+			'toolkit'  => array( 'label' => 'Дополнительные интерактивы', 'price' => gdpsy_price_label( 'toolkit', $from ) ),
+			'page'     => array( 'label' => 'Страница курса', 'price' => gdpsy_price_label( 'page_complex', $from ) ),
 		),
+		'annual'   => gdpsy_money( 'annual' ),
 	);
 }
 

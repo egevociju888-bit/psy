@@ -154,4 +154,7 @@
   .gz-addons .gz-addons-head {
     margin-bottom: 32px;
   }
+  .gz-addons .gz-screen-title {
+    font-size: calc(var(--gz-section-title) * 0.8);
+  }
 }
