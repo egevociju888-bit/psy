@@ -39,7 +39,7 @@ $gdpsy_toc = array(
 				<p><?php echo esc_html( $gdpsy_tools['features'][0]['text'] ); ?></p>
 				<?php $gdpsy_price = gdpsy_price_label( 'toolkit', 'от ' ); if ( $gdpsy_price !== '' ) : ?><p class="gz-possibility-price"><?php echo esc_html( $gdpsy_price ); ?>&nbsp;/ дополнительный интерактив</p><?php else : ?><p>Стоимость уточняется при подборе.</p><?php endif; ?>
 				<p><?php echo esc_html( $gdpsy_tools['note'] ); ?></p>
-				<p>В тарифе Medium 1–3 интерактива из каталога входят в стоимость; с тарифом Mini дополнительные интерактивы не подключаются. Количество дополнительных инструментов и организацию отдельного каталога согласуем до начала работ.</p>
+				<p>В тарифах Medium и Pro 1–3 интерактива из каталога входят в стоимость; с тарифом Mini дополнительные интерактивы не подключаются. Количество дополнительных инструментов и организацию отдельного каталога согласуем до начала работ.</p>
 			</section>
 			<section class="gz-possibility-section">
 				<h2 id="gz-library-app" tabindex="-1">Приложение на телефоне</h2>

@@ -72,7 +72,7 @@ array_pop( $gdpsy_breadcrumbs );
 				<section class="gz-overview-section" aria-labelledby="gz-possibility-materials">
 					<p class="gz-eyebrow">02 / Пять стартовых статей</p>
 					<h2 id="gz-possibility-materials" tabindex="-1">С чего начать наполнение</h2>
-					<p>Блог входит в тариф Medium вместе с пятью стартовыми статьями. Я могу подготовить новые материалы, адаптировать ваши тексты из канала или сочетать оба варианта.</p>
+					<p>Блог входит в тарифы Medium и Pro вместе с пятью стартовыми статьями. Я могу подготовить новые материалы, адаптировать ваши тексты из канала или сочетать оба варианта.</p>
 					<dl class="gz-overview-rows">
 						<div><dt>Новые материалы</dt><dd>Я подготовлю тексты с учётом тем вашей практики и вопросов будущих читателей. От вас нужны факты, ответы на уточняющие вопросы и проверка готового содержания.</dd></div>
 						<div><dt>Ваши тексты из канала</dt><dd>Вы можете передать свои публикации. Я адаптирую их для сайта: выстрою структуру, подготовлю заголовки и оформлю материалы для чтения.</dd></div>
@@ -116,7 +116,7 @@ array_pop( $gdpsy_breadcrumbs );
 				<section class="gz-overview-section" aria-labelledby="gz-possibility-prices">
 					<p class="gz-eyebrow">06 / Выберите нужное</p>
 					<h2 id="gz-possibility-prices" tabindex="-1">Что входит и сколько стоит</h2>
-					<p>Блог с пятью стартовыми статьями входит в тариф Medium. Автопубликацию (для тарифов Medium и Pro) и email-рассылку можно подключить отдельно — при создании сайта или позже.</p>
+					<p>Блог с пятью стартовыми статьями входит в тарифы Medium и Pro. Автопубликацию (для тарифов Medium и Pro) и email-рассылку можно подключить отдельно — при создании сайта или позже.</p>
 					<dl class="gz-overview-rows">
 						<?php foreach ( $gdpsy_features['blog']['features'] as $gdpsy_item ) : $gdpsy_price = gdpsy_possibility_price( $gdpsy_item ); ?>
 						<div>

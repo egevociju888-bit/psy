@@ -61,7 +61,7 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 										<h3 id="gz-format-mini-title">Дизайн всегда индивидуальный</h3>
 										<p>Начинаю с ваших задач, затем собираю структуру, содержание и дизайн под вашу практику. Концепты на сайте — примеры и отправная точка: по ним можно понять, какой стиль вам близок. <a class="gz-text-action" href="<?php echo esc_url(add_query_arg('case-type', 'consept', gdpsy_archive_url())); ?>">Посмотреть примеры</a></p>
 									</div>
-									<?php $gdpsy_price = gdpsy_price_label('mini');
+									<?php $gdpsy_price = gdpsy_price_label('mini', 'от ');
 									if ($gdpsy_price !== '') : ?><p class="gz-overview-price"><?php echo esc_html($gdpsy_price); ?><small>за главную страницу в тарифе Mini</small></p><?php endif; ?>
 									<a class="gz-button gz-button--navy" href="<?php echo esc_url($gdpsy_contact_url); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить тариф Mini «Онлайн-визитка»." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить главную страницу</a>
 								</section>
@@ -85,7 +85,7 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 									</div>
 								<?php endforeach; ?>
 							</dl>
-							<p>Выстрою структуру и оформлю материалы в общем стиле сайта. Дополнительная страница может появиться сразу при запуске или позже. В тарифе Medium до двух дополнительных страниц небольшого объёма входят в стоимость; страницы сверх этого оплачиваются отдельно.</p>
+							<p>Выстрою структуру и оформлю материалы в общем стиле сайта. Дополнительная страница может появиться сразу при запуске или позже. В тарифах Medium и Pro до двух дополнительных страниц небольшого объёма входят в стоимость; страницы сверх этого оплачиваются отдельно.</p>
 							<?php foreach (array('page_simple' => 'простая страница: 1–3 блока', 'page_complex' => 'сложная страница: мини-лендинг, например описание курса') as $gdpsy_id => $gdpsy_label) :
 								$gdpsy_price = gdpsy_price_label($gdpsy_id, 'от ');
 								if ($gdpsy_price !== '') : ?><p class="gz-overview-price-inline"><?php echo esc_html($gdpsy_price); ?><span><?php echo esc_html($gdpsy_label); ?></span></p><?php endif;
@@ -128,7 +128,7 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 								<?php $gdpsy_price = gdpsy_price_label('toolkit', 'от ');
 								if ($gdpsy_price !== '') : ?><p class="gz-overview-price-inline"><?php echo esc_html($gdpsy_price); ?><span>за дополнительный интерактив</span></p><?php endif; ?>
 								<p class="gz-overview-discount"><?php echo esc_html($gdpsy_tools['note']); ?></p>
-								<p>В тарифе Medium 1–3 интерактива из каталога входят в стоимость; дополнительными считаются интерактивы сверх этого. С тарифом Mini дополнительные интерактивы не подключаются.</p>
+								<p>В тарифах Medium и Pro 1–3 интерактива из каталога входят в стоимость; дополнительными считаются интерактивы сверх этого. С тарифом Mini дополнительные интерактивы не подключаются.</p>
 							</div>
 							<div class="gz-overview-pwa" id="gz-possibility-library">
 								<h3>Можно ли сделать приложение?</h3>
