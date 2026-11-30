@@ -44,7 +44,7 @@ $gdpsy_from_label = gdpsy_price_label( 'mini', 'от ' );
           </div>
           <?php endif; ?>
           <div class="gz-hero-meta">
-            <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Главная страница ' . $gdpsy_from_label . " · запуск за 7\u{00A0}дней" ); ?></p><?php endif; ?>
+            <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Главная страница ' . $gdpsy_from_label . " за 7\u{00A0}дней" ); ?></p><?php endif; ?>
             <p>Индивидуальный дизайн под вашу практику</p>
           </div>
         </div>
