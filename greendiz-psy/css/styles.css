@@ -158,7 +158,6 @@
 :where(.gz-page) :is(
   .gz-dialog-head h2,
   .gz-menu h2,
-  .gz-owner-heading,
   .gz-case-title,
   .gz-breathe-card h3,
   .gz-breathe-settings h4,
@@ -1918,7 +1917,7 @@ body {
   display: flex;
   flex-direction: column;
   align-self: start;
-  gap: 40px;
+  gap: 24px;
   min-width: 0;
   padding-right: 30px;
 }
@@ -1959,37 +1958,12 @@ body {
 
 #gz-concepts .gz-concept-owner {
   box-sizing: border-box;
-  min-height: 280px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
   min-width: 0;
-  padding: 32px 28px 40px;
-  background: #344fc4;
-  color: var(--gz-white);
-}
-
-#gz-concepts .gz-owner-heading {
-  margin: 0;
-  font-size: clamp(24px, 2.2vw, 36px);
-  line-height: 1.1;
-}
-
-#gz-concepts .gz-concept-owner p {
-  margin: 0;
-  color: var(--gz-on-bright-blue-secondary);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-#gz-concepts .gz-owner-heading span,
-#gz-concepts .gz-owner-heading em {
-  display: block;
-}
-
-#gz-concepts .gz-owner-heading em {
-  color: inherit;
+  padding: 0;
 }
 
 #gz-concepts .gz-concepts-action {
@@ -2083,14 +2057,6 @@ body {
 
 @media (max-width: 1200px) {
 
-  #gz-concepts .gz-concept-owner {
-    padding-inline: 20px;
-  }
-
-  #gz-concepts .gz-owner-heading {
-    font-size: clamp(24px, 2.2vw, 28px);
-  }
-
   #gz-concepts .gz-case-label {
     line-height: 22px;
   }
@@ -2118,23 +2084,6 @@ body {
 
   #gz-concepts .gz-concept-owner {
     grid-column: 1 / -1;
-    order: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 12px 32px;
-  }
-
-  #gz-concepts .gz-concept-owner > .gz-owner-heading,
-  #gz-concepts .gz-concept-owner > p {
-    grid-column: 1;
-  }
-
-  #gz-concepts .gz-concept-owner > .gz-concepts-action {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    margin-top: 0;
   }
 
   #gz-concepts .gz-case {
@@ -2154,20 +2103,6 @@ body {
 
   #gz-concepts .gz-title-tail {
     display: none;
-  }
-
-  #gz-concepts .gz-concept-owner {
-    padding: 28px 28px 40px;
-  }
-
-  #gz-concepts .gz-owner-heading {
-    font-size: 28px;
-    text-align: left;
-  }
-
-  #gz-concepts .gz-concept-owner {
-    display: flex;
-    align-items: flex-start;
   }
 
   #gz-concepts .gz-concept-owner > .gz-concepts-action {
@@ -8066,7 +8001,7 @@ html.gz-contact-modal-open body {
   background-color: var(--gz-focus-bg, var(--gz-sand));
 }
 
-:is(.gz-pain, .gz-footer, .gz-mini-plan, #gz-contact, #gz-concepts .gz-concept-owner, #gz-process .gz-step-launch) {
+:is(.gz-pain, .gz-footer, .gz-mini-plan, #gz-contact, #gz-process .gz-step-launch) {
   --gz-focus-bg: var(--gz-navy-hover);
 }
 
