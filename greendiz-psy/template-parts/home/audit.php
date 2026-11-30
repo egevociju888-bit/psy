@@ -2,6 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+$gdpsy_sketch = gdpsy_money( 'sketch' );
 $gdpsy_checks = array(
 	'Что видит посетитель и как ему записаться к вам',
 	'Как сайт выглядит и работает на телефоне',
@@ -30,7 +31,7 @@ $gdpsy_checks = array(
       <div>
         <div class="gz-audit-card">
           <p>Возьму за основу главную страницу вашего сайта, скорректирую тексты и подачу, обновлю дизайн. Пришлю в виде ссылки на полноценную страницу. Если потом закажете перенос нового дизайна на сайт, создание эскиза будет бесплатным.</p>
-          <div class="gz-audit-card-foot"><span class="gz-audit-price">5&nbsp;000&nbsp;₽</span><a class="gz-audit-order" href="#gz-contact" data-contact-preset="Здравствуйте, Анастасия! Хочу заказать аудит и эскиз нового дизайна для моего сайта: [ссылка]." data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Заказать эскиз</a></div>
+          <div class="gz-audit-card-foot"><?php if ( $gdpsy_sketch !== '' ) : ?><span class="gz-audit-price"><?php echo esc_html( $gdpsy_sketch ); ?></span><?php endif; ?><a class="gz-audit-order" href="#gz-contact" data-contact-preset="Здравствуйте, Анастасия! Хочу заказать аудит и эскиз нового дизайна для моего сайта: [ссылка]." data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Заказать эскиз</a></div>
         </div>
       </div>
     </div>

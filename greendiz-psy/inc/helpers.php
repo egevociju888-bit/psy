@@ -31,6 +31,7 @@ function gdpsy_price( $id ) {
 		'pro'      => 'price_pro',
 		'page_simple'  => 'price_page_simple',
 		'page_complex' => 'price_page_complex',
+		'sketch'   => 'price_sketch',
 	);
 	$prices = gdpsy_option( 'price' );
 	$value = isset( $keys[ $id ] ) && is_array( $prices ) ? ( $prices[ $keys[ $id ] ] ?? '' ) : '';
