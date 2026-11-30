@@ -177,6 +177,12 @@
 .gz-overview-format .gz-overview-price {
   margin: 0;
 }
+.gz-overview-rows .gz-overview-price-inline {
+  font-size: 22px;
+  letter-spacing: -.02em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .gz-overview-price small,
 .gz-overview-price-inline span {
   display: block;
