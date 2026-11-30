@@ -187,28 +187,3 @@ function gdpsy_concept_tag_list( $post_id ) {
 	$groups = gdpsy_concept_term_groups( $post_id );
 	return $groups['specialty']['terms'] ?? array();
 }
-
-function gdpsy_concept_filter_options( array $posts ) {
-	$options = array();
-	foreach ( gdpsy_concept_filter_definitions() as $key => $definition ) {
-		$options[ $key ] = array();
-	}
-	foreach ( $posts as $post ) {
-		foreach ( gdpsy_concept_terms( $post->ID ) as $key => $terms ) {
-			$options[ $key ] += $terms;
-		}
-	}
-	foreach ( $options as $key => $terms ) {
-		asort( $terms, SORT_STRING );
-		$options[ $key ] = $terms;
-	}
-	return $options;
-}
-
-function gdpsy_concept_filter_attrs( $post_id ) {
-	$html = '';
-	foreach ( gdpsy_concept_terms( $post_id ) as $key => $terms ) {
-		$html .= ' data-filter-' . esc_attr( $key ) . '="' . esc_attr( implode( ' ', array_keys( $terms ) ) ) . '"';
-	}
-	return $html;
-}

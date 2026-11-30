@@ -7080,8 +7080,7 @@ html.gz-contact-modal-open body {
   background-color: var(--gz-field-focus, #cdd5ee);
 }
 
-:is(#gz-course-survey, #gz-cabinet-survey) :is(input[type="text"], input[type="email"], textarea):focus-visible,
-.gz-archive-disclosure select:focus-visible {
+:is(#gz-course-survey, #gz-cabinet-survey) :is(input[type="text"], input[type="email"], textarea):focus-visible {
   background-color: #cdd5ee;
 }
 
