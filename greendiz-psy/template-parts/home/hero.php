@@ -34,7 +34,7 @@ $gdpsy_from_label = gdpsy_price_label( 'mini', 'от ' );
                 </ol>
                 <p>5 вопросов — рекомендация сразу, <span class="gz-hero-quiz-tail">без контактов</span></p>
               </div>
-              <button class="gz-primary gz-button gz-button--large gz-hero-cta" type="button" data-open-dialog="gz-quiz" aria-haspopup="dialog" aria-controls="gz-quiz">Узнать, какой сайт мне нужен<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <button class="gz-primary gz-button gz-button--large gz-hero-cta" type="button" data-open-dialog="gz-quiz" aria-haspopup="dialog" aria-controls="gz-quiz">Подобрать сайт<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </section>
           </div>
           <?php if ( has_nav_menu( 'primary_right' ) ) : ?>

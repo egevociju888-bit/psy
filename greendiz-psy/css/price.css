@@ -25,7 +25,7 @@
   flex-direction: column;
   min-width: 0;
   padding: 32px;
-  background: var(--gz-sand);
+  background: #fff;
   border-radius: var(--gz-radius-small);
 }
 .gz-addon h3 {
@@ -91,64 +91,45 @@
   margin-top: 12px;
 }
 .gz-addon .gz-tariff-cta {
+  width: auto;
+  align-self: flex-start;
   margin-top: auto;
 }
-.gz-addon .gz-addon-note + .gz-tariff-cta,
-.gz-addon .gz-text-action + .gz-tariff-cta,
-.gz-addon .gz-addon-rows + .gz-tariff-cta {
-  margin-top: 28px;
+.gz-addon-rows li .gz-text-action {
+  display: inline-block;
+  margin-top: 6px;
+}
+.gz-addon .gz-addon-rows + .gz-addon-note {
+  margin-top: 12px;
+}
+.gz-addon > :has(+ .gz-tariff-cta) {
+  margin-bottom: 28px;
+}
+.gz-price-page .gz-page-heading {
+  margin-bottom: 0;
+}
+.gz-price-page .gz-block {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+.gz-price-page .gz-price-heading {
+  padding-bottom: 8px;
 }
 .gz-addon .gz-tariff-cta:focus-visible {
   outline: 3px solid var(--gz-blue);
   outline-offset: 2px;
 }
-.gz-addons-ideas {
-  margin: 56px 0 0;
-}
-.gz-addons-ideas > h3 {
-  margin: 0 0 24px;
-  font-family: var(--gz-display-font);
-  font-size: 26px;
-  font-weight: var(--gz-display-weight);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-.gz-idea-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-.gz-idea {
-  padding: 28px 32px;
-  background: var(--gz-pale);
-  border-radius: var(--gz-radius-small);
-}
-.gz-idea h4 {
-  margin: 0 0 8px;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.gz-idea p {
-  margin: 0;
-  color: var(--gz-muted);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.gz-idea .gz-text-action {
-  margin-top: 12px;
-}
 @media (max-width: 1000px) {
-  .gz-addon-grid,
-  .gz-idea-grid {
+  .gz-addon-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 540px) {
-  .gz-addon {
-    padding: 24px;
+  .gz-price-page .gz-block {
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
-  .gz-idea {
+  .gz-addon {
     padding: 24px;
   }
   .gz-addons .gz-addons-head {

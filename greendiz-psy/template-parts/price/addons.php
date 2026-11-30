@@ -17,39 +17,37 @@ $gdpsy_addons = array(
 	),
 	array(
 		'key'    => 'interactive',
-		'title'  => 'Дополнительный интерактив',
+		'title'  => 'Опросники и упражнения',
 		'lead'   => 'Тест, упражнение или практика из каталога в стиле вашего сайта.',
 		'rows'   => array(
-			array( 'label' => '', 'desc' => '', 'price' => gdpsy_price_label( 'toolkit', $gdpsy_from ) ),
+			array( 'label' => 'Тест, упражнение или практика', 'desc' => 'Дополнительный интерактив из каталога', 'price' => gdpsy_price_label( 'toolkit', $gdpsy_from ) ),
+			array( 'label' => 'Набор интерактивов', 'desc' => 'От пяти дополнительных интерактивов действует скидка', 'price' => '' ),
 		),
-		'note'   => 'Для тарифов Medium и Pro. В Medium входят 1–3 интерактива из каталога, остальные считаются дополнительными. От пяти дополнительных действует скидка.',
+		'note'   => 'Для тарифов Medium и Pro. В Medium входят 1–3 интерактива из каталога, остальные считаются дополнительными.',
 		'link'   => array( 'url' => get_post_type_archive_link( 'interactive' ) ?: home_url( '/interactive/' ), 'text' => 'Каталог интерактивов' ),
 		'preset' => 'Здравствуйте, Анастасия! Хочу обсудить дополнительные интерактивы для сайта.',
 	),
 	array(
-		'key'    => 'autopost',
-		'title'  => 'Автопубликация',
-		'lead'   => 'Анонсы новых статей отправляются в Telegram, VK и MAX.',
+		'key'    => 'channels',
+		'title'  => 'Автопубликация и рассылка',
+		'lead'   => 'Статьи и новости доходят до подписчиков без ручной рассылки.',
 		'rows'   => array(
-			array( 'label' => '', 'desc' => '', 'price' => gdpsy_price_label( 'autopost' ) ),
+			array( 'label' => 'Автопубликация', 'desc' => 'Анонсы новых статей в Telegram, VK и MAX', 'price' => gdpsy_price_label( 'autopost' ) ),
+			array( 'label' => 'Email-рассылка', 'desc' => 'Форма подписки и шаблоны писем', 'price' => gdpsy_price_label( 'mail' ) ),
 		),
-		'note'   => 'Для тарифов Medium и Pro.',
-		'preset' => 'Здравствуйте, Анастасия! Хочу обсудить автопубликацию анонсов.',
+		'note'   => 'Автопубликация доступна в тарифах Medium и Pro.',
+		'preset' => 'Здравствуйте, Анастасия! Хочу обсудить автопубликацию и email-рассылку.',
 	),
 	array(
-		'key'    => 'mail',
-		'title'  => 'Email-рассылка',
-		'lead'   => 'Форма подписки и шаблоны писем.',
+		'key'    => 'ideas',
+		'title'  => 'Курсы и кабинет специалиста',
+		'lead'   => 'Разрабатываю: расскажите, что вам было бы нужно.',
 		'rows'   => array(
-			array( 'label' => '', 'desc' => '', 'price' => gdpsy_price_label( 'mail' ) ),
+			array( 'label' => 'Курсы и интенсивы', 'desc' => 'Оплата программы, доступ к урокам и кабинет участника — идеи для будущего модуля.', 'price' => '', 'dialog' => 'gz-module-courses' ),
+			array( 'label' => 'Кабинет специалиста', 'desc' => 'Расписание, учёт оплат и рабочие заметки — изучаю, что было бы полезно собрать в одном месте.', 'price' => '', 'dialog' => 'gz-module-cabinet' ),
 		),
 		'note'   => '',
-		'preset' => 'Здравствуйте, Анастасия! Хочу обсудить email-рассылку.',
 	),
-);
-$gdpsy_ideas = array(
-	array( 'dialog' => 'gz-module-courses', 'title' => 'Курсы и интенсивы', 'text' => 'Оплата программы, доступ к урокам и кабинет участника — идеи для будущего модуля.' ),
-	array( 'dialog' => 'gz-module-cabinet', 'title' => 'Кабинет специалиста', 'text' => 'Расписание, учёт оплат и рабочие заметки — изучаю, что было бы полезно собрать в одном месте.' ),
 );
 ?>
 <section class="gz-block gz-addons gz-inner" id="gz-addons" aria-labelledby="gz-addons-title">
@@ -66,7 +64,11 @@ $gdpsy_ideas = array(
 <?php foreach ( $gdpsy_addon['rows'] as $gdpsy_row ) : ?>
         <li>
 <?php if ( $gdpsy_row['label'] !== '' ) : ?>
-          <div><b><?php echo esc_html( $gdpsy_row['label'] ); ?></b><span><?php echo esc_html( $gdpsy_row['desc'] ); ?></span></div>
+          <div><b><?php echo esc_html( $gdpsy_row['label'] ); ?></b><span><?php echo esc_html( $gdpsy_row['desc'] ); ?></span>
+<?php if ( ! empty( $gdpsy_row['dialog'] ) ) : ?>
+            <a class="gz-inline-link gz-text-action" href="#<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" data-open-dialog="<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" aria-haspopup="dialog" aria-controls="<?php echo esc_attr( $gdpsy_row['dialog'] ); ?>" aria-label="<?php echo esc_attr( 'Идея и опрос: ' . $gdpsy_row['label'] ); ?>">Идея и опрос</a>
+<?php endif; ?>
+          </div>
 <?php endif; ?>
 <?php if ( $gdpsy_row['price'] !== '' ) : ?>
           <p class="gz-addon-price"><?php echo esc_html( $gdpsy_row['price'] ); ?></p>
@@ -80,20 +82,10 @@ $gdpsy_ideas = array(
 <?php if ( ! empty( $gdpsy_addon['link'] ) ) : ?>
       <a class="gz-inline-link gz-text-action" href="<?php echo esc_url( $gdpsy_addon['link']['url'] ); ?>"><?php echo esc_html( $gdpsy_addon['link']['text'] ); ?></a>
 <?php endif; ?>
+<?php if ( ! empty( $gdpsy_addon['preset'] ) ) : ?>
       <a class="gz-tariff-cta" href="#gz-contact" data-contact-preset="<?php echo esc_attr( $gdpsy_addon['preset'] ); ?>" data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить<?php echo gdpsy_offer_icon( 'arrow' ); ?></a>
+<?php endif; ?>
     </article>
 <?php endforeach; ?>
-  </div>
-  <div class="gz-addons-ideas">
-    <h3 id="gz-ideas-title">Разрабатываю: расскажите, что вам нужно</h3>
-    <div class="gz-idea-grid">
-<?php foreach ( $gdpsy_ideas as $gdpsy_idea ) : ?>
-      <article class="gz-idea">
-        <h4><?php echo esc_html( $gdpsy_idea['title'] ); ?></h4>
-        <p><?php echo esc_html( $gdpsy_idea['text'] ); ?></p>
-        <a class="gz-inline-link gz-text-action" href="#<?php echo esc_attr( $gdpsy_idea['dialog'] ); ?>" data-open-dialog="<?php echo esc_attr( $gdpsy_idea['dialog'] ); ?>" aria-haspopup="dialog" aria-controls="<?php echo esc_attr( $gdpsy_idea['dialog'] ); ?>">Идея и опрос</a>
-      </article>
-<?php endforeach; ?>
-    </div>
   </div>
 </section>
